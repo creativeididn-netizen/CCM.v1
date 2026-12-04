@@ -2,15 +2,16 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.6.5">
+<meta name="app-version" content="3.6.6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CCM Pulse">
-<link id="dynamicManifest" rel="manifest">
-<link id="appleTouchIcon" rel="apple-touch-icon">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>CCM Pulse — Realistic Messenger</title>
 <style>
   :root {
@@ -107,6 +108,8 @@
   }
 
   .update-now-btn:active { transform: scale(0.95); }
+  .update-now-btn:disabled { opacity: 0.55; cursor: wait; }
+  #installPwaBtn[hidden] { display: none; }
 
   .conn-banner {
     background: #0c121e;
@@ -1081,12 +1084,12 @@
     <button type="button" class="incoming-notice-dismiss" aria-label="Tutup notifikasi" onclick="dismissIncomingNotice()">×</button>
   </div>
   <div class="update-banner" id="updateBanner">
-    <span id="updateBannerText">Versi baru CCM Pulse tersedia!</span>
-    <button type="button" class="update-now-btn" onclick="applyAppUpdateNow()">Update Sekarang</button>
+    <span id="updateBannerText" role="status">Pembaruan CCM Pulse siap dipasang.</span>
+    <button type="button" class="update-now-btn" id="updateNowButton" onclick="applyAppUpdateNow()">Update Sekarang</button>
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.6.5 • Mode Lokal</span>
+    <span id="connText">v3.6.6 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1099,7 +1102,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="installPwaBtn" title="Instal ke Layar Utama" onclick="triggerInstallApp()">📲</button>
+      <button type="button" class="icon-btn" id="installPwaBtn" title="Instal CCM Pulse" aria-label="Instal CCM Pulse" onclick="triggerInstallApp()">📲</button>
       <button type="button" class="icon-btn" title="Broadcast Message" onclick="openBroadcastModal()">📢</button>
       <button type="button" class="icon-btn" title="Notifikasi & Nada" aria-label="Pengaturan notifikasi" onclick="openNotifModal()">🔔</button>
       <button type="button" class="icon-btn add-pin-btn" onclick="openAddModal()">+ PIN</button>
@@ -1505,16 +1508,17 @@
     </div>
   </div>
 
-  <div class="modal" id="installGuideModal">
+  <div class="modal" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
     <div class="modal-card">
-      <h3>Instal ke Layar Utama (PWA)</h3>
-      <p>Pasang <strong>CCM Pulse</strong> di layar utama HP agar tampil layar penuh seperti aplikasi native.</p>
+      <h3 id="installGuideTitle">Instal CCM Pulse</h3>
+      <p id="installGuideHttps" hidden>Buka alamat GitHub Pages lewat HTTPS untuk menginstal CCM Pulse.</p>
       <div class="setting-row" style="display:block;">
-        <div class="setting-title" style="margin-bottom:4px;">Cara Instal Manual:</div>
-        <div class="setting-desc">
-          • <strong>Android (Chrome):</strong> Ketuk menu <strong>⋮</strong> di pojok kanan atas → <strong>Tambahkan ke Layar utama / Install app</strong>.<br>
-          • <strong>iPhone (Safari):</strong> Ketuk tombol <strong>Bagikan (Share)</strong> → <strong>Tambah ke Layar Utama</strong>.
-        </div>
+        <div class="setting-title">Android · Chrome</div>
+        <div class="setting-desc">Buka menu <strong>⋮</strong> dan pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</div>
+      </div>
+      <div class="setting-row" style="display:block;">
+        <div class="setting-title">iPhone atau iPad · Safari</div>
+        <div class="setting-desc">Ketuk <strong>Bagikan</strong>, pilih <strong>Tambah ke Layar Utama</strong>, lalu nyalakan <strong>Buka sebagai App</strong> jika tersedia.</div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-send" onclick="document.getElementById('installGuideModal').classList.remove('open')">Mengerti</button>
@@ -1532,7 +1536,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.6.5';
+  const APP_VERSION = '3.6.6';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1597,6 +1601,10 @@
   let tempDpDataUrl = null;
   let syncInterval = null;
   let deferredInstallPrompt = null;
+  let installedThisSession = false;
+  let pwaRegistration = null;
+  let applyingPwaUpdate = false;
+  const standaloneMode = window.matchMedia?.('(display-mode: standalone)');
   let popupTargetMsgId = null;
   let camStream = null;
   let camFacingMode = 'environment';
@@ -3205,6 +3213,8 @@
     if (systemNotificationPermission() !== 'granted' || !canAlertForRoom(room)) return false;
     const options = {
       body,
+      icon: new URL('./icons/icon-192.png', window.location.href).href,
+      badge: new URL('./icons/badge-96.png', window.location.href).href,
       tag: room ? 'ccm-' + chatRoomId(room.pin, room.groupId) : 'ccm-test',
       renotify: true,
       silent: !sound,
@@ -3259,15 +3269,20 @@
     if (canAlertForRoom(room)) showIncomingNotice(title, body, room);
   }
 
+  function notificationRoomFromUrl(url) {
+    return {
+      pin: url.searchParams.get('ccmChat') || url.searchParams.get('chat'),
+      groupId: url.searchParams.get('ccmGroup') || url.searchParams.get('group')
+    };
+  }
+
   function openNotificationLink() {
     const url = new URL(window.location.href);
-    const pin = url.searchParams.get('ccmChat');
-    const groupId = url.searchParams.get('ccmGroup');
-    if (!pin && !groupId) return;
-    url.searchParams.delete('ccmChat');
-    url.searchParams.delete('ccmGroup');
+    const room = notificationRoomFromUrl(url);
+    if (!room.pin && !room.groupId) return;
+    for (const parameter of ['ccmChat', 'ccmGroup', 'chat', 'group']) url.searchParams.delete(parameter);
     window.history.replaceState(window.history.state, '', url);
-    openNotificationRoom({ pin, groupId });
+    openNotificationRoom(room);
   }
 
   function setNotificationStatus(text) {
@@ -3685,32 +3700,132 @@
     document.getElementById('vnBar').classList.remove('active');
   }
 
-  function triggerInstallApp() {
+  function isPwaContext() {
+    return window.isSecureContext && ['https:', 'http:'].includes(window.location.protocol);
+  }
+
+  function updateInstallButton() {
+    const installed = installedThisSession || standaloneMode?.matches || navigator.standalone === true;
+    document.getElementById('installPwaBtn').hidden = Boolean(installed);
+  }
+
+  async function triggerInstallApp() {
+    if (installedThisSession || standaloneMode?.matches || navigator.standalone === true) return;
     if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
+      const prompt = deferredInstallPrompt;
       deferredInstallPrompt = null;
-      return;
+      try {
+        await prompt.prompt();
+        return;
+      } catch (e) {}
     }
+
+    document.getElementById('installGuideHttps').hidden = isPwaContext();
     document.getElementById('installGuideModal').classList.add('open');
   }
 
+  function updatePwaBanner(registration) {
+    const waiting = Boolean(registration.waiting && registration.active);
+    document.getElementById('updateBanner').classList.toggle('show', waiting);
+    return waiting;
+  }
+
+  function registerPwaWorker() {
+    if (!isPwaContext() || !('serviceWorker' in navigator)) return Promise.resolve(null);
+    if (!pwaRegistration) {
+      pwaRegistration = navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .then(registration => {
+          const watchInstall = () => {
+            updatePwaBanner(registration);
+            registration.installing?.addEventListener('statechange', () => updatePwaBanner(registration));
+          };
+          registration.addEventListener('updatefound', watchInstall);
+          watchInstall();
+          return registration;
+        })
+        .catch(() => {
+          pwaRegistration = null;
+          return null;
+        });
+    }
+    return pwaRegistration;
+  }
+
   async function checkForAppUpdate(manual = false) {
-    if (manual) showToast('Aplikasi sudah versi v' + APP_VERSION);
+    const registration = await registerPwaWorker();
+    if (!registration) {
+      if (manual) showToast('Pembaruan belum bisa dicek. Buka lewat HTTPS dan pastikan koneksi aktif.');
+      return;
+    }
+    if (updatePwaBanner(registration)) return;
+    try {
+      await registration.update();
+      if (updatePwaBanner(registration) || !manual) return;
+      showToast(registration.installing ? 'Pembaruan sedang disiapkan.' : 'CCM Pulse v' + APP_VERSION);
+    } catch (e) {
+      if (manual) showToast('Pembaruan belum bisa dicek. Pastikan koneksi aktif.');
+    }
   }
 
-  function applyAppUpdateNow() {
-    window.location.reload();
+  async function applyAppUpdateNow() {
+    if (applyingPwaUpdate) return;
+    const waitingWorker = (await registerPwaWorker())?.waiting;
+    if (applyingPwaUpdate) return;
+    if (!waitingWorker) {
+      window.location.reload();
+      return;
+    }
+    applyingPwaUpdate = true;
+    const button = document.getElementById('updateNowButton');
+    button.disabled = true;
+    try {
+      waitingWorker.postMessage({ type: 'CCM_PWA_ACTIVATE_UPDATE' });
+    } catch (e) {
+      window.location.reload();
+      return;
+    }
+    setTimeout(() => {
+      if (!applyingPwaUpdate) return;
+      applyingPwaUpdate = false;
+      button.disabled = false;
+      showToast('Pembaruan belum aktif. Coba lagi.');
+    }, 6000);
   }
 
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
   });
+
+  window.addEventListener('appinstalled', () => {
+    installedThisSession = true;
+    deferredInstallPrompt = null;
+    updateInstallButton();
+    document.getElementById('installGuideModal').classList.remove('open');
+    showToast('CCM Pulse terpasang. Buka dari ikon di layar utama.');
+  });
+  standaloneMode?.addEventListener?.('change', updateInstallButton);
+  updateInstallButton();
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message', event => {
       if (event.data?.type === 'ccm-open-chat') openNotificationRoom(event.data.room);
+      if (event.data?.type === 'CCM_OPEN_NOTIFICATION') {
+        try {
+          const target = new URL(event.data.url, window.location.href);
+          if (target.origin === new URL(window.location.href).origin) openNotificationRoom(notificationRoomFromUrl(target));
+        } catch (e) {}
+      }
     });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (applyingPwaUpdate) {
+        applyingPwaUpdate = false;
+        window.location.reload();
+      } else {
+        pwaRegistration?.then(registration => { if (registration) updatePwaBanner(registration); });
+      }
+    });
+    registerPwaWorker();
   }
 
   document.addEventListener('visibilitychange', () => {
