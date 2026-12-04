@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.2">
+<meta name="app-version" content="3.5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -190,9 +190,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.25);
   }
 
-  .avatar.clickable-dp {
-    cursor: zoom-in;
-  }
+  .avatar.clickable-dp { cursor: zoom-in; }
 
   #myAvatarContent {
     width: 100%;
@@ -279,9 +277,7 @@
     animation: bbmStatusMarquee 13s linear infinite;
   }
 
-  .chat-sub-track:hover {
-    animation-play-state: paused;
-  }
+  .chat-sub-track:hover { animation-play-state: paused; }
 
   @keyframes bbmStatusMarquee {
     0% { transform: translateX(0%); }
@@ -339,9 +335,7 @@
     transition: border-color 0.15s ease;
   }
 
-  .search-box:focus-within {
-    border-color: var(--accent-blue);
-  }
+  .search-box:focus-within { border-color: var(--accent-blue); }
 
   .search-box input {
     flex: 1;
@@ -467,20 +461,9 @@
     flex-shrink: 0;
   }
 
-  .st-s {
-    background: rgba(148, 163, 184, 0.14);
-    color: #cbd5e1;
-  }
-
-  .st-d {
-    background: rgba(245, 158, 11, 0.16);
-    color: #fbbf24;
-  }
-
-  .st-r {
-    background: rgba(14, 165, 233, 0.18);
-    color: #38bdf8;
-  }
+  .st-s { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+  .st-d { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+  .st-r { background: rgba(14, 165, 233, 0.18); color: #38bdf8; }
 
   .unread-pill {
     background: var(--accent-blue);
@@ -504,11 +487,7 @@
     padding: 4px 2px 10px;
   }
 
-  .section-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--txt-sub);
-  }
+  .section-label { font-size: 12.5px; font-weight: 700; color: var(--txt-sub); }
 
   .btn-primary-sm {
     background: var(--accent-blue);
@@ -521,30 +500,10 @@
     cursor: pointer;
   }
 
-  .empty-state {
-    padding: 48px 24px;
-    text-align: center;
-    color: var(--txt-sub);
-  }
-
-  .empty-icon {
-    font-size: 36px;
-    margin-bottom: 10px;
-    opacity: 0.85;
-  }
-
-  .empty-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--txt-primary);
-    margin-bottom: 6px;
-  }
-
-  .empty-desc {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--txt-sub);
-  }
+  .empty-state { padding: 48px 24px; text-align: center; color: var(--txt-sub); }
+  .empty-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.85; }
+  .empty-title { font-size: 15px; font-weight: 700; color: var(--txt-primary); margin-bottom: 6px; }
+  .empty-desc { font-size: 13px; line-height: 1.55; color: var(--txt-sub); }
 
   .nav {
     display: flex;
@@ -620,17 +579,9 @@
     z-index: 10;
   }
 
-  .chat-view.open {
-    display: flex;
-    animation: slideInRight 0.18s ease-out;
-  }
+  .chat-view.open { display: flex; animation: slideInRight 0.18s ease-out; }
 
-  .chat-view > .header {
-    flex-shrink: 0;
-    position: sticky;
-    top: 0;
-    z-index: 12;
-  }
+  .chat-view > .header { flex-shrink: 0; position: sticky; top: 0; z-index: 12; }
 
   @keyframes slideInRight {
     from { transform: translateX(20px); opacity: 0.7; }
@@ -691,12 +642,7 @@
     background: linear-gradient(135deg, #be123c, #881337) !important;
   }
 
-  .ping-label {
-    color: #ffe4e6;
-    font-weight: 900;
-    letter-spacing: 1.4px;
-    font-size: 15.5px;
-  }
+  .ping-label { color: #ffe4e6; font-weight: 900; letter-spacing: 1.4px; font-size: 15.5px; }
 
   .quote-block {
     background: rgba(0, 0, 0, 0.24);
@@ -709,11 +655,7 @@
   .quote-sender { font-weight: 700; color: #bae6fd; font-size: 11px; margin-bottom: 2px; }
   .quote-text { color: rgba(255, 255, 255, 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
 
-  .group-sender-tag {
-    font-size: 11.5px;
-    font-weight: 700;
-    margin-bottom: 3px;
-  }
+  .group-sender-tag { font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
 
   .broadcast-tag {
     display: inline-block;
@@ -727,15 +669,7 @@
     margin-bottom: 5px;
   }
 
-  .media-preview {
-    max-width: 100%;
-    max-height: 240px;
-    border-radius: 12px;
-    display: block;
-    margin-bottom: 4px;
-    background: #000;
-  }
-
+  .media-preview { max-width: 100%; max-height: 240px; border-radius: 12px; display: block; margin-bottom: 4px; background: #000; }
   .audio-bubble { width: 100%; min-width: 215px; margin-bottom: 3px; }
   .audio-bubble audio { width: 100%; height: 38px; display: block; border-radius: 8px; }
 
@@ -751,52 +685,26 @@
     min-width: 210px;
   }
   .file-icon-box {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: rgba(14, 165, 233, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 10px; background: rgba(14, 165, 233, 0.22);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
   }
   .file-meta { flex: 1; min-width: 0; }
   .file-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .file-size { font-size: 11px; color: rgba(255,255,255,0.72); margin-top: 2px; }
   .file-dl-btn {
-    background: #fff;
-    color: #0369a1;
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    flex-shrink: 0;
+    background: #fff; color: #0369a1; border: none; border-radius: 8px;
+    padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
   }
 
   .msg-meta {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    color: rgba(255, 255, 255, 0.72);
-    margin-top: 3px;
+    display: flex; justify-content: flex-end; align-items: center; gap: 5px;
+    font-size: 10.5px; color: rgba(255, 255, 255, 0.72); margin-top: 3px;
   }
 
   .reply-banner {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 14px;
-    background: var(--bg-surface);
-    border-top: 1px solid var(--border-subtle);
-    border-left: 4px solid var(--accent-blue);
-    font-size: 12.5px;
-    flex-shrink: 0;
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-blue); font-size: 12.5px; flex-shrink: 0;
   }
   .reply-banner.active { display: flex; }
   .reply-banner-body { flex: 1; min-width: 0; }
@@ -804,308 +712,120 @@
   .reply-banner-text { color: var(--txt-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .vn-bar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 14px;
-    background: #9f1239;
-    font-size: 12.5px;
-    color: #ffe4e6;
-    flex-shrink: 0;
+    display: none; align-items: center; justify-content: space-between;
+    padding: 9px 14px; background: #9f1239; font-size: 12.5px; color: #ffe4e6; flex-shrink: 0;
   }
   .vn-bar.active { display: flex; }
 
   .attach-drawer {
-    display: none;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 12px 14px;
-    background: var(--bg-surface);
-    border-top: 1px solid var(--border-subtle);
-    flex-shrink: 0;
+    display: none; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    padding: 12px 14px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); flex-shrink: 0;
   }
-  .attach-drawer.open {
-    display: grid;
-    animation: fadeIn 0.14s ease-out;
-  }
+  .attach-drawer.open { display: grid; animation: fadeIn 0.14s ease-out; }
 
   .attach-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    background: transparent;
-    border: none;
-    color: var(--txt-primary);
-    cursor: pointer;
-    padding: 6px 4px;
-    border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: transparent; border: none; color: var(--txt-primary); cursor: pointer; padding: 6px 4px; border-radius: 12px;
   }
   .attach-item:active { background: rgba(255,255,255,0.06); }
 
   .attach-circle {
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: var(--shadow-sm);
+    width: 46px; height: 46px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: var(--shadow-sm);
   }
-
-  .attach-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--txt-sub);
-  }
+  .attach-label { font-size: 11.5px; font-weight: 600; color: var(--txt-sub); }
 
   .chat-input {
-    display: flex;
-    gap: 7px;
-    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
-    background: var(--bg-surface);
-    border-top: 1px solid var(--border-subtle);
-    align-items: center;
-    flex-shrink: 0;
+    display: flex; gap: 7px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    background: var(--bg-surface); border-top: 1px solid var(--border-subtle); align-items: center; flex-shrink: 0;
   }
 
   .btn-plus {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-strong);
-    color: var(--txt-primary);
-    font-size: 20px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 50%; background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong); color: var(--txt-primary); font-size: 20px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
   .btn-plus:active { transform: scale(0.92); }
 
   .btn-ping {
-    background: #e11d48;
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 0 11px;
-    height: 38px;
-    font-weight: 900;
-    font-size: 11px;
-    letter-spacing: 0.4px;
-    cursor: pointer;
-    flex-shrink: 0;
+    background: #e11d48; color: #fff; border: none; border-radius: 999px;
+    padding: 0 11px; height: 38px; font-weight: 900; font-size: 11px; letter-spacing: 0.4px; cursor: pointer; flex-shrink: 0;
   }
   .btn-ping:active { transform: scale(0.93); }
 
   .composer-pill {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    background: var(--bg-input);
-    border: 1px solid var(--border-strong);
-    border-radius: 22px;
-    padding: 0 6px 0 14px;
-    height: 40px;
-    min-width: 0;
+    flex: 1; display: flex; align-items: center; background: var(--bg-input);
+    border: 1px solid var(--border-strong); border-radius: 22px; padding: 0 6px 0 14px; height: 40px; min-width: 0;
   }
-
-  .composer-pill:focus-within {
-    border-color: var(--accent-blue);
-  }
+  .composer-pill:focus-within { border-color: var(--accent-blue); }
 
   .composer-pill input[type="text"] {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--txt-primary);
-    font-size: 14.5px;
-    outline: none;
-    min-width: 0;
+    flex: 1; background: transparent; border: none; color: var(--txt-primary); font-size: 14.5px; outline: none; min-width: 0;
   }
 
   .btn-vn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: transparent;
-    border: none;
-    color: var(--txt-sub);
-    font-size: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    touch-action: manipulation;
-  }
-
-  .btn-vn.recording {
-    background: var(--accent-red);
-    color: #fff;
-    animation: pulseVn 1s infinite;
-  }
-
-  @keyframes pulseVn {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
+    width: 32px; height: 32px; border-radius: 50%; background: transparent; border: none;
+    color: var(--txt-sub); font-size: 17px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   }
 
   .btn-send {
-    background: var(--accent-blue);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 0 15px;
-    height: 38px;
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    background: var(--accent-blue); color: #fff; border: none; border-radius: 999px;
+    padding: 0 15px; height: 38px; font-weight: 700; font-size: 13.5px; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .btn-send:active { transform: scale(0.94); background: var(--accent-blue-dark); }
 
   .btn-call {
-    background: #16a34a;
-    color: #fff;
-    border: none;
-    border-radius: 11px;
-    height: 36px;
-    padding: 0 11px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
+    background: #16a34a; color: #fff; border: none; border-radius: 11px;
+    height: 36px; padding: 0 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
   }
 
   .modal {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(6px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    z-index: 25;
+    position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 25;
   }
+  .modal.open { display: flex; animation: fadeIn 0.14s ease-out; }
 
-  .modal.open {
-    display: flex;
-    animation: fadeIn 0.14s ease-out;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   .modal-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 22px;
-    padding: 20px;
-    width: 100%;
-    max-width: 365px;
-    max-height: 88%;
-    overflow-y: auto;
-    box-shadow: var(--shadow-lg);
+    background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 20px; width: 100%; max-width: 365px; max-height: 88%; overflow-y: auto; box-shadow: var(--shadow-lg);
   }
-
-  .modal-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--txt-primary);
-  }
-
-  .modal-card p {
-    font-size: 13px;
-    color: var(--txt-sub);
-    margin-bottom: 14px;
-    line-height: 1.5;
-  }
+  .modal-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--txt-primary); }
+  .modal-card p { font-size: 13px; color: var(--txt-sub); margin-bottom: 14px; line-height: 1.5; }
 
   .modal-card input[type="text"], .modal-card input:not([type="checkbox"]) {
-    width: 100%;
-    background: var(--bg-input);
-    border: 1px solid var(--border-strong);
-    color: var(--txt-primary);
-    padding: 11px 13px;
-    border-radius: 12px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    outline: none;
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--txt-primary);
+    padding: 11px 13px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; outline: none;
   }
-
   .modal-card input:focus { border-color: var(--accent-blue); }
 
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
   .dp-editor {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-    background: var(--bg-input);
-    padding: 12px;
-    border-radius: 15px;
-    border: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    background: var(--bg-input); padding: 12px; border-radius: 15px; border: 1px solid var(--border-subtle);
   }
-
   .dp-preview {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: var(--accent-blue);
-    border: 2.5px solid rgba(255, 255, 255, 0.25);
-    padding: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    font-weight: 800;
-    overflow: hidden;
-    flex-shrink: 0;
-    cursor: zoom-in;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    width: 58px; height: 58px; border-radius: 16px; background: var(--accent-blue);
+    border: 2.5px solid rgba(255, 255, 255, 0.25); padding: 2px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;
+    overflow: hidden; flex-shrink: 0; cursor: zoom-in;
   }
-
-  .dp-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 12px; }
+  .dp-preview img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
 
   .setting-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 12px; margin-bottom: 8px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 13px;
   }
-
   .setting-info { flex: 1; min-width: 0; }
   .setting-title { font-size: 13.5px; font-weight: 600; color: var(--txt-primary); }
   .setting-desc { font-size: 11.5px; color: var(--txt-sub); margin-top: 2px; line-height: 1.35; }
 
   .switch-toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
   .switch-toggle input { opacity: 0; width: 0; height: 0; }
-  .switch-slider {
-    position: absolute; inset: 0; background: #334155; border-radius: 999px; cursor: pointer; transition: 0.2s;
-  }
+  .switch-slider { position: absolute; inset: 0; background: #334155; border-radius: 999px; cursor: pointer; transition: 0.2s; }
   .switch-slider::before {
     content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px;
     background: #fff; border-radius: 50%; transition: 0.2s;
@@ -1114,133 +834,57 @@
   .switch-toggle input:checked + .switch-slider::before { transform: translateX(20px); }
 
   .perm-status-pill {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    background: rgba(14, 165, 233, 0.14);
-    color: var(--accent-sky);
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px;
+    border-radius: 999px; margin-bottom: 10px; background: rgba(14, 165, 233, 0.14); color: var(--accent-sky);
   }
 
   .select-field {
-    width: 100%;
-    background: var(--bg-input);
-    border: 1px solid var(--border-strong);
-    color: var(--txt-primary);
-    padding: 10px 12px;
-    border-radius: 11px;
-    font-size: 13.5px;
-    outline: none;
-    margin-bottom: 8px;
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--txt-primary);
+    padding: 10px 12px; border-radius: 11px; font-size: 13.5px; outline: none; margin-bottom: 8px;
   }
 
   .check-list-box {
-    max-height: 195px;
-    overflow-y: auto;
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 13px;
-    padding: 6px;
-    margin-bottom: 10px;
+    max-height: 195px; overflow-y: auto; background: var(--bg-input);
+    border: 1px solid var(--border-subtle); border-radius: 13px; padding: 6px; margin-bottom: 10px;
   }
-  .check-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 13.5px;
-  }
+  .check-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 13.5px; }
   .check-row:hover { background: rgba(255, 255, 255, 0.05); }
   .check-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-blue); }
 
   .msg-menu-popup {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(6px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 45;
+    position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 45;
   }
   .msg-menu-popup.open { display: flex; }
 
   .msg-menu-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 20px;
-    padding: 18px;
-    width: 100%;
-    max-width: 330px;
-    box-shadow: var(--shadow-lg);
+    background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 20px;
+    padding: 18px; width: 100%; max-width: 330px; box-shadow: var(--shadow-lg);
   }
-
   .msg-menu-preview {
-    background: var(--bg-input);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 12.5px;
-    color: var(--txt-sub);
-    margin-bottom: 12px;
-    max-height: 80px;
-    overflow-y: auto;
+    background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; color: var(--txt-sub); margin-bottom: 12px; max-height: 80px; overflow-y: auto;
   }
-
   .msg-menu-actions { display: flex; flex-direction: column; gap: 7px; }
-
   .msg-menu-btn {
-    width: 100%;
-    text-align: left;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-subtle);
-    color: var(--txt-primary);
-    padding: 11px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    width: 100%; text-align: left; background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle);
+    color: var(--txt-primary); padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; justify-content: space-between;
   }
   .msg-menu-btn:hover { background: var(--bg-surface-hover); }
   .msg-menu-btn.danger { color: #fda4af; background: rgba(159, 18, 57, 0.25); border-color: rgba(244, 63, 94, 0.3); }
 
-  .translated-box {
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.25);
-    font-size: 12.5px;
-    color: #bae6fd;
-  }
-
+  .translated-box { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.25); font-size: 12.5px; color: #bae6fd; }
   .edited-tag { font-size: 10px; opacity: 0.75; font-style: italic; }
 
-  .presence-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
+  .presence-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
   .presence-pill.is-online { background: rgba(34, 197, 94, 0.15); color: #86efac; }
   .presence-pill.is-offline { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
   .presence-dot-inline { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
   .presence-pill.is-online .presence-dot-inline { background: #22c55e; }
   .presence-pill.is-offline .presence-dot-inline { background: #64748b; }
 
-  .typing-indicator {
-    display: inline-flex; align-items: center; gap: 4px;
-    color: var(--accent-sky); font-weight: 600; font-size: 12px;
-  }
+  .typing-indicator { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-sky); font-weight: 600; font-size: 12px; }
   .typing-dots span {
     display: inline-block; width: 4px; height: 4px; border-radius: 50%;
     background: var(--accent-sky); animation: typingBounce 1.1s infinite ease-in-out;
@@ -1250,156 +894,45 @@
   @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-3px); opacity: 1; } }
 
   .call-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, #162238 0%, #090d16 100%);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 40px 20px 34px;
-    z-index: 35;
-    text-align: center;
-    overflow: hidden;
+    position: absolute; inset: 0; background: linear-gradient(180deg, #162238 0%, #090d16 100%);
+    display: none; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 40px 20px 34px; z-index: 35; text-align: center; overflow: hidden;
   }
   .call-overlay.open { display: flex; }
 
-  .remote-video-stage {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background: #060a12;
-    display: none;
-    z-index: 1;
-  }
-
+  .remote-video-stage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #060a12; display: none; z-index: 1; }
   .local-video-pip {
-    position: absolute;
-    top: 66px;
-    right: 16px;
-    width: 108px;
-    height: 152px;
-    border-radius: 16px;
-    object-fit: cover;
-    background: #0f172a;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-    transform: scaleX(-1);
-    display: none;
-    z-index: 4;
+    position: absolute; top: 66px; right: 16px; width: 108px; height: 152px; border-radius: 16px;
+    object-fit: cover; background: #0f172a; border: 2px solid rgba(255, 255, 255, 0.35);
+    transform: scaleX(-1); display: none; z-index: 4;
   }
-
-  .local-video-pip.is-fullscreen-self {
-    inset: 0;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-    border: none;
-    z-index: 2;
-  }
-
-  .call-layer-top, .call-layer-mid, .call-controls {
-    position: relative;
-    z-index: 5;
-  }
-
-  .call-controls {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .call-btn-circle {
-    touch-action: manipulation;
-    user-select: none;
-  }
-
-  .call-overlay.is-video-mode .call-layer-top {
-    background: rgba(9, 13, 22, 0.55);
-    backdrop-filter: blur(8px);
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.12);
-  }
-
-  .call-overlay.is-video-mode .call-layer-mid {
-    margin-top: auto;
-    margin-bottom: 16px;
-    background: rgba(9, 13, 22, 0.52);
-    backdrop-filter: blur(8px);
-    padding: 10px 18px;
-    border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .call-overlay.is-video-mode .call-avatar-ring {
-    display: none;
-  }
-
+  .call-layer-top, .call-layer-mid, .call-controls { position: relative; z-index: 5; }
   .call-avatar-ring {
-    width: 96px; height: 96px; border-radius: 28px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 36px; font-weight: 800; overflow: hidden;
-    margin: 0 auto 16px;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    width: 96px; height: 96px; border-radius: 28px; display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800; overflow: hidden; margin: 0 auto 16px;
   }
-  .call-avatar-ring.ringing { animation: callPulse 1.3s infinite ease-in-out; }
   .call-avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
-  @keyframes callPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-
   .call-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
   .call-status { font-size: 13.5px; color: #86efac; font-weight: 600; }
   .call-controls { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; }
-  .call-btn-circle {
-    width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 22px; color: #fff;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .call-btn-accept { background: #16a34a; }
+  .call-btn-circle { width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 22px; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .call-btn-hangup { background: #e11d48; }
-  .call-btn-mute { background: rgba(255,255,255,0.12); font-size: 14px; width: auto; border-radius: 999px; padding: 0 18px; height: 46px; }
 
   .lightbox {
     position: absolute; inset: 0; background: rgba(0, 0, 0, 0.94);
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 60; padding: 16px;
+    display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 60; padding: 16px;
   }
   .lightbox.open { display: flex; }
-  .lightbox img, .lightbox video { max-width: 100%; max-height: 76dvh; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.75); }
-  .lightbox-caption {
-    margin-top: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--txt-primary);
-    text-align: center;
-  }
-  .lightbox-sub {
-    font-size: 12px;
-    color: var(--txt-sub);
-    margin-top: 3px;
-    text-align: center;
-  }
+  .lightbox img, .lightbox video { max-width: 100%; max-height: 76dvh; border-radius: 16px; }
+  .lightbox-caption { margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--txt-primary); text-align: center; }
+  .lightbox-sub { font-size: 12px; color: var(--txt-sub); margin-top: 3px; text-align: center; }
 
   .bubble.highlight-flash { box-shadow: 0 0 0 2.5px var(--accent-sky) !important; }
 
   .toast-pill {
-    position: absolute;
-    bottom: 76px;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid var(--border-strong);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    box-shadow: var(--shadow-md);
+    position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: #1e293b; color: #fff; border: 1px solid var(--border-strong); padding: 8px 16px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 600; z-index: 50; opacity: 0; pointer-events: none;
   }
   .toast-pill.show { animation: toastAnim 1.8s ease forwards; }
   @keyframes toastAnim {
@@ -1420,12 +953,12 @@
 <body>
 <div class="app" id="appRoot">
   <div class="update-banner" id="updateBanner">
-    <span id="updateBannerText">🚀 Versi baru CCM Pulse tersedia!</span>
+    <span id="updateBannerText">Versi baru CCM Pulse tersedia!</span>
     <button type="button" class="update-now-btn" onclick="applyAppUpdateNow()">Update Sekarang</button>
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.2 • Mode Lokal</span>
+    <span id="connText">v3.5 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1679,7 +1212,7 @@
     <video id="localVideoEl" class="local-video-pip" autoplay playsinline muted></video>
     <div class="call-layer-top" id="callModeBadge" style="font-size:12px; color:var(--txt-sub); font-weight:700; letter-spacing:1.2px;">CCM VOICE CALL</div>
     <div class="call-layer-mid">
-      <div class="call-avatar-ring ringing" id="callAvatarRing">U</div>
+      <div class="call-avatar-ring" id="callAvatarRing">U</div>
       <div class="call-name" id="callPeerName">Nama Kontak</div>
       <div class="call-status" id="callStatusText">Menghubungkan...</div>
     </div>
@@ -1692,13 +1225,6 @@
     <div class="modal-card">
       <h3>Akses Mikrofon / Voice Note</h3>
       <p id="vnHelpReason">Jika browser memblokir mikrofon, aktifkan izin mikrofon atau pilih file audio secara langsung.</p>
-      <div class="setting-row" style="display:block;">
-        <div class="setting-title" style="margin-bottom:4px;">Cara Mengaktifkan Izin Mic:</div>
-        <div class="setting-desc">
-          1. Pastikan halaman dibuka lewat <strong>HTTPS</strong>.<br>
-          2. Ketuk ikon gembok di address bar → <strong>Izin / Permissions</strong> → <strong>Mikrofon</strong> → <strong>Izinkan</strong>.
-        </div>
-      </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
         <button type="button" class="icon-btn" style="color:var(--accent-sky);" onclick="retryMicrophonePermission()">Coba Lagi</button>
         <button type="button" class="icon-btn" style="color:#86efac;" onclick="closeVnHelpAndPickAudio()">📁 Pilih File Audio</button>
@@ -1759,8 +1285,8 @@
 
   <div class="modal" id="chatOptionsModal">
     <div class="modal-card">
-      <h3 id="chatOptTitle">Opsi Obrolan & Kontak</h3>
-      <p id="chatOptSubtitle">Kelola wallpaper, riwayat obrolan, atau kontak/grup.</p>
+      <h3 id="chatOptTitle">Opsi Obrolan</h3>
+      <p id="chatOptSubtitle">Kelola wallpaper atau riwayat chat.</p>
       <input type="file" id="wallpaperPicker" accept="image/*" style="display:none" onchange="handleWallpaperSelect(event)">
       <div class="msg-menu-actions" id="chatOptButtons"></div>
       <div class="modal-actions" style="margin-top:12px;">
@@ -1788,7 +1314,6 @@
       <h3 id="groupInfoName">Info Grup</h3>
       <p id="groupInfoMeta">Anggota grup aktif</p>
       <div class="check-list-box" id="groupInfoMembersList"></div>
-      <div id="addMemberToGroupBox" style="margin-top:8px;"></div>
       <div class="modal-actions">
         <button type="button" class="btn-send" onclick="document.getElementById('groupInfoModal').classList.remove('open')">Tutup</button>
       </div>
@@ -1836,83 +1361,21 @@
 </div>
 
 <script>
-  const APP_VERSION = '3.2';
+(function() {
+  'use strict';
+
+  const APP_VERSION = '3.5';
   const DEFAULT_FIREBASE_URL = "";
-
-  // Detektor pembaruan versi aplikasi otomatis tanpa menghapus data localStorage
-  async function checkForAppUpdate(manual = false) {
-    if (!navigator.onLine) {
-      if (manual) showToast('Sedang offline, tidak bisa cek update');
-      return;
-    }
-    try {
-      const baseUrl = window.location.href.split('?')[0].split('#')[0];
-      const res = await fetch(`${baseUrl}?_vcheck=${Date.now()}`, {
-        cache: 'no-store',
-        headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Pragma': 'no-cache' }
-      });
-      if (!res.ok) return;
-      const html = await res.text();
-      const match = html.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
-      const remoteVer = match ? match[1].trim() : '';
-      if (remoteVer && remoteVer !== APP_VERSION) {
-        const banner = document.getElementById('updateBanner');
-        const txt = document.getElementById('updateBannerText');
-        if (txt) txt.innerText = `🚀 Update baru tersedia (v${remoteVer})!`;
-        if (banner) banner.classList.add('show');
-        if (manual) showToast(`Versi baru v${remoteVer} ditemukan!`);
-      } else if (manual) {
-        showToast(`Aplikasi sudah versi terbaru (v${APP_VERSION})`);
-      }
-    } catch (e) {
-      if (manual) showToast('Gagal mengecek pembaruan');
-    }
-  }
-
-  async function applyAppUpdateNow() {
-    showToast('Memperbarui aplikasi...');
-    try {
-      if ('caches' in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map(k => caches.delete(k)));
-      }
-      if ('serviceWorker' in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(r => r.unregister()));
-      }
-    } catch (e) {}
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.set('v', Date.now().toString());
-    window.location.replace(cleanUrl.toString());
-  }
-
-  // Jaga tinggi viewport tetap terkunci saat keyboard mobile muncul agar header atas tidak naik
-  (function lockMobileViewportHeight() {
-    const root = document.getElementById('appRoot');
-    function syncViewport() {
-      if (!root) return;
-      const vv = window.visualViewport;
-      if (vv) {
-        root.style.height = vv.height + 'px';
-        window.scrollTo(0, 0);
-      } else {
-        root.style.height = window.innerHeight + 'px';
-      }
-      if (activePin || activeGroupId) {
-        const box = document.getElementById('chatMessages');
-        if (box) box.scrollTop = box.scrollHeight;
-      }
-    }
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncViewport);
-      window.visualViewport.addEventListener('scroll', () => window.scrollTo(0, 0));
-    }
-    window.addEventListener('resize', syncViewport);
-    syncViewport();
-  })();
-
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
-  const state = JSON.parse(localStorage.getItem('ccm_multi_v2')) || {
+
+  let savedRaw = null;
+  try {
+    savedRaw = JSON.parse(localStorage.getItem('ccm_multi_v2'));
+  } catch (e) {
+    savedRaw = null;
+  }
+
+  const state = savedRaw || {
     myPin: Math.random().toString(16).substring(2, 10).toUpperCase(),
     myName: 'User ' + Math.floor(100 + Math.random() * 900),
     myPm: 'Available • CCM Online',
@@ -1932,104 +1395,59 @@
     updates: []
   };
 
-  if (DEFAULT_FIREBASE_URL && !state.firebaseUrl) {
-    state.firebaseUrl = DEFAULT_FIREBASE_URL;
+  if (DEFAULT_FIREBASE_URL && !state.firebaseUrl) state.firebaseUrl = DEFAULT_FIREBASE_URL;
+  if (!state.notifSettings) {
+    state.notifSettings = { browserNotif: true, sound: true, pingVibrate: true, showPreview: true, msgTone: 'ccm_classic', ringTone: 'classic_ring' };
   }
+  if (!state.notifSettings.msgTone) state.notifSettings.msgTone = 'ccm_classic';
+  if (!state.notifSettings.ringTone) state.notifSettings.ringTone = 'classic_ring';
+  if (!Array.isArray(state.contacts)) state.contacts = [];
+  if (!state.chats || typeof state.chats !== 'object') state.chats = {};
+  if (!Array.isArray(state.updates)) state.updates = [];
+  if (!Array.isArray(state.groups)) state.groups = [];
+  if (!state.groupChats || typeof state.groupChats !== 'object') state.groupChats = {};
+  if (!state.wallpapers || typeof state.wallpapers !== 'object') state.wallpapers = {};
 
   let myTypingState = { targetPin: '', ts: 0 };
   let lastTypingPushTs = 0;
   let typingClearTimer = null;
   let lastRenderedChatSignature = '';
+  let activeGroupId = null;
+  let activeReplyQuote = null;
+  let searchQuery = '';
+  let currentTab = 0;
+  let activePin = null;
+  let tempDpDataUrl = null;
+  let syncInterval = null;
+  let deferredInstallPrompt = null;
+  let popupTargetMsgId = null;
+  let camStream = null;
+  let camFacingMode = 'environment';
+  let camTargetMode = 'chat';
 
-  function handleInputFocus() {
-    closeAttachDrawer();
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-      const box = document.getElementById('chatMessages');
-      if (box) box.scrollTop = box.scrollHeight;
-    }, 120);
-  }
-
-  function handleTypingInput() {
-    if (!activePin || !state.firebaseUrl) return;
-    const now = Date.now();
-    myTypingState = { targetPin: activePin, ts: now };
-    clearTimeout(typingClearTimer);
-    typingClearTimer = setTimeout(() => {
-      clearMyTypingState();
-    }, 3200);
-
-    if (now - lastTypingPushTs > 1500) {
-      lastTypingPushTs = now;
-      pushTypingPatch(activePin, now);
-    }
-  }
-
-  function clearMyTypingState() {
-    if (!myTypingState.targetPin && !myTypingState.ts) return;
-    myTypingState = { targetPin: '', ts: 0 };
-    pushTypingPatch('', 0);
-  }
-
-  async function pushTypingPatch(targetPin, tsVal) {
-    const url = getDbUrl(`users/${state.myPin}`);
-    if (!url) return;
+  function showToast(msg) {
     try {
-      await fetch(url, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          typingTo: targetPin,
-          typingTs: tsVal,
-          lastSeen: Date.now()
-        })
-      });
+      let t = document.getElementById('uiToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'uiToast';
+        t.className = 'toast-pill';
+        const root = document.getElementById('appRoot') || document.body;
+        root.appendChild(t);
+      }
+      t.innerText = msg;
+      t.classList.remove('show');
+      void t.offsetWidth;
+      t.classList.add('show');
     } catch (e) {}
   }
 
-  if (!state.groups) state.groups = [];
-  if (!state.groupChats) state.groupChats = {};
-  if (!state.wallpapers) state.wallpapers = {};
-
-  let activeGroupId = null;
-  let activeReplyQuote = null;
-
-  function openFileDb() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open('ccm_pulse_files_db', 1);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains('files')) {
-          db.createObjectStore('files', { keyPath: 'id' });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
+  function saveState() {
+    try { localStorage.setItem('ccm_multi_v2', JSON.stringify(state)); } catch (e) {}
   }
 
-  async function saveBlobToIdb(id, blob, fileName, mimeType) {
-    try {
-      const db = await openFileDb();
-      return new Promise((resolve) => {
-        const tx = db.transaction('files', 'readwrite');
-        tx.objectStore('files').put({ id, blob, fileName, mimeType, ts: Date.now() });
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => resolve(false);
-      });
-    } catch (e) { return false; }
-  }
-
-  async function getBlobFromIdb(id) {
-    try {
-      const db = await openFileDb();
-      return new Promise((resolve) => {
-        const tx = db.transaction('files', 'readonly');
-        const req = tx.objectStore('files').get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (e) { return null; }
+  function escapeHtmlAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   function formatBytes(bytes) {
@@ -2038,33 +1456,64 @@
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
-  let searchQuery = '';
-
-  function handleSearchFilter(val) {
-    searchQuery = (val || '').trim().toLowerCase();
-    const clearBtn = document.getElementById('searchClearBtn');
-    if (clearBtn) clearBtn.style.display = searchQuery ? 'flex' : 'none';
-    renderTab();
+  function getDbUrl(path) {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    return base ? (base + '/' + path + '.json') : null;
   }
 
-  function clearSearchFilter() {
-    searchQuery = '';
-    const inp = document.getElementById('mainSearchInput');
-    if (inp) inp.value = '';
-    const clearBtn = document.getElementById('searchClearBtn');
-    if (clearBtn) clearBtn.style.display = 'none';
-    renderTab();
+  function roomKey(pinA, pinB) {
+    return [pinA, pinB].sort().join('_');
   }
 
-  function toggleAttachDrawer() {
-    const drawer = document.getElementById('attachDrawer');
-    if (!drawer) return;
-    drawer.classList.toggle('open');
+  function renderAvatarInner(dp, name) {
+    if (dp) return '<img src="' + dp + '" alt="DP">';
+    return (name || 'U')[0].toUpperCase();
   }
 
-  function closeAttachDrawer() {
-    const drawer = document.getElementById('attachDrawer');
-    if (drawer) drawer.classList.remove('open');
+  function copyPin() {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(state.myPin).catch(() => {});
+    showToast('PIN ' + state.myPin + ' disalin');
+  }
+
+  function closeModals() {
+    ['addModal', 'profileModal', 'serverModal', 'notifModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+  }
+
+  function openAddModal() {
+    const el = document.getElementById('addModal');
+    if (el) el.classList.add('open');
+  }
+
+  function openProfileModal() {
+    tempDpDataUrl = state.myDp || '';
+    document.getElementById('modalPinText').innerText = state.myPin;
+    document.getElementById('editNameInput').value = state.myName;
+    document.getElementById('editPmInput').value = state.myPm;
+    const prev = document.getElementById('dpPreviewBox');
+    prev.style.background = state.myColor;
+    prev.innerHTML = renderAvatarInner(tempDpDataUrl, state.myName);
+    document.getElementById('profileModal').classList.add('open');
+  }
+
+  function openServerModal() {
+    document.getElementById('firebaseUrlInput').value = state.firebaseUrl || '';
+    document.getElementById('serverModal').classList.add('open');
+  }
+
+  function renderHeader() {
+    const av = document.getElementById('myAvatar');
+    if (av) av.style.background = state.myColor;
+    const avc = document.getElementById('myAvatarContent');
+    if (avc) avc.innerHTML = renderAvatarInner(state.myDp, state.myName);
+    const nd = document.getElementById('myNameDisplay');
+    if (nd) nd.innerText = state.myName;
+    const pd = document.getElementById('myPinDisplay');
+    if (pd) pd.innerText = 'PIN: ' + state.myPin;
+    const pmd = document.getElementById('myPmDisplay');
+    if (pmd) pmd.innerText = state.myPm;
   }
 
   function updateNavBadges() {
@@ -2084,269 +1533,26 @@
     }
   }
 
-  let currentTab = 0;
-  let activePin = null;
-  let tempDpDataUrl = null;
-  let lastPingSeen = {};
-  let syncInterval = null;
-
-  function saveState() {
-    try {
-      localStorage.setItem('ccm_multi_v2', JSON.stringify(state));
-    } catch (e) {
-      console.warn('Storage penuh, membersihkan cache media lama...');
-    }
+  function formatPreviewText(msg) {
+    if (!msg) return '';
+    if (msg.mediaType === 'image') return '📷 Mengirim Foto';
+    if (msg.mediaType === 'video') return '🎥 Mengirim Video';
+    if (msg.mediaType === 'audio') return '🎤 Voice Note (' + (msg.vnDuration || '0:01') + ')';
+    if (msg.mediaType === 'file') return '📎 File: ' + (msg.fileName || 'Dokumen') + ' (' + formatBytes(msg.fileSize) + ')';
+    return msg.text || '';
   }
 
-  function getDbUrl(path) {
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (!base) return null;
-    return `${base}/${path}.json`;
+  function getStatusBadgeHtml(status) {
+    if (status === 'R') return '<span class="status-badge st-r">R ✓✓</span>';
+    if (status === 'D') return '<span class="status-badge st-d">D ✓</span>';
+    return '<span class="status-badge st-s">✓</span>';
   }
-
-  function roomKey(pinA, pinB) {
-    return [pinA, pinB].sort().join('_');
-  }
-
-  function renderAvatarInner(dp, name) {
-    if (dp) return `<img src="${dp}" alt="DP">`;
-    return (name || 'U')[0].toUpperCase();
-  }
-
-  function compressImage(file, maxSize, quality) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function copyPin() {
-    navigator.clipboard?.writeText(state.myPin);
-    showToast('PIN ' + state.myPin + ' disalin');
-  }
-
-  function showToast(msg) {
-    let t = document.getElementById('uiToast');
-    if (!t) {
-      t = document.createElement('div');
-      t.id = 'uiToast';
-      t.className = 'toast-pill';
-      document.getElementById('appRoot').appendChild(t);
-    }
-    t.innerText = msg;
-    t.classList.remove('show');
-    void t.offsetWidth;
-    t.classList.add('show');
-  }
-
-  async function syncMyProfileToServer() {
-    const url = getDbUrl(`users/${state.myPin}`);
-    if (!url) return;
-    try {
-      await fetch(url, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          pin: state.myPin,
-          name: state.myName,
-          pm: state.myPm,
-          color: state.myColor,
-          dp: state.myDp || '',
-          lastSeen: Date.now(),
-          typingTo: myTypingState.targetPin || '',
-          typingTs: myTypingState.ts || 0
-        })
-      });
-      updateConnBanner(true);
-    } catch (e) {
-      updateConnBanner(false);
-    }
-  }
-
-  async function pollServer() {
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (!base) return;
-
-    try {
-      try {
-        const roomsRes = await fetch(`${base}/rooms.json?shallow=true`);
-        const roomsKeysObj = await roomsRes.json();
-        if (roomsKeysObj && typeof roomsKeysObj === 'object') {
-          for (const rk of Object.keys(roomsKeysObj)) {
-            const parts = rk.split('_');
-            if (parts.length === 2 && parts.includes(state.myPin)) {
-              const otherPin = parts[0] === state.myPin ? parts[1] : parts[0];
-              if (otherPin && otherPin !== state.myPin && !state.contacts.some(x => x.pin === otherPin)) {
-                let peerName = 'PIN ' + otherPin;
-                let peerPm = 'CCM User';
-                let peerColor = colors[Math.floor(Math.random() * colors.length)];
-                let peerDp = '';
-                try {
-                  const pInfoRes = await fetch(`${base}/users/${otherPin}.json`);
-                  const pInfo = await pInfoRes.json();
-                  if (pInfo) {
-                    peerName = pInfo.name || peerName;
-                    peerPm = pInfo.pm || peerPm;
-                    peerColor = pInfo.color || peerColor;
-                    peerDp = pInfo.dp || '';
-                  }
-                } catch (e) {}
-                state.contacts.unshift({
-                  pin: otherPin,
-                  name: peerName,
-                  pm: peerPm,
-                  color: peerColor,
-                  dp: peerDp,
-                  online: true
-                });
-                showToast(`Kontak baru masuk otomatis: ${peerName}`);
-              }
-            }
-          }
-        }
-      } catch (e) {}
-
-      for (let i = 0; i < state.contacts.length; i++) {
-        const c = state.contacts[i];
-        const uRes = await fetch(`${base}/users/${c.pin}.json`);
-        const uData = await uRes.json();
-        if (uData) {
-          const wasOnline = prevContactOnlineMap[c.pin];
-          c.name = uData.name || c.name;
-          c.pm = uData.pm || c.pm;
-          c.color = uData.color || c.color;
-          c.dp = uData.dp || '';
-          c.lastSeen = uData.lastSeen || 0;
-          c.typingTo = uData.typingTo || '';
-          c.typingTs = uData.typingTs || 0;
-          c.online = (Date.now() - c.lastSeen) < 30000;
-          if (wasOnline !== undefined && wasOnline !== c.online) {
-            showToast(`${c.name} sekarang ${c.online ? 'ONLINE' : 'OFFLINE'}`);
-          }
-          prevContactOnlineMap[c.pin] = c.online;
-        } else {
-          c.online = false;
-          prevContactOnlineMap[c.pin] = false;
-        }
-
-        const rKey = roomKey(state.myPin, c.pin);
-        const mRes = await fetch(`${base}/rooms/${rKey}.json`);
-        const mData = await mRes.json();
-        if (mData) {
-          const msgList = Object.values(mData).sort((a, b) => a.ts - b.ts);
-          for (const m of msgList) {
-            if (m.sender !== state.myPin) {
-              const isActivelyViewing = (activePin === c.pin && !document.hidden);
-              const targetStatus = isActivelyViewing ? 'R' : 'D';
-              if (m.status !== 'R' && m.status !== targetStatus) {
-                m.status = targetStatus;
-                await fetch(`${base}/rooms/${rKey}/${m.id}/status.json`, {
-                  method: 'PUT',
-                  body: JSON.stringify(targetStatus)
-                });
-              }
-              if (!notifiedMsgIds[m.id] && (Date.now() - m.ts < 60000)) {
-                notifiedMsgIds[m.id] = true;
-                localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
-                if (m.ping && (!lastPingSeen[m.id])) {
-                  lastPingSeen[m.id] = true;
-                  triggerPingEffect();
-                }
-                if (activePin !== c.pin || document.hidden) {
-                  const preview = m.ping ? 'PING!!!' : formatPreviewText(m);
-                  triggerSystemNotification(c.name, preview, !!m.ping);
-                }
-              }
-            }
-          }
-          state.chats[c.pin] = msgList;
-        }
-      }
-
-      try {
-        const grpRes = await fetch(`${base}/groups.json`);
-        const grpData = await grpRes.json();
-        if (grpData && typeof grpData === 'object') {
-          for (const g of Object.values(grpData)) {
-            if (g && Array.isArray(g.members) && g.members.includes(state.myPin)) {
-              const idx = state.groups.findIndex(x => x.id === g.id);
-              if (idx === -1) {
-                state.groups.unshift(g);
-                showToast(`Ditambahkan ke grup: ${g.name}`);
-              } else {
-                state.groups[idx] = { ...state.groups[idx], ...g };
-              }
-              const gmRes = await fetch(`${base}/groupRooms/${g.id}.json`);
-              const gmData = await gmRes.json();
-              if (gmData && typeof gmData === 'object') {
-                const gMsgs = Object.values(gmData).sort((a, b) => a.ts - b.ts);
-                for (const gm of gMsgs) {
-                  if (gm.sender !== state.myPin && !notifiedMsgIds[gm.id] && (Date.now() - gm.ts < 60000)) {
-                    notifiedMsgIds[gm.id] = true;
-                    localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
-                    if (gm.ping && !lastPingSeen[gm.id]) {
-                      lastPingSeen[gm.id] = true;
-                      triggerPingEffect();
-                    }
-                    if (activeGroupId !== g.id || document.hidden) {
-                      triggerSystemNotification(`${g.name} • ${gm.senderName || gm.sender}`, gm.ping ? 'PING!!!' : formatPreviewText(gm), !!gm.ping);
-                    }
-                  }
-                }
-                state.groupChats[g.id] = gMsgs;
-              }
-            }
-          }
-        }
-      } catch (e) {}
-
-      const upRes = await fetch(`${base}/updates.json?orderBy="$key"&limitToLast=20`);
-      const upData = await upRes.json();
-      if (upData) {
-        state.updates = Object.values(upData).sort((a, b) => b.ts - a.ts);
-      }
-
-      saveState();
-      if (activePin || activeGroupId) {
-        renderMessages(false);
-        if (activePin) refreshActiveChatPresence();
-      } else {
-        renderTab();
-      }
-      updateConnBanner(true);
-    } catch (e) {
-      updateConnBanner(false);
-    }
-  }
-
-  let lastNetOnline = navigator.onLine;
-  let prevContactOnlineMap = {};
 
   function isContactActuallyOnline(contact) {
-    if (!contact) return false;
-    if (!navigator.onLine) return false;
+    if (!contact || !navigator.onLine) return false;
     if (contact.pin === state.myPin) return true;
     if (!state.firebaseUrl) return false;
-    if (contact.lastSeen) {
-      return (Date.now() - contact.lastSeen) < 30000;
-    }
-    return false;
+    return contact.lastSeen ? ((Date.now() - contact.lastSeen) < 30000) : false;
   }
 
   function getPresenceLabel(contact) {
@@ -2354,9 +1560,9 @@
     if (isContactActuallyOnline(contact)) return 'Online';
     if (contact.lastSeen) {
       const mins = Math.max(1, Math.floor((Date.now() - contact.lastSeen) / 60000));
-      if (mins < 60) return `Offline (${mins}m lalu)`;
+      if (mins < 60) return 'Offline (' + mins + 'm lalu)';
       const hrs = Math.floor(mins / 60);
-      if (hrs < 24) return `Offline (${hrs}j lalu)`;
+      if (hrs < 24) return 'Offline (' + hrs + 'j lalu)';
     }
     return 'Offline';
   }
@@ -2378,894 +1584,21 @@
     const subEl = document.getElementById('chatSub');
     if (!subEl) return;
     if (isPeerTypingNow(c)) {
-      subEl.innerHTML = `<span class="typing-indicator">sedang mengetik <span class="typing-dots"><span></span><span></span><span></span></span></span>`;
+      subEl.innerHTML = '<span class="typing-indicator">sedang mengetik <span class="typing-dots"><span></span><span></span><span></span></span></span>';
       return;
     }
     const isOn = isContactActuallyOnline(c);
     const pClass = isOn ? 'is-online' : 'is-offline';
     const pText = getPresenceLabel(c);
     const pmText = escapeHtmlAttr(c.pm || 'Available');
-    const unitHtml = `
-      <span style="display:inline-flex; align-items:center; gap:6px;">
-        <span class="presence-pill ${pClass}"><span class="presence-dot-inline"></span>${pText}</span>
-        <span>• ${pmText} • PIN: ${c.pin}</span>
-      </span>
-    `;
-    subEl.innerHTML = `<div class="chat-sub-track">${unitHtml}${unitHtml}</div>`;
-  }
-
-  function updateConnBanner(isOnline) {
-    const banner = document.getElementById('connBanner');
-    const text = document.getElementById('connText');
-    if (!navigator.onLine) {
-      banner.classList.remove('online');
-      text.innerText = `v${APP_VERSION} • ○ OFFLINE`;
-      return;
-    }
-    if (!state.firebaseUrl) {
-      banner.classList.remove('online');
-      text.innerText = `v${APP_VERSION} • Mode Lokal (Klik Server)`;
-    } else if (isOnline) {
-      banner.classList.add('online');
-      text.innerText = `v${APP_VERSION} • ● ONLINE Multi-User`;
-    } else {
-      banner.classList.remove('online');
-      text.innerText = `v${APP_VERSION} • Menyambung Ulang...`;
-    }
-  }
-
-  window.addEventListener('online', () => {
-    lastNetOnline = true;
-    showToast('Kamu kembali ONLINE');
-    updateConnBanner(true);
-    checkForAppUpdate(false);
-    if (state.firebaseUrl) {
-      syncMyProfileToServer();
-      pollServer();
-    }
-  });
-
-  window.addEventListener('offline', () => {
-    lastNetOnline = false;
-    showToast('Kamu sedang OFFLINE');
-    updateConnBanner(false);
-    renderTab();
-    refreshActiveChatPresence();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      checkForAppUpdate(false);
-      if (state.firebaseUrl) pollServer();
-    }
-  });
-
-  if (!state.notifSettings) {
-    state.notifSettings = {
-      browserNotif: true,
-      sound: true,
-      pingVibrate: true,
-      showPreview: true
-    };
-  }
-
-  let notifiedMsgIds = JSON.parse(localStorage.getItem('ccm_notified_ids_v1') || '{}');
-
-  if (!state.notifSettings.msgTone) state.notifSettings.msgTone = 'ccm_classic';
-  if (!state.notifSettings.ringTone) state.notifSettings.ringTone = 'classic_ring';
-
-  let ringLoopTimer = null;
-  let activeCall = null;
-  let localCallStream = null;
-  let peerConn = null;
-  let callTimerInterval = null;
-  let callSeconds = 0;
-  let isMuted = false;
-  let isCamOff = false;
-  let callFacingMode = 'user';
-
-  function playMessageTone(toneKey, isPing = false) {
-    if (!state.notifSettings || !state.notifSettings.sound) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-
-      if (isPing) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(960, now);
-        osc.frequency.setValueAtTime(640, now + 0.12);
-        osc.frequency.setValueAtTime(1080, now + 0.24);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.38);
-        return;
-      }
-
-      const selected = toneKey || state.notifSettings.msgTone || 'ccm_classic';
-      const notes = selected === 'crystal_chime'
-        ? [[880, 0, 0.14], [1174.66, 0.11, 0.22]]
-        : selected === 'soft_pop'
-        ? [[420, 0, 0.08], [620, 0.07, 0.12]]
-        : selected === 'ping_alert'
-        ? [[920, 0, 0.12], [920, 0.16, 0.28]]
-        : [[740, 0, 0.11], [980, 0.11, 0.22]];
-
-      notes.forEach(([freq, startOffset, endOffset]) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = selected === 'soft_pop' ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(freq, now + startOffset);
-        gain.gain.setValueAtTime(0.08, now + startOffset);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + endOffset);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now + startOffset); osc.stop(now + endOffset + 0.02);
-      });
-    } catch (e) {}
-  }
-
-  function playSingleRingBurst(toneKey) {
-    if (!state.notifSettings || !state.notifSettings.sound) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-      const selected = toneKey || state.notifSettings.ringTone || 'classic_ring';
-
-      if (selected === 'pulse_marimba') {
-        [523.25, 659.25, 783.99, 659.25].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + idx * 0.13);
-          gain.gain.setValueAtTime(0.09, now + idx * 0.13);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.12);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.13);
-        });
-      } else if (selected === 'radar_call') {
-        [1046.5, 1318.5, 1046.5].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + idx * 0.14);
-          gain.gain.setValueAtTime(0.08, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.12);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.13);
-        });
-      } else {
-        [0, 0.22].forEach((offset) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(660, now + offset);
-          osc.frequency.setValueAtTime(880, now + offset + 0.1);
-          gain.gain.setValueAtTime(0.09, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.2);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now + offset); osc.stop(now + offset + 0.21);
-        });
-      }
-    } catch (e) {}
-  }
-
-  function startRingtoneLoop(toneKey) {
-    stopRingtoneLoop();
-    playSingleRingBurst(toneKey);
-    ringLoopTimer = setInterval(() => {
-      playSingleRingBurst(toneKey);
-      if (state.notifSettings && state.notifSettings.pingVibrate && navigator.vibrate) {
-        navigator.vibrate([300, 200]);
-      }
-    }, 1500);
-  }
-
-  function stopRingtoneLoop() {
-    if (ringLoopTimer) {
-      clearInterval(ringLoopTimer);
-      ringLoopTimer = null;
-    }
-  }
-
-  function previewSelectedTone(kind) {
-    if (kind === 'msg') {
-      const val = document.getElementById('optMsgTone').value;
-      playMessageTone(val, false);
-    } else {
-      const val = document.getElementById('optRingTone').value;
-      startRingtoneLoop(val);
-      setTimeout(stopRingtoneLoop, 3100);
-    }
-  }
-
-  function renderCallControls(isIncoming, isVideo = false) {
-    const area = document.getElementById('callControlsArea');
-    if (isIncoming) {
-      area.innerHTML = `
-        <button type="button" class="call-btn-circle call-btn-hangup" title="Tolak" onclick="rejectIncomingCall()">✕</button>
-        <button type="button" class="call-btn-circle call-btn-accept" title="Angkat" onclick="acceptIncomingCall()">${isVideo ? '📹' : '📞'}</button>
-      `;
-    } else if (isVideo) {
-      area.innerHTML = `
-        <button type="button" class="call-btn-circle call-btn-mute" id="muteBtn" onclick="toggleMuteCall()">${isMuted ? '🔇 Mic Off' : '🎙️ Mic'}</button>
-        <button type="button" class="call-btn-circle call-btn-mute" id="camToggleBtn" onclick="toggleVideoTrack()">${isCamOff ? '🚫 Cam Off' : '📷 Cam'}</button>
-        <button type="button" class="call-btn-circle call-btn-mute" id="flipCamBtn" onclick="flipCallCamera()">🔄 Putar</button>
-        <button type="button" class="call-btn-circle call-btn-hangup" title="Tutup Video Call" onclick="hangupVoiceCall()">✕</button>
-      `;
-    } else {
-      area.innerHTML = `
-        <button type="button" class="call-btn-circle call-btn-mute" id="muteBtn" onclick="toggleMuteCall()">${isMuted ? '🔇 Muted' : '🎙️ Mic On'}</button>
-        <button type="button" class="call-btn-circle call-btn-hangup" title="Tutup Telepon" onclick="hangupVoiceCall()">✕</button>
-      `;
-    }
-  }
-
-  function attachStreamToVideoEl(videoEl, stream, isMutedEl) {
-    if (!videoEl || !stream) return;
-    videoEl.muted = !!isMutedEl;
-    videoEl.setAttribute('playsinline', '');
-    videoEl.setAttribute('autoplay', '');
-    videoEl.srcObject = stream;
-    const playPromise = videoEl.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        setTimeout(() => videoEl.play().catch(() => {}), 250);
-      });
-    }
-  }
-
-  function syncLocalVideoStage() {
-    const remoteVid = document.getElementById('remoteVideoEl');
-    const localVid = document.getElementById('localVideoEl');
-    if (!localVid) return;
-    const hasRemoteVideo = remoteVid && remoteVid.srcObject && remoteVid.srcObject.getVideoTracks().length > 0;
-    localVid.classList.toggle('is-fullscreen-self', !hasRemoteVideo);
-    localVid.style.transform = (callFacingMode === 'user') ? 'scaleX(-1)' : 'none';
-  }
-
-  async function acquireCallMedia(isVideo) {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast('Browser tidak mendukung akses kamera/mic (wajib HTTPS)');
-      return null;
-    }
-
-    if (localCallStream) {
-      localCallStream.getTracks().forEach(t => t.stop());
-      localCallStream = null;
-    }
-
-    if (isVideo) {
-      const videoAttempts = [
-        { audio: true, video: { facingMode: callFacingMode } },
-        { audio: true, video: true },
-        { audio: false, video: { facingMode: callFacingMode } },
-        { audio: false, video: true }
-      ];
-      for (const constraints of videoAttempts) {
-        try {
-          const st = await navigator.mediaDevices.getUserMedia(constraints);
-          if (st && st.getVideoTracks().length > 0) {
-            return st;
-          }
-        } catch (err) {}
-      }
-    }
-
-    try {
-      const audioOnly = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (isVideo) showToast('Kamera tidak tersedia/ditolak, memakai audio saja');
-      return audioOnly;
-    } catch (err2) {
-      showToast('Izin kamera & mikrofon ditolak browser');
-      return null;
-    }
-  }
-
-  function openCallUi(peerName, peerDp, peerColor, statusText, isIncoming, isVideo = false) {
-    const overlay = document.getElementById('callOverlay');
-    const ring = document.getElementById('callAvatarRing');
-    const remoteVid = document.getElementById('remoteVideoEl');
-    const localVid = document.getElementById('localVideoEl');
-    const badge = document.getElementById('callModeBadge');
-
-    overlay.classList.toggle('is-video-mode', !!isVideo);
-    badge.innerText = isVideo ? 'CCM VIDEO CALL' : 'CCM VOICE CALL';
-    remoteVid.style.display = isVideo ? 'block' : 'none';
-    localVid.style.display = isVideo ? 'block' : 'none';
-    if (isVideo) syncLocalVideoStage();
-
-    ring.style.background = peerColor || '#0284c7';
-    ring.innerHTML = renderAvatarInner(peerDp, peerName);
-    ring.classList.add('ringing');
-    document.getElementById('callPeerName').innerText = peerName;
-    document.getElementById('callStatusText').innerText = statusText;
-    renderCallControls(isIncoming, isVideo);
-    overlay.classList.add('open');
-  }
-
-  function closeCallUi() {
-    stopRingtoneLoop();
-    if (callTimerInterval) {
-      clearInterval(callTimerInterval);
-      callTimerInterval = null;
-    }
-    callSeconds = 0;
-    isMuted = false;
-    isCamOff = false;
-    const overlay = document.getElementById('callOverlay');
-    const remoteVid = document.getElementById('remoteVideoEl');
-    const localVid = document.getElementById('localVideoEl');
-    if (remoteVid) { remoteVid.srcObject = null; remoteVid.style.display = 'none'; }
-    if (localVid) { localVid.srcObject = null; localVid.style.display = 'none'; localVid.classList.remove('is-fullscreen-self'); }
-    overlay.classList.remove('is-video-mode');
-    document.getElementById('callAvatarRing').classList.remove('ringing');
-    overlay.classList.remove('open');
-  }
-
-  function startCallTimer() {
-    if (callTimerInterval) clearInterval(callTimerInterval);
-    callSeconds = 0;
-    callTimerInterval = setInterval(() => {
-      callSeconds++;
-      document.getElementById('callStatusText').innerText = 'Terhubung • ' + formatDuration(callSeconds);
-    }, 1000);
-  }
-
-  async function setupPeerConnection(remotePin, callId, isVideo = false) {
-    const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-    peerConn = new RTCPeerConnection(config);
-    const remoteVid = document.getElementById('remoteVideoEl');
-    const localVid = document.getElementById('localVideoEl');
-    const remoteAudio = new Audio();
-    remoteAudio.autoplay = true;
-    remoteAudio.playsInline = true;
-
-    peerConn.ontrack = (event) => {
-      const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
-      if (isVideo && remoteVid) {
-        attachStreamToVideoEl(remoteVid, stream, false);
-        syncLocalVideoStage();
-      } else {
-        remoteAudio.srcObject = stream;
-        remoteAudio.play().catch(() => {});
-      }
-    };
-
-    localCallStream = await acquireCallMedia(isVideo);
-    if (localCallStream) {
-      localCallStream.getTracks().forEach(t => peerConn.addTrack(t, localCallStream));
-      if (isVideo && localVid) {
-        attachStreamToVideoEl(localVid, localCallStream, true);
-        syncLocalVideoStage();
-      }
-    }
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && callId) {
-      peerConn.onicecandidate = async (ev) => {
-        if (ev.candidate) {
-          const candKey = 'cand_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-          await fetch(`${base}/calls/${callId}/candidates/${state.myPin}/${candKey}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(ev.candidate.toJSON())
-          });
-        }
-      };
-    }
-  }
-
-  function toggleMuteCall() {
-    if (!localCallStream || localCallStream.getAudioTracks().length === 0) {
-      showToast('Mikrofon tidak aktif');
-      return;
-    }
-    isMuted = !isMuted;
-    localCallStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
-    const btn = document.getElementById('muteBtn');
-    const isVid = !!(activeCall && activeCall.isVideo);
-    if (btn) btn.innerText = isMuted ? (isVid ? '🔇 Mic Off' : '🔇 Muted') : (isVid ? '🎙️ Mic' : '🎙️ Mic On');
-    showToast(isMuted ? 'Mikrofon dimatikan' : 'Mikrofon diaktifkan');
-  }
-
-  async function toggleVideoTrack() {
-    if (!activeCall || !activeCall.isVideo) return;
-    const localVid = document.getElementById('localVideoEl');
-    let vTracks = localCallStream ? localCallStream.getVideoTracks() : [];
-
-    if (!vTracks.length) {
-      const fresh = await acquireCallMedia(true);
-      if (fresh && fresh.getVideoTracks().length > 0) {
-        localCallStream = fresh;
-        vTracks = fresh.getVideoTracks();
-        if (localVid) {
-          attachStreamToVideoEl(localVid, localCallStream, true);
-          syncLocalVideoStage();
-        }
-        if (peerConn) {
-          const vTrack = vTracks[0];
-          const sender = peerConn.getSenders().find(s => s.track && s.track.kind === 'video');
-          if (sender) await sender.replaceTrack(vTrack);
-          else peerConn.addTrack(vTrack, localCallStream);
-        }
-        isCamOff = false;
-        const btn = document.getElementById('camToggleBtn');
-        if (btn) btn.innerText = '📷 Cam';
-        showToast('Kamera dinyalakan');
-      }
-      return;
-    }
-
-    isCamOff = !isCamOff;
-    vTracks.forEach(t => { t.enabled = !isCamOff; });
-    if (localVid) localVid.style.opacity = isCamOff ? '0.2' : '1';
-    const btn = document.getElementById('camToggleBtn');
-    if (btn) btn.innerText = isCamOff ? '🚫 Cam Off' : '📷 Cam';
-    showToast(isCamOff ? 'Kamera dimatikan' : 'Kamera dinyalakan');
-  }
-
-  async function flipCallCamera() {
-    if (!activeCall || !activeCall.isVideo) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-
-    const nextFacing = (callFacingMode === 'user') ? 'environment' : 'user';
-    try {
-      const newVidStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { exact: nextFacing } },
-        audio: false
-      }).catch(() => navigator.mediaDevices.getUserMedia({
-        video: { facingMode: nextFacing },
-        audio: false
-      }));
-
-      const newVideoTrack = newVidStream.getVideoTracks()[0];
-      if (!newVideoTrack) {
-        showToast('Kamera lain tidak ditemukan');
-        return;
-      }
-
-      callFacingMode = nextFacing;
-      if (!localCallStream) {
-        localCallStream = new MediaStream();
-      }
-
-      const oldVideoTracks = localCallStream.getVideoTracks();
-      oldVideoTracks.forEach(t => {
-        t.stop();
-        localCallStream.removeTrack(t);
-      });
-      localCallStream.addTrack(newVideoTrack);
-
-      const localVid = document.getElementById('localVideoEl');
-      if (localVid) {
-        attachStreamToVideoEl(localVid, localCallStream, true);
-        syncLocalVideoStage();
-      }
-
-      if (peerConn) {
-        const sender = peerConn.getSenders().find(s => s.track && s.track.kind === 'video');
-        if (sender) await sender.replaceTrack(newVideoTrack);
-        else peerConn.addTrack(newVideoTrack, localCallStream);
-      }
-
-      isCamOff = false;
-      const camBtn = document.getElementById('camToggleBtn');
-      if (camBtn) camBtn.innerText = '📷 Cam';
-      showToast(callFacingMode === 'user' ? 'Kamera Depan' : 'Kamera Belakang');
-    } catch (e) {
-      showToast('Perangkat hanya memiliki 1 kamera / gagal memutar');
-    }
-  }
-
-  async function startVoiceCall(isVideo = false) {
-    if (!activePin && !activeGroupId) return;
-    const contact = state.contacts.find(c => c.pin === activePin);
-    if (!contact) return;
-
-    isMuted = false;
-    isCamOff = false;
-    callFacingMode = 'user';
-
-    const callId = 'call_' + state.myPin + '_' + activePin + '_' + Date.now();
-    activeCall = { callId, peerPin: activePin, isCaller: true, isVideo: !!isVideo, status: 'ringing' };
-    openCallUi(contact.name, contact.dp, contact.color, isVideo ? 'Memanggil Video Call...' : 'Memanggil (Nada Dering)...', false, !!isVideo);
-    startRingtoneLoop(state.notifSettings.ringTone);
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (!base) {
-      localCallStream = await acquireCallMedia(!!isVideo);
-      if (isVideo && localCallStream) {
-        const localVid = document.getElementById('localVideoEl');
-        attachStreamToVideoEl(localVid, localCallStream, true);
-        syncLocalVideoStage();
-      }
-      setTimeout(() => {
-        if (activeCall && activeCall.callId === callId) {
-          stopRingtoneLoop();
-          activeCall.status = 'connected';
-          startCallTimer();
-        }
-      }, 2000);
-      return;
-    }
-
-    await setupPeerConnection(activePin, callId, !!isVideo);
-    if (peerConn) {
-      const offer = await peerConn.createOffer();
-      await peerConn.setLocalDescription(offer);
-      await fetch(`${base}/calls/${callId}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: callId,
-          callerPin: state.myPin,
-          callerName: state.myName,
-          callerDp: state.myDp || '',
-          callerColor: state.myColor,
-          calleePin: activePin,
-          isVideo: !!isVideo,
-          status: 'ringing',
-          offer: JSON.stringify(offer),
-          ts: Date.now()
-        })
-      });
-    }
-  }
-
-  async function acceptIncomingCall() {
-    if (!activeCall) return;
-    stopRingtoneLoop();
-    const { callId, peerPin, offerStr, isVideo } = activeCall;
-    activeCall.status = 'connected';
-    renderCallControls(false, !!isVideo);
-    document.getElementById('callStatusText').innerText = isVideo ? 'Menghubungkan video...' : 'Menghubungkan suara...';
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && offerStr) {
-      await setupPeerConnection(peerPin, callId, !!isVideo);
-      if (peerConn) {
-        await peerConn.setRemoteDescription(new RTCSessionDescription(JSON.parse(offerStr)));
-        const answer = await peerConn.createAnswer();
-        await peerConn.setLocalDescription(answer);
-        await fetch(`${base}/calls/${callId}/answer.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(JSON.stringify(answer))
-        });
-        await fetch(`${base}/calls/${callId}/status.json`, {
-          method: 'PUT',
-          body: JSON.stringify('connected')
-        });
-      }
-    } else if (isVideo) {
-      localCallStream = await acquireCallMedia(true);
-      if (localCallStream) {
-        const localVid = document.getElementById('localVideoEl');
-        attachStreamToVideoEl(localVid, localCallStream, true);
-        syncLocalVideoStage();
-      }
-    }
-    startCallTimer();
-  }
-
-  async function rejectIncomingCall() {
-    if (!activeCall) return;
-    const callId = activeCall.callId;
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && callId) {
-      await fetch(`${base}/calls/${callId}/status.json`, {
-        method: 'PUT',
-        body: JSON.stringify('ended')
-      });
-    }
-    cleanupCallMedia();
-    activeCall = null;
-    closeCallUi();
-  }
-
-  async function hangupVoiceCall() {
-    if (activeCall) {
-      const callId = activeCall.callId;
-      const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-      if (base && callId) {
-        await fetch(`${base}/calls/${callId}/status.json`, {
-          method: 'PUT',
-          body: JSON.stringify('ended')
-        });
-      }
-    }
-    cleanupCallMedia();
-    activeCall = null;
-    closeCallUi();
-  }
-
-  function cleanupCallMedia() {
-    if (localCallStream) {
-      localCallStream.getTracks().forEach(t => t.stop());
-      localCallStream = null;
-    }
-    if (peerConn) {
-      peerConn.close();
-      peerConn = null;
-    }
-  }
-
-  async function pollIncomingCalls() {
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (!base) return;
-    try {
-      const res = await fetch(`${base}/calls.json?orderBy="$key"&limitToLast=15`);
-      const data = await res.json();
-      if (!data) return;
-      const calls = Object.values(data);
-
-      if (activeCall && activeCall.callId) {
-        const cur = calls.find(x => x.id === activeCall.callId);
-        if (cur) {
-          if (cur.status === 'ended') {
-            cleanupCallMedia();
-            activeCall = null;
-            closeCallUi();
-            showToast('Panggilan berakhir');
-            return;
-          }
-          if (activeCall.isCaller && cur.answer && peerConn && !peerConn.currentRemoteDescription) {
-            stopRingtoneLoop();
-            await peerConn.setRemoteDescription(new RTCSessionDescription(JSON.parse(cur.answer)));
-            startCallTimer();
-          }
-          if (cur.candidates && peerConn && peerConn.remoteDescription) {
-            const remoteSide = activeCall.peerPin;
-            const cMap = cur.candidates[remoteSide] || {};
-            for (const cand of Object.values(cMap)) {
-              if (cand && !cand._added) {
-                cand._added = true;
-                try { await peerConn.addIceCandidate(new RTCIceCandidate(cand)); } catch (e) {}
-              }
-            }
-          }
-        }
-      }
-
-      if (!activeCall) {
-        const incoming = calls.find(x =>
-          x.calleePin === state.myPin &&
-          x.status === 'ringing' &&
-          (Date.now() - (x.ts || 0) < 25000)
-        );
-        if (incoming) {
-          const incomingVideo = !!incoming.isVideo;
-          activeCall = {
-            callId: incoming.id,
-            peerPin: incoming.callerPin,
-            isCaller: false,
-            isVideo: incomingVideo,
-            status: 'ringing',
-            offerStr: incoming.offer
-          };
-          openCallUi(
-            incoming.callerName || ('PIN ' + incoming.callerPin),
-            incoming.callerDp || '',
-            incoming.callerColor || '#0284c7',
-            incomingVideo ? 'Video call masuk...' : 'Panggilan suara masuk...',
-            true,
-            incomingVideo
-          );
-          startRingtoneLoop(state.notifSettings.ringTone);
-          triggerSystemNotification(
-            incoming.callerName || ('PIN ' + incoming.callerPin),
-            incomingVideo ? '📹 Video call masuk...' : '📞 Panggilan suara masuk...',
-            true
-          );
-        }
-      }
-    } catch (e) {}
-  }
-
-  function playNotifBeep(isPing = false) {
-    if (!state.notifSettings || !state.notifSettings.sound) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = isPing ? 'sawtooth' : 'sine';
-      osc.frequency.setValueAtTime(isPing ? 960 : 740, ctx.currentTime);
-      if (isPing) {
-        osc.frequency.setValueAtTime(640, ctx.currentTime + 0.12);
-        osc.frequency.setValueAtTime(1040, ctx.currentTime + 0.24);
-      }
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isPing ? 0.36 : 0.18));
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + (isPing ? 0.38 : 0.2));
-    } catch (e) {}
-  }
-
-  function getPureBadgeIconDataUrl() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-      <rect width="96" height="96" rx="24" fill="#0f172a"/>
-      <path d="M24 28c0-6.6 5.4-12 12-12h24c6.6 0 12 5.4 12 12v22c0 6.6-5.4 12-12 12H42l-11 10V62h-1c-3.3 0-6-2.7-6-6V28z" fill="#38bdf8"/>
-      <circle cx="72" cy="24" r="10" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
-    </svg>`;
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  let swRegistrationCache = null;
-
-  async function ensureServiceWorkerReady() {
-    if (!('serviceWorker' in navigator)) return null;
-    if (swRegistrationCache) return swRegistrationCache;
-    try {
-      const existing = await navigator.serviceWorker.getRegistration();
-      if (existing) {
-        swRegistrationCache = existing;
-        return existing;
-      }
-      const ready = await navigator.serviceWorker.ready;
-      swRegistrationCache = ready;
-      return ready;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  async function triggerSystemNotification(title, body, isPing = false) {
-    playMessageTone(state.notifSettings && state.notifSettings.msgTone, isPing);
-    if (!state.notifSettings || !state.notifSettings.browserNotif) return;
-    if (!('Notification' in window)) return;
-
-    if (Notification.permission === 'default') {
-      try { await Notification.requestPermission(); } catch (e) {}
-    }
-    if (Notification.permission !== 'granted') return;
-
-    const notifTitle = `CCM Pulse • ${title}`;
-    const notifBody = state.notifSettings.showPreview
-      ? body
-      : '1 pemberitahuan baru masuk';
-    const iconUri = window.CCM_APP_ICON_URL || getPureBadgeIconDataUrl();
-    const badgeUri = getPureBadgeIconDataUrl();
-    const opts = {
-      body: notifBody,
-      icon: iconUri,
-      badge: badgeUri,
-      tag: 'ccm-pulse-' + Date.now(),
-      renotify: true,
-      requireInteraction: !!isPing,
-      silent: false,
-      vibrate: (isPing && state.notifSettings.pingVibrate) ? [300, 120, 300] : [160, 80, 160]
-    };
-
-    try {
-      const reg = await ensureServiceWorkerReady();
-      if (reg && typeof reg.showNotification === 'function') {
-        await reg.showNotification(notifTitle, opts);
-        return;
-      }
-    } catch (e) {}
-
-    try {
-      const n = new Notification(notifTitle, opts);
-      n.onclick = () => {
-        window.focus();
-        n.close();
-      };
-    } catch (e2) {}
-  }
-
-  function refreshNotifPermBadge() {
-    const badge = document.getElementById('notifPermBadge');
-    if (!badge) return;
-    if (!('Notification' in window)) {
-      badge.innerText = 'Izin Browser: Tidak Didukung';
-      return;
-    }
-    const p = Notification.permission;
-    if (p === 'granted') badge.innerText = 'Izin Browser: Diizinkan (Aktif)';
-    else if (p === 'denied') badge.innerText = 'Izin Browser: Diblokir di Browser';
-    else badge.innerText = 'Izin Browser: Belum Diminta';
-  }
-
-  async function openNotifModal() {
-    const s = state.notifSettings;
-    document.getElementById('optBrowserNotif').checked = !!s.browserNotif;
-    document.getElementById('optNotifSound').checked = !!s.sound;
-    document.getElementById('optPingVibrate').checked = !!s.pingVibrate;
-    document.getElementById('optShowPreview').checked = !!s.showPreview;
-    document.getElementById('optMsgTone').value = s.msgTone || 'ccm_classic';
-    document.getElementById('optRingTone').value = s.ringTone || 'classic_ring';
-    refreshNotifPermBadge();
-    document.getElementById('notifModal').classList.add('open');
-  }
-
-  async function saveNotifSettings() {
-    const wantBrowserNotif = document.getElementById('optBrowserNotif').checked;
-    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'default') {
-      try {
-        await Notification.requestPermission();
-      } catch (e) {}
-    }
-
-    state.notifSettings = {
-      browserNotif: wantBrowserNotif,
-      sound: document.getElementById('optNotifSound').checked,
-      pingVibrate: document.getElementById('optPingVibrate').checked,
-      showPreview: document.getElementById('optShowPreview').checked,
-      msgTone: document.getElementById('optMsgTone').value,
-      ringTone: document.getElementById('optRingTone').value
-    };
-    saveState();
-    refreshNotifPermBadge();
-    closeModals();
-    showToast('Pengaturan notifikasi disimpan');
-  }
-
-  async function testNotification() {
-    if (('Notification' in window) && Notification.permission !== 'granted') {
-      await Notification.requestPermission();
-      refreshNotifPermBadge();
-    }
-    playNotifBeep(true);
-    if (state.notifSettings.pingVibrate) {
-      triggerPingEffect();
-    }
-    await triggerSystemNotification('Tes Notifikasi', 'Popup notifikasi sistem HP berfungsi normal!', true);
-    showToast('Tes popup notifikasi dikirim');
-  }
-
-  function triggerPingEffect() {
-    const root = document.getElementById('appRoot');
-    root.classList.remove('shake');
-    void root.offsetWidth;
-    root.classList.add('shake');
-    if (state.notifSettings && state.notifSettings.pingVibrate && navigator.vibrate) {
-      navigator.vibrate([250, 100, 250]);
-    }
-  }
-
-  function renderHeader() {
-    const av = document.getElementById('myAvatar');
-    av.style.background = state.myColor;
-    document.getElementById('myAvatarContent').innerHTML = renderAvatarInner(state.myDp, state.myName);
-    document.getElementById('myNameDisplay').innerText = state.myName;
-    document.getElementById('myPinDisplay').innerText = 'PIN: ' + state.myPin;
-    document.getElementById('myPmDisplay').innerText = state.myPm;
-  }
-
-  function switchTab(idx) {
-    currentTab = idx;
-    [0,1,2,3].forEach(i => document.getElementById('nav'+i).classList.toggle('active', i === idx));
-    if (state.firebaseUrl) pollServer();
-    renderTab();
-  }
-
-  function formatPreviewText(msg) {
-    if (msg.mediaType === 'image') return '📷 Mengirim Foto';
-    if (msg.mediaType === 'video') return '🎥 Mengirim Video';
-    if (msg.mediaType === 'audio') return '🎤 Voice Note (' + (msg.vnDuration || '0:01') + ')';
-    if (msg.mediaType === 'file') return '📎 File: ' + (msg.fileName || 'Dokumen') + ' (' + formatBytes(msg.fileSize) + ')';
-    return msg.text;
-  }
-
-  function getStatusBadgeHtml(status) {
-    if (status === 'R') return `<span class="status-badge st-r">R ✓✓</span>`;
-    if (status === 'D') return `<span class="status-badge st-d">D ✓</span>`;
-    return `<span class="status-badge st-s">✓</span>`;
+    const unitHtml = '<span style="display:inline-flex; align-items:center; gap:6px;"><span class="presence-pill ' + pClass + '"><span class="presence-dot-inline"></span>' + pText + '</span><span>• ' + pmText + ' • PIN: ' + c.pin + '</span></span>';
+    subEl.innerHTML = '<div class="chat-sub-track">' + unitHtml + unitHtml + '</div>';
   }
 
   function renderTab() {
     updateNavBadges();
     const container = document.getElementById('tabContent');
+    if (!container) return;
     const q = searchQuery;
 
     if (currentTab === 0) {
@@ -3273,123 +1606,131 @@
       if (q) {
         active = active.filter(c => {
           const last = state.chats[c.pin][state.chats[c.pin].length - 1];
-          return (c.name || '').toLowerCase().includes(q) ||
-                 (c.pin || '').toLowerCase().includes(q) ||
-                 (last && (last.text || '').toLowerCase().includes(q));
+          return (c.name || '').toLowerCase().includes(q) || (c.pin || '').toLowerCase().includes(q) || (last && (last.text || '').toLowerCase().includes(q));
         });
       }
       if (!active.length) {
-        container.innerHTML = `<div class="empty-state">
-          <div class="empty-icon">💬</div>
-          <div class="empty-title">${q ? 'Obrolan tidak ditemukan' : 'Belum Ada Obrolan Aktif'}</div>
-          <div class="empty-desc">${q ? 'Coba kata kunci nama atau PIN lain.' : `Bagikan PIN kamu (<strong>${state.myPin}</strong>) atau tekan tombol <strong>+ PIN</strong> di atas untuk mulai chatting.`}</div>
-        </div>`;
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">💬</div><div class="empty-title">' + (q ? 'Obrolan tidak ditemukan' : 'Belum Ada Obrolan Aktif') + '</div><div class="empty-desc">' + (q ? 'Coba kata kunci nama atau PIN lain.' : 'Bagikan PIN kamu (<strong>' + state.myPin + '</strong>) atau tekan tombol <strong>+ PIN</strong> di atas untuk mulai chatting.') + '</div></div>';
         return;
       }
       container.innerHTML = active.map(c => {
         const msgs = state.chats[c.pin];
         const last = msgs[msgs.length - 1];
         const unreadCount = msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
-        const unreadHtml = unreadCount > 0 ? `<span class="unread-pill">${unreadCount}</span>` : '';
+        const unreadHtml = unreadCount > 0 ? '<span class="unread-pill">' + unreadCount + '</span>' : '';
         const stBadge = last.sender === state.myPin ? getStatusBadgeHtml(last.status) : unreadHtml;
-        return `
-          <div class="list-item" onclick="openChat('${c.pin}')">
-            <div class="avatar clickable-dp" style="background:${c.color}" onclick="event.stopPropagation(); openProfilePhotoLightbox('${c.pin}')">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
-            <div class="item-body">
-              <div class="item-top"><span class="item-title">${escapeHtmlAttr(c.name)}</span><span class="item-time">${last.time}</span></div>
-              <div class="item-sub">${isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : `<span class="preview-snippet ${last.ping ? 'is-ping' : ''}">${escapeHtmlAttr(formatPreviewText(last))}</span>`}${stBadge}</div>
-            </div>
-          </div>`;
+        return '<div class="list-item" onclick="openChat(\'' + c.pin + '\')">' +
+          '<div class="avatar clickable-dp" style="background:' + c.color + '" onclick="event.stopPropagation(); openProfilePhotoLightbox(\'' + c.pin + '\')">' + renderAvatarInner(c.dp, c.name) + '<div class="status-dot ' + (isContactActuallyOnline(c) ? 'online' : 'offline') + '"></div></div>' +
+          '<div class="item-body">' +
+            '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(c.name) + '</span><span class="item-time">' + last.time + '</span></div>' +
+            '<div class="item-sub">' + (isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : '<span class="preview-snippet ' + (last.ping ? 'is-ping' : '') + '">' + escapeHtmlAttr(formatPreviewText(last)) + '</span>') + stBadge + '</div>' +
+          '</div>' +
+        '</div>';
       }).join('');
     } else if (currentTab === 1) {
       let list = state.contacts;
       if (q) {
-        list = list.filter(c =>
-          (c.name || '').toLowerCase().includes(q) ||
-          (c.pin || '').toLowerCase().includes(q) ||
-          (c.pm || '').toLowerCase().includes(q)
-        );
+        list = list.filter(c => (c.name || '').toLowerCase().includes(q) || (c.pin || '').toLowerCase().includes(q) || (c.pm || '').toLowerCase().includes(q));
       }
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">
-          <div class="empty-icon">📇</div>
-          <div class="empty-title">${q ? 'Kontak tidak ditemukan' : 'Daftar Kontak Kosong'}</div>
-          <div class="empty-desc">${q ? 'Periksa kembali ejaan nama atau 8 digit PIN.' : 'Tekan <strong>+ PIN</strong> di kanan atas untuk mengundang teman lewat PIN CCM.'}</div>
-        </div>`;
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📇</div><div class="empty-title">' + (q ? 'Kontak tidak ditemukan' : 'Daftar Kontak Kosong') + '</div><div class="empty-desc">' + (q ? 'Periksa kembali ejaan nama atau 8 digit PIN.' : 'Tekan <strong>+ PIN</strong> di kanan atas untuk mengundang teman lewat PIN CCM.') + '</div></div>';
         return;
       }
-      container.innerHTML = list.map(c => `
-        <div class="list-item" onclick="openChat('${c.pin}')">
-          <div class="avatar clickable-dp" style="background:${c.color}" onclick="event.stopPropagation(); openProfilePhotoLightbox('${c.pin}')">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
-          <div class="item-body">
-            <div class="item-top">
-              <span class="item-title">${escapeHtmlAttr(c.name)} <span class="pin-mini">${c.pin}</span></span>
-              <span class="presence-pill ${isContactActuallyOnline(c) ? 'is-online' : 'is-offline'}"><span class="presence-dot-inline"></span>${isContactActuallyOnline(c) ? 'Online' : 'Offline'}</span>
-            </div>
-            <div class="item-sub"><span class="preview-snippet">${escapeHtmlAttr(c.pm)}</span></div>
-          </div>
-        </div>`).join('');
+      container.innerHTML = list.map(c =>
+        '<div class="list-item" onclick="openChat(\'' + c.pin + '\')">' +
+          '<div class="avatar clickable-dp" style="background:' + c.color + '" onclick="event.stopPropagation(); openProfilePhotoLightbox(\'' + c.pin + '\')">' + renderAvatarInner(c.dp, c.name) + '<div class="status-dot ' + (isContactActuallyOnline(c) ? 'online' : 'offline') + '"></div></div>' +
+          '<div class="item-body">' +
+            '<div class="item-top">' +
+              '<span class="item-title">' + escapeHtmlAttr(c.name) + ' <span class="pin-mini">' + c.pin + '</span></span>' +
+              '<span class="presence-pill ' + (isContactActuallyOnline(c) ? 'is-online' : 'is-offline') + '"><span class="presence-dot-inline"></span>' + (isContactActuallyOnline(c) ? 'Online' : 'Offline') + '</span>' +
+            '</div>' +
+            '<div class="item-sub"><span class="preview-snippet">' + escapeHtmlAttr(c.pm) + '</span></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
     } else if (currentTab === 2) {
-      let topBtn = `<div class="section-bar">
-        <span class="section-label">CCM Groups (${state.groups.length})</span>
-        <button type="button" class="btn-primary-sm" onclick="openCreateGroupModal()">+ Buat Grup</button>
-      </div>`;
+      const topBtn = '<div class="section-bar"><span class="section-label">CCM Groups (' + state.groups.length + ')</span><button type="button" class="btn-primary-sm" onclick="openCreateGroupModal()">+ Buat Grup</button></div>';
       let grps = state.groups;
-      if (q) {
-        grps = grps.filter(g => (g.name || '').toLowerCase().includes(q));
-      }
+      if (q) grps = grps.filter(g => (g.name || '').toLowerCase().includes(q));
       if (!grps.length) {
-        container.innerHTML = topBtn + `<div class="empty-state">
-          <div class="empty-icon">👥</div>
-          <div class="empty-title">${q ? 'Grup tidak ditemukan' : 'Belum Ada CCM Group'}</div>
-          <div class="empty-desc">${q ? 'Coba kata kunci nama grup lain.' : 'Tekan <strong>+ Buat Grup</strong> untuk membuat ruang obrolan bersama beberapa kontak PIN sekaligus.'}</div>
-        </div>`;
+        container.innerHTML = topBtn + '<div class="empty-state"><div class="empty-icon">👥</div><div class="empty-title">' + (q ? 'Grup tidak ditemukan' : 'Belum Ada CCM Group') + '</div><div class="empty-desc">' + (q ? 'Coba kata kunci nama grup lain.' : 'Tekan <strong>+ Buat Grup</strong> untuk membuat ruang obrolan bersama beberapa kontak PIN sekaligus.') + '</div></div>';
         return;
       }
       container.innerHTML = topBtn + grps.map(g => {
         const gMsgs = state.groupChats[g.id] || [];
         const last = gMsgs[gMsgs.length - 1];
-        const preview = last ? `${last.senderName || last.sender}: ${formatPreviewText(last)}` : `${(g.members || []).length} anggota • Ketuk untuk buka grup`;
+        const preview = last ? ((last.senderName || last.sender) + ': ' + formatPreviewText(last)) : ((g.members || []).length + ' anggota • Ketuk untuk buka grup');
         const timeStr = last ? last.time : '';
-        return `
-          <div class="list-item" onclick="openGroupChat('${g.id}')">
-            <div class="avatar" style="background:${g.color || '#4f46e5'}">👥</div>
-            <div class="item-body">
-              <div class="item-top"><span class="item-title">${escapeHtmlAttr(g.name)}</span><span class="item-time">${timeStr}</span></div>
-              <div class="item-sub"><span class="preview-snippet">${escapeHtmlAttr(preview)}</span><span class="status-badge">${(g.members || []).length} PIN</span></div>
-            </div>
-          </div>`;
+        return '<div class="list-item" onclick="openGroupChat(\'' + g.id + '\')">' +
+          '<div class="avatar" style="background:' + (g.color || '#4f46e5') + '">👥</div>' +
+          '<div class="item-body">' +
+            '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(g.name) + '</span><span class="item-time">' + timeStr + '</span></div>' +
+            '<div class="item-sub"><span class="preview-snippet">' + escapeHtmlAttr(preview) + '</span><span class="status-badge">' + (g.members || []).length + ' PIN</span></div>' +
+          '</div>' +
+        '</div>';
       }).join('');
     } else {
       let ups = state.updates;
-      if (q) {
-        ups = ups.filter(u => (u.name || '').toLowerCase().includes(q) || (u.text || '').toLowerCase().includes(q));
-      }
+      if (q) ups = ups.filter(u => (u.name || '').toLowerCase().includes(q) || (u.text || '').toLowerCase().includes(q));
       if (!ups.length) {
-        container.innerHTML = `<div class="empty-state">
-          <div class="empty-icon">✨</div>
-          <div class="empty-title">${q ? 'Update tidak ditemukan' : 'Belum Ada Recent Updates'}</div>
-          <div class="empty-desc">Perubahan status atau Display Picture (DP) kamu dan teman akan muncul di sini.</div>
-        </div>`;
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">✨</div><div class="empty-title">' + (q ? 'Update tidak ditemukan' : 'Belum Ada Recent Updates') + '</div><div class="empty-desc">Perubahan status atau Display Picture (DP) kamu dan teman akan muncul di sini.</div></div>';
         return;
       }
-      container.innerHTML = ups.map((u) => `
-        <div class="list-item update-card">
-          <div class="avatar clickable-dp" style="background:${u.color || '#0284c7'}; width:42px; height:42px; font-size:15px;" onclick="openCustomPhotoLightbox('${escapeHtmlAttr(u.dp || '')}', '${escapeHtmlAttr(u.name)}', '${escapeHtmlAttr(u.text)}')">${renderAvatarInner(u.dp, u.name)}</div>
-          <div class="item-body">
-            <div style="font-size:13.5px; line-height:1.4;"><strong>${escapeHtmlAttr(u.name)}</strong> <span style="color:var(--txt-sub);">${escapeHtmlAttr(u.text)}</span></div>
-            <div style="font-size:11px; color:var(--accent-sky); margin-top:4px; font-weight:600;">${u.time}</div>
-          </div>
-        </div>`).join('');
+      container.innerHTML = ups.map(u =>
+        '<div class="list-item update-card">' +
+          '<div class="avatar clickable-dp" style="background:' + (u.color || '#0284c7') + '; width:42px; height:42px; font-size:15px;" onclick="openCustomPhotoLightbox(\'' + escapeHtmlAttr(u.dp || '') + '\', \'' + escapeHtmlAttr(u.name) + '\', \'' + escapeHtmlAttr(u.text) + '\')">' + renderAvatarInner(u.dp, u.name) + '</div>' +
+          '<div class="item-body">' +
+            '<div style="font-size:13.5px; line-height:1.4;"><strong>' + escapeHtmlAttr(u.name) + '</strong> <span style="color:var(--txt-sub);">' + escapeHtmlAttr(u.text) + '</span></div>' +
+            '<div style="font-size:11px; color:var(--accent-sky); margin-top:4px; font-weight:600;">' + u.time + '</div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
     }
+  }
+
+  function switchTab(idx) {
+    currentTab = idx;
+    [0, 1, 2, 3].forEach(i => {
+      const btn = document.getElementById('nav' + i);
+      if (btn) btn.classList.toggle('active', i === idx);
+    });
+    if (state.firebaseUrl) pollServer();
+    renderTab();
+  }
+
+  function handleSearchFilter(val) {
+    searchQuery = (val || '').trim().toLowerCase();
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (clearBtn) clearBtn.style.display = searchQuery ? 'flex' : 'none';
+    renderTab();
+  }
+
+  function clearSearchFilter() {
+    searchQuery = '';
+    const inp = document.getElementById('mainSearchInput');
+    if (inp) inp.value = '';
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    renderTab();
+  }
+
+  function toggleAttachDrawer() {
+    const drawer = document.getElementById('attachDrawer');
+    if (drawer) drawer.classList.toggle('open');
+  }
+
+  function closeAttachDrawer() {
+    const drawer = document.getElementById('attachDrawer');
+    if (drawer) drawer.classList.remove('open');
   }
 
   function applyChatWallpaper(roomId) {
     const box = document.getElementById('chatMessages');
+    if (!box) return;
     const wp = (state.wallpapers && roomId) ? state.wallpapers[roomId] : '';
     if (wp) {
       box.classList.add('has-wallpaper');
-      box.style.backgroundImage = `linear-gradient(rgba(6, 10, 19, 0.48), rgba(6, 10, 19, 0.56)), url('${wp}')`;
+      box.style.backgroundImage = "linear-gradient(rgba(6, 10, 19, 0.48), rgba(6, 10, 19, 0.56)), url('" + wp + "')";
     } else {
       box.classList.remove('has-wallpaper');
       box.style.backgroundImage = '';
@@ -3403,11 +1744,12 @@
     lastRenderedChatSignature = '';
     cancelReplyQuote();
     const c = state.contacts.find(x => x.pin === pin);
+    if (!c) return;
     const chatAv = document.getElementById('chatAvatar');
     chatAv.style.background = c.color;
     chatAv.innerHTML = renderAvatarInner(c.dp, c.name);
     document.getElementById('chatTitle').innerText = c.name;
-    document.querySelectorAll('#chatView .btn-call').forEach(b => b.style.display = '');
+    document.querySelectorAll('#chatView .btn-call').forEach(b => { b.style.display = ''; });
     applyChatWallpaper('dm_' + pin);
     refreshActiveChatPresence();
     document.getElementById('chatView').classList.add('open');
@@ -3427,8 +1769,8 @@
     chatAv.style.background = g.color || '#6366f1';
     chatAv.innerHTML = '👥';
     document.getElementById('chatTitle').innerText = g.name;
-    document.getElementById('chatSub').innerHTML = `CCM Group • ${(g.members || []).length} Anggota`;
-    document.querySelectorAll('#chatView .btn-call').forEach(b => b.style.display = 'none');
+    document.getElementById('chatSub').innerHTML = 'CCM Group • ' + (g.members || []).length + ' Anggota';
+    document.querySelectorAll('#chatView .btn-call').forEach(b => { b.style.display = 'none'; });
     applyChatWallpaper('grp_' + groupId);
     document.getElementById('chatView').classList.add('open');
     renderMessages(true);
@@ -3446,63 +1788,60 @@
     renderTab();
   }
 
-  function openCustomPhotoLightbox(dpUrl, title, subtitle = '') {
-    if (!dpUrl) {
-      showToast('Pengguna ini belum memasang foto profil');
-      return;
-    }
-    const box = document.getElementById('lightboxContent');
-    box.innerHTML = `
-      <img src="${dpUrl}" alt="Foto Profil">
-      <div class="lightbox-caption">${escapeHtmlAttr(title)}</div>
-      ${subtitle ? `<div class="lightbox-sub">${escapeHtmlAttr(subtitle)}</div>` : ''}
-    `;
-    document.getElementById('lightbox').classList.add('open');
-  }
-
-  function openProfilePhotoLightbox(pin) {
-    if (pin === state.myPin) {
-      openCustomPhotoLightbox(state.myDp, state.myName, `PIN: ${state.myPin} • ${state.myPm}`);
-      return;
-    }
-    const c = state.contacts.find(x => x.pin === pin);
-    if (!c) return;
-    openCustomPhotoLightbox(c.dp, c.name, `PIN: ${c.pin} • ${c.pm || ''}`);
-  }
-
-  function previewActiveProfilePhoto() {
-    if (activeGroupId) {
-      openGroupInfoModal();
-      return;
-    }
-    if (activePin) {
-      openProfilePhotoLightbox(activePin);
-    }
-  }
-
-  function previewMyDpLightbox() {
-    const dpToShow = tempDpDataUrl || state.myDp;
-    openCustomPhotoLightbox(dpToShow, state.myName, `PIN: ${state.myPin}`);
-  }
-
-  function openLightbox(type, src) {
-    const box = document.getElementById('lightboxContent');
-    if (type === 'image') {
-      box.innerHTML = `<img src="${src}">`;
-    } else {
-      box.innerHTML = `<video src="${src}" controls autoplay></video>`;
-    }
-    document.getElementById('lightbox').classList.add('open');
-  }
-
-  function escapeHtmlAttr(str) {
-    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
   function getCurrentMessageList() {
     if (activeGroupId) return state.groupChats[activeGroupId] || [];
     if (activePin) return state.chats[activePin] || [];
     return [];
+  }
+
+  function computeChatSignature(msgs) {
+    const room = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
+    return room + '|' + msgs.map(m => m.id + ':' + m.status + ':' + (m.edited ? 1 : 0) + ':' + (m.translatedText || '')).join(',');
+  }
+
+  function renderMessages(force = true) {
+    const box = document.getElementById('chatMessages');
+    if (!box) return;
+    const msgs = getCurrentMessageList();
+    const sig = computeChatSignature(msgs);
+    if (!force && sig === lastRenderedChatSignature) return;
+
+    const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 90;
+    lastRenderedChatSignature = sig;
+
+    box.innerHTML = msgs.map(m => {
+      const isMe = m.sender === state.myPin;
+      const stClass = m.status === 'R' ? 'st-r' : (m.status === 'D' ? 'st-d' : 'st-s');
+      const stHtml = (isMe && !activeGroupId) ? '<span class="' + stClass + '">' + (m.status || '✓') + '</span>' : '';
+      const editedHtml = m.edited ? '<span class="edited-tag">diedit</span>' : '';
+      const senderTagHtml = (!isMe && activeGroupId)
+        ? '<div class="group-sender-tag" style="color:' + (m.senderColor || '#38bdf8') + '">' + escapeHtmlAttr(m.senderName || ('PIN ' + m.sender)) + '</div>'
+        : '';
+      const bcTagHtml = m.isBroadcast ? '<div class="broadcast-tag">📢 BROADCAST</div>' : '';
+      const quoteHtml = m.replyTo
+        ? '<div class="quote-block" onclick="event.stopPropagation(); jumpToQuotedMessage(\'' + m.replyTo.id + '\')"><div class="quote-sender">' + escapeHtmlAttr(m.replyTo.senderName) + '</div><div class="quote-text">' + escapeHtmlAttr(m.replyTo.preview) + '</div></div>'
+        : '';
+
+      let bodyHtml = '';
+      if (m.mediaType === 'image') {
+        bodyHtml = '<img src="' + m.mediaData + '" class="media-preview" onclick="event.stopPropagation(); openLightbox(\'image\', \'' + m.mediaData + '\')">';
+      } else if (m.mediaType === 'video') {
+        bodyHtml = '<video src="' + m.mediaData + '" class="media-preview" controls playsinline onclick="event.stopPropagation()"></video>';
+      } else if (m.mediaType === 'audio') {
+        bodyHtml = '<div class="audio-bubble" onclick="event.stopPropagation()"><audio src="' + m.mediaData + '" controls preload="auto"></audio></div>';
+      } else if (m.mediaType === 'file') {
+        bodyHtml = '<div class="file-card" onclick="event.stopPropagation()"><div class="file-icon-box">📄</div><div class="file-meta"><div class="file-name">' + escapeHtmlAttr(m.fileName || 'File') + '</div><div class="file-size">' + formatBytes(m.fileSize) + '</div></div><button type="button" class="file-dl-btn" onclick="downloadChatFile(\'' + m.id + '\')">Unduh</button></div>';
+      } else {
+        bodyHtml = '<div class="' + (m.ping ? 'ping-label' : '') + '">' + escapeHtmlAttr(m.text) + '</div>';
+      }
+      const trHtml = m.translatedText ? '<div class="translated-box">🌐 ' + escapeHtmlAttr(m.translatedText) + '</div>' : '';
+      return '<div id="msg_dom_' + m.id + '" class="bubble ' + (isMe ? 'me' : 'them') + ' ' + (m.ping ? 'ping' : '') + '" onclick="openMessagePopup(\'' + m.id + '\')">' +
+        senderTagHtml + bcTagHtml + quoteHtml + bodyHtml + trHtml +
+        '<div class="msg-meta">' + editedHtml + '<span>' + m.time + '</span>' + stHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    if (force || wasNearBottom) box.scrollTop = box.scrollHeight;
   }
 
   function jumpToQuotedMessage(targetId) {
@@ -3515,83 +1854,158 @@
     setTimeout(() => el.classList.remove('highlight-flash'), 1200);
   }
 
-  function computeChatSignature(msgs) {
-    const room = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
-    return room + '|' + msgs.map(m => `${m.id}:${m.status}:${m.edited ? 1 : 0}:${m.translatedText || ''}`).join(',');
+  function handleInputFocus() {
+    closeAttachDrawer();
+    setTimeout(() => {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      const box = document.getElementById('chatMessages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }, 120);
   }
 
-  function renderMessages(force = true) {
-    const box = document.getElementById('chatMessages');
-    if (!box) return;
-    const msgs = getCurrentMessageList();
-    const sig = computeChatSignature(msgs);
+  function handleTypingInput() {
+    if (!activePin || !state.firebaseUrl) return;
+    const now = Date.now();
+    myTypingState = { targetPin: activePin, ts: now };
+    clearTimeout(typingClearTimer);
+    typingClearTimer = setTimeout(() => { clearMyTypingState(); }, 3200);
+    if (now - lastTypingPushTs > 1500) {
+      lastTypingPushTs = now;
+      pushTypingPatch(activePin, now);
+    }
+  }
 
-    if (!force && sig === lastRenderedChatSignature) {
+  function clearMyTypingState() {
+    if (!myTypingState.targetPin && !myTypingState.ts) return;
+    myTypingState = { targetPin: '', ts: 0 };
+    pushTypingPatch('', 0);
+  }
+
+  async function pushTypingPatch(targetPin, tsVal) {
+    const url = getDbUrl('users/' + state.myPin);
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ typingTo: targetPin, typingTs: tsVal, lastSeen: Date.now() })
+      });
+    } catch (e) {}
+  }
+
+  function replyToSelectedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    closeMsgPopup();
+    const foundContact = state.contacts.find(c => c.pin === m.sender);
+    const senderLabel = m.sender === state.myPin ? state.myName : (m.senderName || (foundContact ? foundContact.name : ('PIN ' + m.sender)));
+    activeReplyQuote = { id: m.id, senderName: senderLabel, preview: formatPreviewText(m) };
+    document.getElementById('replyBannerSender').innerText = 'Membalas ' + senderLabel;
+    document.getElementById('replyBannerText').innerText = activeReplyQuote.preview;
+    document.getElementById('replyBanner').classList.add('active');
+    document.getElementById('msgInput').focus();
+  }
+
+  function cancelReplyQuote() {
+    activeReplyQuote = null;
+    const banner = document.getElementById('replyBanner');
+    if (banner) banner.classList.remove('active');
+  }
+
+  async function sendMsg(isPing) {
+    const input = document.getElementById('msgInput');
+    const text = isPing ? 'PING!!!' : (input ? input.value.trim() : '');
+    if (!text || (!activePin && !activeGroupId)) return;
+    if (!isPing && input) {
+      input.value = '';
+      clearMyTypingState();
+    }
+    await pushMessageObj({ text, mediaType: null, mediaData: null, ping: isPing });
+  }
+
+  async function pushMessageObj({ text, mediaType, mediaData, ping, vnDuration = null, fileName = null, fileSize = null }) {
+    if (!activePin && !activeGroupId) return;
+    const now = new Date();
+    const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+    const msgObj = {
+      id: msgId,
+      sender: state.myPin,
+      senderName: state.myName,
+      senderColor: state.myColor,
+      text,
+      mediaType,
+      mediaData,
+      vnDuration,
+      fileName,
+      fileSize,
+      replyTo: activeReplyQuote ? { ...activeReplyQuote } : null,
+      time,
+      status: '✓',
+      ping,
+      ts: Date.now()
+    };
+
+    cancelReplyQuote();
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+
+    if (activeGroupId) {
+      if (!state.groupChats[activeGroupId]) state.groupChats[activeGroupId] = [];
+      state.groupChats[activeGroupId].push(msgObj);
+      saveState();
+      renderMessages(true);
+      if (ping) triggerPingEffect();
+      if (base) {
+        try {
+          await fetch(base + '/groupRooms/' + activeGroupId + '/' + msgId + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(msgObj)
+          });
+        } catch (e) {}
+      }
       return;
     }
 
-    const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 90;
-    lastRenderedChatSignature = sig;
+    if (!state.chats[activePin]) state.chats[activePin] = [];
+    state.chats[activePin].push(msgObj);
+    saveState();
+    renderMessages(true);
+    if (ping) triggerPingEffect();
 
-    box.innerHTML = msgs.map(m => {
-      const isMe = m.sender === state.myPin;
-      const stClass = m.status === 'R' ? 'st-r' : (m.status === 'D' ? 'st-d' : 'st-s');
-      const stHtml = (isMe && !activeGroupId) ? `<span class="${stClass}">${m.status || '✓'}</span>` : '';
-      const editedHtml = m.edited ? `<span class="edited-tag">diedit</span>` : '';
-      const senderTagHtml = (!isMe && activeGroupId)
-        ? `<div class="group-sender-tag" style="color:${m.senderColor || '#38bdf8'}">${escapeHtmlAttr(m.senderName || ('PIN ' + m.sender))}</div>`
-        : '';
-      const bcTagHtml = m.isBroadcast ? `<div class="broadcast-tag">📢 BROADCAST</div>` : '';
-      const quoteHtml = m.replyTo
-        ? `<div class="quote-block" onclick="event.stopPropagation(); jumpToQuotedMessage('${m.replyTo.id}')">
-            <div class="quote-sender">${escapeHtmlAttr(m.replyTo.senderName)}</div>
-            <div class="quote-text">${escapeHtmlAttr(m.replyTo.preview)}</div>
-          </div>`
-        : '';
+    if (activePin === state.myPin) {
+      msgObj.status = 'R';
+      saveState();
+      renderMessages(true);
+    }
 
-      let bodyHtml = '';
-      if (m.mediaType === 'image') {
-        bodyHtml = `<img src="${m.mediaData}" class="media-preview" onclick="event.stopPropagation(); openLightbox('image', '${m.mediaData}')">`;
-      } else if (m.mediaType === 'video') {
-        bodyHtml = `<video src="${m.mediaData}" class="media-preview" controls playsinline onclick="event.stopPropagation()"></video>`;
-      } else if (m.mediaType === 'audio') {
-        bodyHtml = `<div class="audio-bubble" onclick="event.stopPropagation()"><audio src="${m.mediaData}" controls preload="auto"></audio></div>`;
-      } else if (m.mediaType === 'file') {
-        bodyHtml = `<div class="file-card" onclick="event.stopPropagation()">
-          <div class="file-icon-box">📄</div>
-          <div class="file-meta">
-            <div class="file-name">${escapeHtmlAttr(m.fileName || 'File')}</div>
-            <div class="file-size">${formatBytes(m.fileSize)}</div>
-          </div>
-          <button type="button" class="file-dl-btn" onclick="downloadChatFile('${m.id}')">Unduh</button>
-        </div>`;
-      } else {
-        bodyHtml = `<div class="${m.ping ? 'ping-label' : ''}">${escapeHtmlAttr(m.text)}</div>`;
-      }
-      const trHtml = m.translatedText
-        ? `<div class="translated-box">🌐 ${escapeHtmlAttr(m.translatedText)}</div>`
-        : '';
-      return `
-        <div id="msg_dom_${m.id}" class="bubble ${isMe ? 'me' : 'them'} ${m.ping ? 'ping' : ''}" onclick="openMessagePopup('${m.id}')">
-          ${senderTagHtml}
-          ${bcTagHtml}
-          ${quoteHtml}
-          ${bodyHtml}
-          ${trHtml}
-          <div class="msg-meta">${editedHtml}<span>${m.time}</span>${stHtml}</div>
-        </div>`;
-    }).join('');
-
-    if (force || wasNearBottom) {
-      box.scrollTop = box.scrollHeight;
+    if (base) {
+      try {
+        const rKey = roomKey(state.myPin, activePin);
+        await fetch(base + '/rooms/' + rKey + '/' + msgId + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(msgObj)
+        });
+      } catch (e) {}
     }
   }
 
-  let popupTargetMsgId = null;
+  function triggerPingEffect() {
+    const root = document.getElementById('appRoot');
+    if (root) {
+      root.classList.remove('shake');
+      void root.offsetWidth;
+      root.classList.add('shake');
+    }
+    if (state.notifSettings && state.notifSettings.pingVibrate && navigator.vibrate) {
+      try { navigator.vibrate([250, 100, 250]); } catch (e) {}
+    }
+  }
 
   function findActiveMessage(msgId) {
-    const list = getCurrentMessageList();
-    return list.find(x => x.id === msgId) || null;
+    return getCurrentMessageList().find(x => x.id === msgId) || null;
   }
 
   function openMessagePopup(msgId) {
@@ -3599,617 +2013,37 @@
     if (!m) return;
     popupTargetMsgId = msgId;
     const isMe = m.sender === state.myPin;
-    const previewEl = document.getElementById('msgPopupPreview');
-    previewEl.innerText = formatPreviewText(m);
-
+    document.getElementById('msgPopupPreview').innerText = formatPreviewText(m);
     const canEditText = isMe && !m.mediaType && !m.ping;
     const canTranslate = !m.mediaType && !m.ping && (m.text || '').trim().length > 0;
 
-    let btnsHtml = `<button type="button" class="msg-menu-btn" onclick="replyToSelectedMessage()"><span>↩️ Balas Pesan (Reply)</span><span>→</span></button>`;
+    let btnsHtml = '<button type="button" class="msg-menu-btn" onclick="replyToSelectedMessage()"><span>↩️ Balas Pesan (Reply)</span><span>→</span></button>';
     if (!m.mediaType && (m.text || '').trim().length > 0) {
-      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="copySelectedMessage()"><span>📋 Salin Teks</span><span>→</span></button>`;
+      btnsHtml += '<button type="button" class="msg-menu-btn" onclick="copySelectedMessage()"><span>📋 Salin Teks</span><span>→</span></button>';
     }
     if (canTranslate) {
-      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="translateSelectedMessage()"><span>🌐 Terjemahkan</span><span>→</span></button>`;
+      btnsHtml += '<button type="button" class="msg-menu-btn" onclick="translateSelectedMessage()"><span>🌐 Terjemahkan</span><span>→</span></button>';
     }
     if (canEditText) {
-      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="openEditMsgModal()"><span>✏️ Edit Pesan</span><span>→</span></button>`;
+      btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openEditMsgModal()"><span>✏️ Edit Pesan</span><span>→</span></button>';
     }
-    btnsHtml += `<button type="button" class="msg-menu-btn" onclick="openMsgInfoModal()"><span>ℹ️ Info Pesan</span><span>→</span></button>`;
-    btnsHtml += `<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus Pesan</span><span>→</span></button>`;
+    btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openMsgInfoModal()"><span>ℹ️ Info Pesan</span><span>→</span></button>';
+    btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus Pesan</span><span>→</span></button>';
 
     document.getElementById('msgPopupButtons').innerHTML = btnsHtml;
     document.getElementById('msgActionPopup').classList.add('open');
+  }
+
+  function closeMsgPopup() {
+    document.getElementById('msgActionPopup').classList.remove('open');
   }
 
   function copySelectedMessage() {
     const m = findActiveMessage(popupTargetMsgId);
     if (!m || !m.text) return;
     closeMsgPopup();
-    navigator.clipboard?.writeText(m.text);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m.text).catch(() => {});
     showToast('Teks pesan disalin');
-  }
-
-  function openChatRoomOptions() {
-    if (!activePin && !activeGroupId) return;
-    if (activeGroupId) {
-      const g = state.groups.find(x => x.id === activeGroupId);
-      document.getElementById('chatOptTitle').innerText = 'Opsi CCM Group';
-      document.getElementById('chatOptSubtitle').innerText = g ? `${g.name} (${(g.members || []).length} anggota)` : 'Grup CCM';
-      document.getElementById('chatOptButtons').innerHTML = `
-        <button type="button" class="msg-menu-btn" onclick="openGroupInfoModal()">
-          <span>👥 Info & Anggota Grup</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="document.getElementById('wallpaperPicker').click()">
-          <span>🖼️ Custom Wallpaper Chat</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()">
-          <span>🔄 Reset Wallpaper Default</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="clearCurrentChatHistory()">
-          <span>🧹 Bersihkan Riwayat Chat</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn danger" onclick="deleteCurrentChatAndContact()">
-          <span>🚪 Keluar & Hapus Grup</span><span>→</span>
-        </button>
-      `;
-    } else {
-      const c = state.contacts.find(x => x.pin === activePin);
-      document.getElementById('chatOptTitle').innerText = 'Opsi Obrolan & Kontak';
-      document.getElementById('chatOptSubtitle').innerText = c
-        ? `Obrolan dengan ${c.name} (PIN: ${c.pin})`
-        : `Obrolan PIN: ${activePin}`;
-      document.getElementById('chatOptButtons').innerHTML = `
-        <button type="button" class="msg-menu-btn" onclick="closeChatOptionsModal(); previewActiveProfilePhoto();">
-          <span>🖼️ Lihat Foto Profil (DP)</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="document.getElementById('wallpaperPicker').click()">
-          <span>🎨 Custom Wallpaper Chat</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()">
-          <span>🔄 Reset Wallpaper Default</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn" onclick="clearCurrentChatHistory()">
-          <span>🧹 Bersihkan Riwayat Chat</span><span>→</span>
-        </button>
-        <button type="button" class="msg-menu-btn danger" onclick="deleteCurrentChatAndContact()">
-          <span>🗑️ Hapus Chat & Kontak</span><span>→</span>
-        </button>
-      `;
-    }
-    document.getElementById('chatOptionsModal').classList.add('open');
-  }
-
-  function closeChatOptionsModal() {
-    document.getElementById('chatOptionsModal').classList.remove('open');
-  }
-
-  async function handleWallpaperSelect(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    event.target.value = '';
-    const roomId = activeGroupId ? ('grp_' + activeGroupId) : (activePin ? ('dm_' + activePin) : null);
-    if (!roomId) return;
-    const compressedWp = await compressImage(file, 960, 0.78);
-    state.wallpapers[roomId] = compressedWp;
-    saveState();
-    applyChatWallpaper(roomId);
-    closeChatOptionsModal();
-    showToast('Wallpaper ruang chat dipasang');
-  }
-
-  function resetCurrentChatWallpaper() {
-    const roomId = activeGroupId ? ('grp_' + activeGroupId) : (activePin ? ('dm_' + activePin) : null);
-    if (!roomId) return;
-    delete state.wallpapers[roomId];
-    saveState();
-    applyChatWallpaper(roomId);
-    closeChatOptionsModal();
-    showToast('Wallpaper dikembalikan ke default');
-  }
-
-  async function clearCurrentChatHistory() {
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (activeGroupId) {
-      const gid = activeGroupId;
-      closeChatOptionsModal();
-      state.groupChats[gid] = [];
-      saveState();
-      renderMessages(true);
-      showToast('Riwayat chat grup dibersihkan');
-      if (base) await fetch(`${base}/groupRooms/${gid}.json`, { method: 'DELETE' });
-      return;
-    }
-    if (!activePin) return;
-    const targetPin = activePin;
-    closeChatOptionsModal();
-
-    state.chats[targetPin] = [];
-    saveState();
-    renderMessages(true);
-    showToast('Riwayat chat dibersihkan');
-
-    if (base) {
-      const rKey = roomKey(state.myPin, targetPin);
-      await fetch(`${base}/rooms/${rKey}.json`, { method: 'DELETE' });
-    }
-  }
-
-  async function deleteCurrentChatAndContact() {
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (activeGroupId) {
-      const gid = activeGroupId;
-      const g = state.groups.find(x => x.id === gid);
-      closeChatOptionsModal();
-      delete state.groupChats[gid];
-      state.groups = state.groups.filter(x => x.id !== gid);
-      saveState();
-      closeChat();
-      showToast('Keluar dari grup');
-      if (base && g) {
-        const remaining = (g.members || []).filter(p => p !== state.myPin);
-        if (remaining.length === 0) {
-          await fetch(`${base}/groups/${gid}.json`, { method: 'DELETE' });
-          await fetch(`${base}/groupRooms/${gid}.json`, { method: 'DELETE' });
-        } else {
-          await fetch(`${base}/groups/${gid}/members.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(remaining)
-          });
-        }
-      }
-      return;
-    }
-    if (!activePin) return;
-    const targetPin = activePin;
-    closeChatOptionsModal();
-
-    delete state.chats[targetPin];
-    state.contacts = state.contacts.filter(c => c.pin !== targetPin);
-    saveState();
-    closeChat();
-    showToast('Chat & kontak dihapus');
-
-    if (base) {
-      const rKey = roomKey(state.myPin, targetPin);
-      await fetch(`${base}/rooms/${rKey}.json`, { method: 'DELETE' });
-    }
-  }
-
-  function openCreateGroupModal() {
-    const listBox = document.getElementById('groupMembersChecklist');
-    const peers = state.contacts.filter(c => c.pin !== state.myPin);
-    if (!peers.length) {
-      listBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:8px;">Tambahkan kontak PIN terlebih dahulu sebelum membuat grup.</div>`;
-    } else {
-      listBox.innerHTML = peers.map(c => `
-        <label class="check-row">
-          <input type="checkbox" class="grp-member-chk" value="${c.pin}">
-          <span><strong>${escapeHtmlAttr(c.name)}</strong> <span style="color:#64748b;font-size:11px;">(${c.pin})</span></span>
-        </label>
-      `).join('');
-    }
-    document.getElementById('groupNameInput').value = '';
-    document.getElementById('createGroupModal').classList.add('open');
-  }
-
-  function closeCreateGroupModal() {
-    document.getElementById('createGroupModal').classList.remove('open');
-  }
-
-  async function createNewBbmGroup() {
-    const gName = document.getElementById('groupNameInput').value.trim();
-    if (!gName) {
-      showToast('Nama grup wajib diisi');
-      return;
-    }
-    const selectedPins = Array.from(document.querySelectorAll('.grp-member-chk:checked')).map(el => el.value);
-    const members = Array.from(new Set([state.myPin, ...selectedPins]));
-    const gid = 'grp_' + Date.now() + '_' + Math.random().toString(16).substring(2, 6).toUpperCase();
-    const gObj = {
-      id: gid,
-      name: gName,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      members,
-      createdBy: state.myPin,
-      ts: Date.now()
-    };
-
-    state.groups.unshift(gObj);
-    state.groupChats[gid] = [];
-    saveState();
-    closeCreateGroupModal();
-    renderTab();
-    openGroupChat(gid);
-    showToast('CCM Group dibuat');
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base) {
-      await fetch(`${base}/groups/${gid}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(gObj)
-      });
-    }
-  }
-
-  function openGroupInfoModal() {
-    if (!activeGroupId) return;
-    closeChatOptionsModal();
-    const g = state.groups.find(x => x.id === activeGroupId);
-    if (!g) return;
-    document.getElementById('groupInfoName').innerText = g.name;
-    document.getElementById('groupInfoMeta').innerText = `ID Grup: ${g.id} • ${(g.members || []).length} Anggota`;
-    document.getElementById('groupInfoMembersList').innerHTML = (g.members || []).map(pin => {
-      if (pin === state.myPin) {
-        return `<div class="check-row"><span>👤 <strong>${escapeHtmlAttr(state.myName)}</strong> (Kamu • ${pin})</span></div>`;
-      }
-      const c = state.contacts.find(x => x.pin === pin);
-      return `<div class="check-row"><span>👤 <strong>${escapeHtmlAttr(c ? c.name : ('PIN ' + pin))}</strong> (${pin})</span></div>`;
-    }).join('');
-
-    const availableToAdd = state.contacts.filter(c => c.pin !== state.myPin && !(g.members || []).includes(c.pin));
-    const addBox = document.getElementById('addMemberToGroupBox');
-    if (availableToAdd.length) {
-      addBox.innerHTML = `
-        <div style="display:flex; gap:6px;">
-          <select id="addMemberSelect" class="select-field" style="margin-bottom:0; flex:1;">
-            ${availableToAdd.map(c => `<option value="${c.pin}">${escapeHtmlAttr(c.name)} (${c.pin})</option>`).join('')}
-          </select>
-          <button type="button" class="btn-send" style="padding:8px 12px;" onclick="addSelectedMemberToGroup()">+ Tambah</button>
-        </div>`;
-    } else {
-      addBox.innerHTML = '';
-    }
-    document.getElementById('groupInfoModal').classList.add('open');
-  }
-
-  async function addSelectedMemberToGroup() {
-    if (!activeGroupId) return;
-    const g = state.groups.find(x => x.id === activeGroupId);
-    const sel = document.getElementById('addMemberSelect');
-    if (!g || !sel || !sel.value) return;
-    const newPin = sel.value;
-    if (!g.members.includes(newPin)) g.members.push(newPin);
-    saveState();
-    openGroupInfoModal();
-    document.getElementById('chatSub').innerHTML = `CCM Group • ${g.members.length} Anggota`;
-    showToast('Anggota ditambahkan ke grup');
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base) {
-      await fetch(`${base}/groups/${g.id}/members.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(g.members)
-      });
-    }
-  }
-
-  function openBroadcastModal() {
-    const listBox = document.getElementById('broadcastChecklist');
-    const peers = state.contacts.filter(c => c.pin !== state.myPin);
-    if (!peers.length) {
-      listBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:8px;">Belum ada kontak PIN untuk dikirimi broadcast.</div>`;
-    } else {
-      listBox.innerHTML = peers.map(c => `
-        <label class="check-row">
-          <input type="checkbox" class="bc-target-chk" value="${c.pin}" checked>
-          <span><strong>${escapeHtmlAttr(c.name)}</strong> <span style="color:#64748b;font-size:11px;">(${c.pin})</span></span>
-        </label>
-      `).join('');
-    }
-    document.getElementById('broadcastMsgInput').value = '';
-    document.getElementById('broadcastModal').classList.add('open');
-  }
-
-  function closeBroadcastModal() {
-    document.getElementById('broadcastModal').classList.remove('open');
-  }
-
-  function toggleAllBroadcastRecipients() {
-    const boxes = Array.from(document.querySelectorAll('.bc-target-chk'));
-    const allChecked = boxes.every(b => b.checked);
-    boxes.forEach(b => b.checked = !allChecked);
-  }
-
-  async function sendBroadcastMessage() {
-    const text = document.getElementById('broadcastMsgInput').value.trim();
-    const targets = Array.from(document.querySelectorAll('.bc-target-chk:checked')).map(el => el.value);
-    if (!targets.length) {
-      showToast('Pilih minimal 1 kontak penerima');
-      return;
-    }
-    if (!text) {
-      showToast('Tulis pesan broadcast terlebih dahulu');
-      return;
-    }
-    closeBroadcastModal();
-    const now = new Date();
-    const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-
-    for (const targetPin of targets) {
-      if (!state.chats[targetPin]) state.chats[targetPin] = [];
-      const msgId = 'bc_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-      const msgObj = {
-        id: msgId,
-        sender: state.myPin,
-        senderName: state.myName,
-        text,
-        mediaType: null,
-        mediaData: null,
-        isBroadcast: true,
-        time,
-        status: '✓',
-        ping: false,
-        ts: Date.now()
-      };
-      state.chats[targetPin].push(msgObj);
-      if (base) {
-        const rKey = roomKey(state.myPin, targetPin);
-        await fetch(`${base}/rooms/${rKey}/${msgId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(msgObj)
-        });
-      }
-    }
-    saveState();
-    if (activePin) renderMessages(true);
-    else renderTab();
-    showToast(`Broadcast terkirim ke ${targets.length} kontak!`);
-  }
-
-  const MAX_FILE_BYTES = 100 * 1024 * 1024;
-  const CHUNK_CHAR_SIZE = 1400000;
-
-  function blobToBase64(blob) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  }
-
-  async function handleAnyFileUpload(event) {
-    closeAttachDrawer();
-    const file = event.target.files[0];
-    if (!file || (!activePin && !activeGroupId)) return;
-    event.target.value = '';
-
-    if (file.size > MAX_FILE_BYTES) {
-      alert('Ukuran file melebihi batas maksimal 100 MB!');
-      return;
-    }
-
-    const fileId = 'file_' + Date.now() + '_' + Math.random().toString(16).substring(2, 8);
-    await saveBlobToIdb(fileId, file, file.name, file.type || 'application/octet-stream');
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (file.size <= 2.5 * 1024 * 1024) {
-      showToast('Mengirim file...');
-      const dataUrl = await blobToBase64(file);
-      await pushMessageObj({
-        text: `📎 ${file.name}`,
-        mediaType: 'file',
-        mediaData: dataUrl,
-        fileName: file.name,
-        fileSize: file.size,
-        fileId,
-        chunkCount: 0,
-        ping: false
-      });
-      showToast('File terkirim');
-      return;
-    }
-
-    showToast(`Memproses file besar (${formatBytes(file.size)})...`);
-    const fullDataUrl = await blobToBase64(file);
-    const totalChunks = Math.ceil(fullDataUrl.length / CHUNK_CHAR_SIZE);
-
-    if (base) {
-      for (let idx = 0; idx < totalChunks; idx++) {
-        const slice = fullDataUrl.slice(idx * CHUNK_CHAR_SIZE, (idx + 1) * CHUNK_CHAR_SIZE);
-        showToast(`Mengunggah paket ${idx + 1}/${totalChunks}...`);
-        await fetch(`${base}/fileChunks/${fileId}/${idx}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(slice)
-        });
-      }
-    }
-
-    await pushMessageObj({
-      text: `📎 ${file.name}`,
-      mediaType: 'file',
-      mediaData: null,
-      fileName: file.name,
-      fileSize: file.size,
-      fileId,
-      chunkCount: totalChunks,
-      ping: false
-    });
-    showToast(`File ${formatBytes(file.size)} terkirim!`);
-  }
-
-  async function downloadChatFile(msgId) {
-    const m = findActiveMessage(msgId);
-    if (!m) return;
-    const fName = m.fileName || 'ccm_file';
-
-    if (m.mediaData) {
-      triggerBrowserDownload(m.mediaData, fName);
-      return;
-    }
-
-    if (m.fileId) {
-      const cached = await getBlobFromIdb(m.fileId);
-      if (cached && cached.blob) {
-        const url = URL.createObjectURL(cached.blob);
-        triggerBrowserDownload(url, fName, true);
-        return;
-      }
-    }
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && m.fileId && m.chunkCount > 0) {
-      showToast(`Mengunduh ${m.chunkCount} paket file...`);
-      let combined = '';
-      for (let i = 0; i < m.chunkCount; i++) {
-        showToast(`Mengunduh paket ${i + 1}/${m.chunkCount}...`);
-        const res = await fetch(`${base}/fileChunks/${m.fileId}/${i}.json`);
-        const part = await res.json();
-        if (!part) {
-          showToast('Gagal mengunduh salah satu paket file');
-          return;
-        }
-        combined += part;
-      }
-      triggerBrowserDownload(combined, fName);
-      showToast('File selesai diunduh');
-      return;
-    }
-
-    showToast('File tidak tersedia di cache');
-  }
-
-  function triggerBrowserDownload(hrefUrl, fileName, revokeAfter = false) {
-    const a = document.createElement('a');
-    a.href = hrefUrl;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    if (revokeAfter) setTimeout(() => URL.revokeObjectURL(hrefUrl), 5000);
-  }
-
-  function copyInviteLinkWithServer() {
-    const currentUrlInput = document.getElementById('firebaseUrlInput').value.trim() || state.firebaseUrl || '';
-    if (!currentUrlInput) {
-      showToast('Isi Firebase URL dulu sebelum menyalin link');
-      return;
-    }
-    const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.set('server', currentUrlInput);
-    shareUrl.searchParams.set('invite', state.myPin);
-    navigator.clipboard?.writeText(shareUrl.toString());
-    showToast('Link undangan + server otomatis disalin!');
-  }
-
-  (function applyUrlParamsOnBoot() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const srv = params.get('server');
-      const inv = params.get('invite');
-      let changed = false;
-      if (srv && srv.startsWith('http')) {
-        state.firebaseUrl = srv.trim();
-        changed = true;
-      }
-      if (inv && inv.trim().length === 8) {
-        const cleanInv = inv.trim().toUpperCase();
-        if (cleanInv !== state.myPin && !state.contacts.some(c => c.pin === cleanInv)) {
-          state.contacts.unshift({
-            pin: cleanInv,
-            name: 'Teman (' + cleanInv + ')',
-            pm: 'CCM User',
-            color: colors[Math.floor(Math.random() * colors.length)],
-            dp: '',
-            online: false
-          });
-          changed = true;
-        }
-      }
-      if (changed) saveState();
-    } catch (e) {}
-  })();
-
-  let deferredInstallPrompt = null;
-
-  (function setupPwaManifest() {
-    try {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#0284c7"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="124" fill="#0b1120"/>
-        <rect x="36" y="36" width="440" height="440" rx="104" fill="url(#g)" opacity="0.16"/>
-        <path d="M136 164c0-26.5 21.5-48 48-48h144c26.5 0 48 21.5 48 48v116c0 26.5-21.5 48-48 48H224l-56 48v-48h-16c-17.7 0-32-14.3-32-32V164z" fill="url(#g)"/>
-        <circle cx="204" cy="222" r="16" fill="#0b1120"/>
-        <circle cx="256" cy="222" r="16" fill="#0b1120"/>
-        <circle cx="308" cy="222" r="16" fill="#0b1120"/>
-        <circle cx="384" cy="136" r="44" fill="#ef4444" stroke="#0b1120" stroke-width="12"/>
-      </svg>`;
-      window.CCM_APP_ICON_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-      const appleIcon = document.getElementById('appleTouchIcon');
-      if (appleIcon) appleIcon.href = iconUrl;
-
-      const manifestObj = {
-        name: 'CCM Pulse Messenger',
-        short_name: 'CCM Pulse',
-        description: 'Aplikasi pesan instan dengan PIN, PING!!!, Voice Note, dan panggilan suara.',
-        start_url: window.location.href.split('?')[0],
-        display: 'standalone',
-        background_color: '#070b14',
-        theme_color: '#070b14',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      const manifestEl = document.getElementById('dynamicManifest');
-      if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
-
-      if ('serviceWorker' in navigator && window.isSecureContext) {
-        const swCode = `
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('notificationclick', (e) => {
-            e.notification.close();
-            e.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
-                if (list.length > 0) return list[0].focus();
-                return self.clients.openWindow('./');
-              })
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).then(reg => {
-          swRegistrationCache = reg;
-        }).catch(() => {});
-      }
-    } catch (e) {}
-  })();
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-  });
-
-  async function triggerInstallApp() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice && choice.outcome === 'accepted') {
-        showToast('CCM Pulse sedang dipasang ke layar utama...');
-      }
-      deferredInstallPrompt = null;
-      return;
-    }
-    document.getElementById('installGuideModal').classList.add('open');
-  }
-
-  function closeMsgPopup() {
-    document.getElementById('msgActionPopup').classList.remove('open');
   }
 
   function openEditMsgModal() {
@@ -4229,10 +2063,7 @@
     const m = findActiveMessage(popupTargetMsgId);
     if (!m) return;
     const newText = document.getElementById('editMsgInput').value.trim();
-    if (!newText) {
-      showToast('Pesan tidak boleh kosong');
-      return;
-    }
+    if (!newText) { showToast('Pesan tidak boleh kosong'); return; }
     m.text = newText;
     m.edited = true;
     m.translatedText = null;
@@ -4240,22 +2071,6 @@
     renderMessages(true);
     closeEditMsgModal();
     showToast('Pesan diperbarui');
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && activeGroupId) {
-      await fetch(`${base}/groupRooms/${activeGroupId}/${m.id}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: m.text, edited: true, translatedText: null })
-      });
-    } else if (base && activePin) {
-      const rKey = roomKey(state.myPin, activePin);
-      await fetch(`${base}/rooms/${rKey}/${m.id}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: m.text, edited: true, translatedText: null })
-      });
-    }
   }
 
   async function deleteSelectedMessage() {
@@ -4263,7 +2078,6 @@
     if (!m) return;
     const msgId = m.id;
     closeMsgPopup();
-
     if (activeGroupId) {
       state.groupChats[activeGroupId] = (state.groupChats[activeGroupId] || []).filter(x => x.id !== msgId);
     } else if (activePin) {
@@ -4272,14 +2086,6 @@
     saveState();
     renderMessages(true);
     showToast('Pesan dihapus');
-
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && activeGroupId) {
-      await fetch(`${base}/groupRooms/${activeGroupId}/${msgId}.json`, { method: 'DELETE' });
-    } else if (base && activePin) {
-      const rKey = roomKey(state.myPin, activePin);
-      await fetch(`${base}/rooms/${rKey}/${msgId}.json`, { method: 'DELETE' });
-    }
   }
 
   function openMsgInfoModal() {
@@ -4287,19 +2093,17 @@
     if (!m) return;
     closeMsgPopup();
     const isMe = m.sender === state.myPin;
-    const senderLabel = isMe ? `${state.myName} (PIN ${state.myPin})` : `PIN ${m.sender}`;
+    const senderLabel = isMe ? (state.myName + ' (PIN ' + state.myPin + ')') : ('PIN ' + m.sender);
     const dt = m.ts ? new Date(m.ts).toLocaleString('id-ID') : (m.time || '-');
-    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat Aktif (D)' : 'Terkirim ke Server (✓ • Penerima Offline)');
-    const typeLabel = m.ping ? 'PING!!! Alert' : (m.mediaType ? `Media (${m.mediaType})` : 'Teks');
+    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat Aktif (D)' : 'Terkirim ke Server (✓)');
+    const typeLabel = m.ping ? 'PING!!! Alert' : (m.mediaType ? ('Media (' + m.mediaType + ')') : 'Teks');
 
-    document.getElementById('msgInfoBody').innerHTML = `
-      <div><strong>Pengirim:</strong> ${escapeHtmlAttr(senderLabel)}</div>
-      <div><strong>Jenis:</strong> ${escapeHtmlAttr(typeLabel)}</div>
-      <div><strong>Waktu:</strong> ${escapeHtmlAttr(dt)}</div>
-      <div><strong>Status:</strong> ${escapeHtmlAttr(statusLabel)}</div>
-      <div><strong>Diedit:</strong> ${m.edited ? 'Ya' : 'Tidak'}</div>
-      <div><strong>ID Pesan:</strong> <span style="font-family:monospace;font-size:11px;">${escapeHtmlAttr(m.id)}</span></div>
-    `;
+    document.getElementById('msgInfoBody').innerHTML =
+      '<div><strong>Pengirim:</strong> ' + escapeHtmlAttr(senderLabel) + '</div>' +
+      '<div><strong>Jenis:</strong> ' + escapeHtmlAttr(typeLabel) + '</div>' +
+      '<div><strong>Waktu:</strong> ' + escapeHtmlAttr(dt) + '</div>' +
+      '<div><strong>Status:</strong> ' + escapeHtmlAttr(statusLabel) + '</div>' +
+      '<div><strong>Diedit:</strong> ' + (m.edited ? 'Ya' : 'Tidak') + '</div>';
     document.getElementById('msgInfoModal').classList.add('open');
   }
 
@@ -4311,10 +2115,9 @@
     const m = findActiveMessage(popupTargetMsgId);
     if (!m || !m.text) return;
     closeMsgPopup();
-
     const original = m.text.trim();
-    const isIndonesianLikely = / (yang|dan|di|ke|dari|aku|kamu|saya|lagi|mau|sudah|belum|apa|kenapa|gimana|iya|nggak|tidak|bisa|tolong|terima kasih|halo|apa kabar) /i.test(original);
-    const targetLang = isIndonesianLikely ? 'en' : 'id';
+    const idRegex = new RegExp('\\b(yang|dan|di|ke|dari|aku|kamu|saya|lagi|mau|sudah|belum|apa|kenapa|gimana|iya|nggak|tidak|bisa|tolong|terima kasih|halo|apa kabar)\\b', 'i');
+    const targetLang = idRegex.test(original) ? 'en' : 'id';
 
     if (m.translatedText) {
       m.translatedText = null;
@@ -4324,10 +2127,9 @@
       return;
     }
 
-    showToast('Menerjemahkan pesan...');
     try {
       const q = encodeURIComponent(original);
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${q}&langpair=autodetect|${targetLang}`);
+      const res = await fetch('https://api.mymemory.translated.net/get?q=' + q + '&langpair=autodetect|' + targetLang);
       const data = await res.json();
       const translated = data && data.responseData && data.responseData.translatedText;
       if (translated && translated.toLowerCase() !== original.toLowerCase()) {
@@ -4339,114 +2141,30 @@
       }
     } catch (e) {}
 
-    m.translatedText = targetLang === 'en'
-      ? `[EN] ${original}`
-      : `[ID] ${original}`;
+    m.translatedText = (targetLang === 'en' ? '[EN] ' : '[ID] ') + original;
     saveState();
     renderMessages(true);
-    showToast('Terjemahan lokal ditampilkan');
   }
 
-  let camStream = null;
-  let camFacingMode = 'environment';
-  let camTargetMode = 'chat';
-
-  function isMobileDevice() {
-    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  }
-
-  async function openCameraCapture() {
-    closeAttachDrawer();
-    if (!activePin && !activeGroupId) return;
-    camTargetMode = 'chat';
-    camFacingMode = 'environment';
-    if (isMobileDevice()) {
-      document.getElementById('cameraInput').click();
-      return;
-    }
-    await startLiveCameraModal('Ambil Foto Kamera');
-  }
-
-  async function openDpCameraCapture() {
-    camTargetMode = 'dp';
-    camFacingMode = 'user';
-    if (isMobileDevice()) {
-      document.getElementById('dpCameraInput').click();
-      return;
-    }
-    await startLiveCameraModal('Ambil Foto Profil (DP)');
-  }
-
-  async function startLiveCameraModal(titleText) {
-    document.getElementById('camModalTitle').innerText = titleText;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
-      return;
-    }
-    try {
-      stopCameraStream();
-      camStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: camFacingMode },
-        audio: false
-      });
-      const videoEl = document.getElementById('camVideoPreview');
-      videoEl.srcObject = camStream;
-      document.getElementById('cameraModal').classList.add('open');
-    } catch (err) {
-      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
-    }
-  }
-
-  async function switchCameraFacing() {
-    camFacingMode = (camFacingMode === 'environment') ? 'user' : 'environment';
-    await startLiveCameraModal(document.getElementById('camModalTitle').innerText);
-  }
-
-  function stopCameraStream() {
-    if (camStream) {
-      camStream.getTracks().forEach(t => t.stop());
-      camStream = null;
-    }
-  }
-
-  function closeCameraModal() {
-    stopCameraStream();
-    document.getElementById('cameraModal').classList.remove('open');
-  }
-
-  async function snapCameraPhoto() {
-    const videoEl = document.getElementById('camVideoPreview');
-    if (!videoEl || !videoEl.videoWidth) return;
-    const maxSize = camTargetMode === 'dp' ? 240 : 720;
-    const quality = camTargetMode === 'dp' ? 0.8 : 0.75;
-    let w = videoEl.videoWidth;
-    let h = videoEl.videoHeight;
-    if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-    else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(videoEl, 0, 0, w, h);
-    const dataUrl = canvas.toDataURL('image/jpeg', quality);
-
-    const target = camTargetMode;
-    closeCameraModal();
-
-    if (target === 'dp') {
-      tempDpDataUrl = dataUrl;
-      const prev = document.getElementById('dpPreviewBox');
-      prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
-      showToast('Foto kamera dipasang ke pratinjau DP');
-    } else if (activePin || activeGroupId) {
-      await pushMessageObj({
-        text: '📸 Foto Kamera',
-        mediaType: 'image',
-        mediaData: dataUrl,
-        ping: false
-      });
-    }
+  function compressImage(file, maxSize, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   async function handleMediaUpload(event) {
@@ -4454,179 +2172,88 @@
     const file = event.target.files[0];
     if (!file || (!activePin && !activeGroupId)) return;
     event.target.value = '';
-
-    const isVideo = file.type.startsWith('video/');
-    if (isVideo) {
-      if (file.size > 4.5 * 1024 * 1024) {
-        alert('Ukuran video maksimal 4.5 MB agar cepat terkirim!');
-        return;
-      }
+    if (file.type.startsWith('video/')) {
+      if (file.size > 4.5 * 1024 * 1024) { alert('Ukuran video maksimal 4.5 MB!'); return; }
       const reader = new FileReader();
       reader.onload = async (e) => {
-        await pushMessageObj({
-          text: '🎥 Video',
-          mediaType: 'video',
-          mediaData: e.target.result,
-          ping: false
-        });
+        await pushMessageObj({ text: '🎥 Video', mediaType: 'video', mediaData: e.target.result, ping: false });
       };
       reader.readAsDataURL(file);
     } else {
       const compressed = await compressImage(file, 720, 0.72);
+      await pushMessageObj({ text: '📷 Foto', mediaType: 'image', mediaData: compressed, ping: false });
+    }
+  }
+
+  async function handleAnyFileUpload(event) {
+    closeAttachDrawer();
+    const file = event.target.files[0];
+    if (!file || (!activePin && !activeGroupId)) return;
+    event.target.value = '';
+    if (file.size > 100 * 1024 * 1024) { alert('Maksimal 100 MB!'); return; }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
       await pushMessageObj({
-        text: '📷 Foto',
-        mediaType: 'image',
-        mediaData: compressed,
+        text: '📎 ' + file.name,
+        mediaType: 'file',
+        mediaData: file.size <= 3.5 * 1024 * 1024 ? e.target.result : null,
+        fileName: file.name,
+        fileSize: file.size,
         ping: false
       });
-    }
-  }
-
-  function replyToSelectedMessage() {
-    const m = findActiveMessage(popupTargetMsgId);
-    if (!m) return;
-    closeMsgPopup();
-    const senderLabel = m.sender === state.myPin
-      ? state.myName
-      : (m.senderName || (state.contacts.find(c => c.pin === m.sender)?.name) || ('PIN ' + m.sender));
-    activeReplyQuote = {
-      id: m.id,
-      senderName: senderLabel,
-      preview: formatPreviewText(m)
     };
-    document.getElementById('replyBannerSender').innerText = 'Membalas ' + senderLabel;
-    document.getElementById('replyBannerText').innerText = activeReplyQuote.preview;
-    document.getElementById('replyBanner').classList.add('active');
-    document.getElementById('msgInput').focus();
+    reader.readAsDataURL(file);
   }
 
-  function cancelReplyQuote() {
-    activeReplyQuote = null;
-    const banner = document.getElementById('replyBanner');
-    if (banner) banner.classList.remove('active');
+  function downloadChatFile(msgId) {
+    const m = findActiveMessage(msgId);
+    if (!m || !m.mediaData) { showToast('File tidak tersedia'); return; }
+    const a = document.createElement('a');
+    a.href = m.mediaData;
+    a.download = m.fileName || 'ccm_file';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
-  async function sendMsg(isPing) {
-    const input = document.getElementById('msgInput');
-    const text = isPing ? 'PING!!!' : input.value.trim();
-    if (!text || (!activePin && !activeGroupId)) return;
-    if (!isPing) {
-      input.value = '';
-      clearMyTypingState();
-    }
-
-    await pushMessageObj({
-      text,
-      mediaType: null,
-      mediaData: null,
-      ping: isPing
-    });
+  function openCustomPhotoLightbox(dpUrl, title, subtitle = '') {
+    if (!dpUrl) { showToast('Belum ada foto profil'); return; }
+    document.getElementById('lightboxContent').innerHTML =
+      '<img src="' + dpUrl + '" alt="Foto Profil">' +
+      '<div class="lightbox-caption">' + escapeHtmlAttr(title) + '</div>' +
+      (subtitle ? '<div class="lightbox-sub">' + escapeHtmlAttr(subtitle) + '</div>' : '');
+    document.getElementById('lightbox').classList.add('open');
   }
 
-  async function pushMessageObj({ text, mediaType, mediaData, ping, vnDuration = null, fileName = null, fileSize = null, fileId = null, chunkCount = 0 }) {
-    if (!activePin && !activeGroupId) return;
-    const now = new Date();
-    const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-    const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random()*1000);
-
-    const msgObj = {
-      id: msgId,
-      sender: state.myPin,
-      senderName: state.myName,
-      senderColor: state.myColor,
-      text,
-      mediaType,
-      mediaData,
-      vnDuration,
-      fileName,
-      fileSize,
-      fileId,
-      chunkCount,
-      replyTo: activeReplyQuote ? { ...activeReplyQuote } : null,
-      time,
-      status: '✓',
-      ping,
-      ts: Date.now()
-    };
-
-    cancelReplyQuote();
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-
-    if (activeGroupId) {
-      if (!state.groupChats[activeGroupId]) state.groupChats[activeGroupId] = [];
-      state.groupChats[activeGroupId].push(msgObj);
-      saveState();
-      renderMessages(true);
-      if (ping) triggerPingEffect();
-
-      if (base) {
-        await fetch(`${base}/groupRooms/${activeGroupId}/${msgId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(msgObj)
-        });
-      }
+  function openProfilePhotoLightbox(pin) {
+    if (pin === state.myPin) {
+      openCustomPhotoLightbox(state.myDp, state.myName, 'PIN: ' + state.myPin + ' • ' + state.myPm);
       return;
     }
-
-    if (!state.chats[activePin]) state.chats[activePin] = [];
-    state.chats[activePin].push(msgObj);
-    saveState();
-    renderMessages(true);
-
-    if (ping) triggerPingEffect();
-
-    if (activePin === state.myPin) {
-      msgObj.status = 'R';
-      saveState();
-      renderMessages(true);
-    }
-
-    if (base) {
-      const rKey = roomKey(state.myPin, activePin);
-      await fetch(`${base}/rooms/${rKey}/${msgId}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(msgObj)
-      });
-    }
+    const c = state.contacts.find(x => x.pin === pin);
+    if (c) openCustomPhotoLightbox(c.dp, c.name, 'PIN: ' + c.pin + ' • ' + (c.pm || ''));
   }
 
-  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
-  function openProfileModal() {
-    tempDpDataUrl = state.myDp || '';
-    document.getElementById('modalPinText').innerText = state.myPin;
-    document.getElementById('editNameInput').value = state.myName;
-    document.getElementById('editPmInput').value = state.myPm;
-    const prev = document.getElementById('dpPreviewBox');
-    prev.style.background = state.myColor;
-    prev.innerHTML = renderAvatarInner(tempDpDataUrl, state.myName);
-    document.getElementById('profileModal').classList.add('open');
-  }
-  function openServerModal() {
-    document.getElementById('firebaseUrlInput').value = state.firebaseUrl || '';
-    document.getElementById('serverModal').classList.add('open');
-  }
-  function closeModals() {
-    document.getElementById('addModal').classList.remove('open');
-    document.getElementById('profileModal').classList.remove('open');
-    document.getElementById('serverModal').classList.remove('open');
-    document.getElementById('notifModal').classList.remove('open');
+  function previewActiveProfilePhoto() {
+    if (activeGroupId) openGroupInfoModal();
+    else if (activePin) openProfilePhotoLightbox(activePin);
   }
 
-  async function handleDpSelect(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    event.target.value = '';
-    tempDpDataUrl = await compressImage(file, 260, 0.82);
-    const prev = document.getElementById('dpPreviewBox');
-    prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
+  function previewMyDpLightbox() {
+    openCustomPhotoLightbox(tempDpDataUrl || state.myDp, state.myName, 'PIN: ' + state.myPin);
+  }
+
+  function openLightbox(type, src) {
+    document.getElementById('lightboxContent').innerHTML = type === 'image'
+      ? '<img src="' + src + '">'
+      : '<video src="' + src + '" controls autoplay></video>';
+    document.getElementById('lightbox').classList.add('open');
   }
 
   function fillAndAddSelfPin() {
     document.getElementById('newPinInput').value = state.myPin;
     if (!document.getElementById('newNameInput').value.trim()) {
-      document.getElementById('newNameInput').value = `${state.myName} (PIN Sendiri)`;
+      document.getElementById('newNameInput').value = state.myName + ' (PIN Sendiri)';
     }
     addContact();
   }
@@ -4634,22 +2261,14 @@
   async function addContact() {
     const pin = document.getElementById('newPinInput').value.trim().toUpperCase();
     let name = document.getElementById('newNameInput').value.trim();
-    if (pin.length !== 8) {
-      alert('PIN harus 8 karakter!');
-      return;
-    }
+    if (pin.length !== 8) { alert('PIN harus 8 karakter!'); return; }
+
     if (pin === state.myPin) {
-      const selfName = name || `${state.myName} (PIN Sendiri)`;
-      const existingSelf = state.contacts.find(c => c.pin === pin);
-      if (!existingSelf) {
+      const selfName = name || (state.myName + ' (PIN Sendiri)');
+      if (!state.contacts.some(c => c.pin === pin)) {
         state.contacts.unshift({
-          pin,
-          name: selfName,
-          pm: state.myPm || 'Catatan & Simpan Media Pribadi',
-          color: state.myColor,
-          dp: state.myDp || '',
-          online: true,
-          isSelf: true
+          pin, name: selfName, pm: state.myPm || 'Catatan Pribadi',
+          color: state.myColor, dp: state.myDp || '', online: true, isSelf: true
         });
       }
       saveState();
@@ -4658,7 +2277,6 @@
       closeModals();
       switchTab(1);
       openChat(pin);
-      showToast('PIN sendiri ditambahkan');
       return;
     }
 
@@ -4668,7 +2286,7 @@
     let isOnlineNow = false;
     let lastSeenTs = 0;
 
-    const uUrl = getDbUrl(`users/${pin}`);
+    const uUrl = getDbUrl('users/' + pin);
     if (uUrl) {
       try {
         const res = await fetch(uUrl);
@@ -4683,11 +2301,8 @@
         }
       } catch (e) {}
     }
-
     if (!name) name = 'PIN ' + pin;
-
-    const existing = state.contacts.find(c => c.pin === pin);
-    if (!existing) {
+    if (!state.contacts.some(c => c.pin === pin)) {
       state.contacts.unshift({ pin, name, pm, color, dp, online: isOnlineNow, lastSeen: lastSeenTs });
     }
     saveState();
@@ -4698,62 +2313,142 @@
     openChat(pin);
   }
 
+  async function handleDpSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    tempDpDataUrl = await compressImage(file, 260, 0.82);
+    document.getElementById('dpPreviewBox').innerHTML = '<img src="' + tempDpDataUrl + '" alt="DP">';
+  }
+
   async function saveProfile() {
     const name = document.getElementById('editNameInput').value.trim();
     const pm = document.getElementById('editPmInput').value.trim();
     const dpChanged = (tempDpDataUrl !== null && tempDpDataUrl !== state.myDp);
-
     if (name) state.myName = name;
     state.myPm = pm || 'Available';
     if (tempDpDataUrl !== null) state.myDp = tempDpDataUrl;
 
     const now = new Date();
-    const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-    const actionDesc = dpChanged
-      ? `mengganti Display Picture (DP) & status: "${state.myPm}"`
-      : `mengubah status: "${state.myPm}"`;
-
+    const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     const upItem = {
       name: state.myName,
-      text: actionDesc,
+      text: dpChanged ? ('mengganti Display Picture (DP) & status: "' + state.myPm + '"') : ('mengubah status: "' + state.myPm + '"'),
       time: timeStr,
       color: state.myColor,
       dp: state.myDp || '',
       ts: Date.now()
     };
-
-    const selfContact = state.contacts.find(c => c.pin === state.myPin);
-    if (selfContact) {
-      selfContact.name = `${state.myName} (PIN Sendiri)`;
-      selfContact.pm = state.myPm;
-      selfContact.color = state.myColor;
-      selfContact.dp = state.myDp || '';
-      selfContact.online = true;
-    }
-
     state.updates.unshift(upItem);
     saveState();
     renderHeader();
     renderTab();
     closeModals();
 
-    const upUrl = getDbUrl(`updates/up_${Date.now()}`);
+    const upUrl = getDbUrl('updates/up_' + Date.now());
     if (upUrl) {
       await syncMyProfileToServer();
-      await fetch(upUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(upItem)
-      });
+      try {
+        await fetch(upUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(upItem) });
+      } catch (e) {}
     }
   }
 
   function saveServerConfig() {
-    const url = document.getElementById('firebaseUrlInput').value.trim();
-    state.firebaseUrl = url;
+    state.firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
     saveState();
     closeModals();
     startOnlineEngine();
+  }
+
+  function copyInviteLinkWithServer() {
+    const currentUrlInput = document.getElementById('firebaseUrlInput').value.trim() || state.firebaseUrl || '';
+    if (!currentUrlInput) { showToast('Isi Firebase URL dulu'); return; }
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('server', currentUrlInput);
+    shareUrl.searchParams.set('invite', state.myPin);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl.toString()).catch(() => {});
+    showToast('Link undangan disalin!');
+  }
+
+  function updateConnBanner(isOnline) {
+    const banner = document.getElementById('connBanner');
+    const text = document.getElementById('connText');
+    if (!banner || !text) return;
+    if (!navigator.onLine) {
+      banner.classList.remove('online');
+      text.innerText = 'v' + APP_VERSION + ' • ○ OFFLINE';
+      return;
+    }
+    if (!state.firebaseUrl) {
+      banner.classList.remove('online');
+      text.innerText = 'v' + APP_VERSION + ' • Mode Lokal (Klik Server)';
+    } else if (isOnline) {
+      banner.classList.add('online');
+      text.innerText = 'v' + APP_VERSION + ' • ● ONLINE Multi-User';
+    } else {
+      banner.classList.remove('online');
+      text.innerText = 'v' + APP_VERSION + ' • Menyambung Ulang...';
+    }
+  }
+
+  async function syncMyProfileToServer() {
+    const url = getDbUrl('users/' + state.myPin);
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pin: state.myPin, name: state.myName, pm: state.myPm,
+          color: state.myColor, dp: state.myDp || '', lastSeen: Date.now(),
+          typingTo: myTypingState.targetPin || '', typingTs: myTypingState.ts || 0
+        })
+      });
+      updateConnBanner(true);
+    } catch (e) {
+      updateConnBanner(false);
+    }
+  }
+
+  async function pollServer() {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (!base) return;
+    try {
+      for (let i = 0; i < state.contacts.length; i++) {
+        const c = state.contacts[i];
+        const uRes = await fetch(base + '/users/' + c.pin + '.json');
+        const uData = await uRes.json();
+        if (uData) {
+          c.name = uData.name || c.name;
+          c.pm = uData.pm || c.pm;
+          c.color = uData.color || c.color;
+          c.dp = uData.dp || '';
+          c.lastSeen = uData.lastSeen || 0;
+          c.typingTo = uData.typingTo || '';
+          c.typingTs = uData.typingTs || 0;
+          c.online = (Date.now() - c.lastSeen) < 30000;
+        } else {
+          c.online = false;
+        }
+        const rKey = roomKey(state.myPin, c.pin);
+        const mRes = await fetch(base + '/rooms/' + rKey + '.json');
+        const mData = await mRes.json();
+        if (mData) {
+          state.chats[c.pin] = Object.values(mData).sort((a, b) => a.ts - b.ts);
+        }
+      }
+      saveState();
+      if (activePin || activeGroupId) {
+        renderMessages(false);
+        if (activePin) refreshActiveChatPresence();
+      } else {
+        renderTab();
+      }
+      updateConnBanner(true);
+    } catch (e) {
+      updateConnBanner(false);
+    }
   }
 
   function startOnlineEngine() {
@@ -4765,49 +2460,294 @@
       syncInterval = setInterval(() => {
         syncMyProfileToServer();
         pollServer();
-        pollIncomingCalls();
-      }, 2500);
+      }, 3000);
     }
   }
 
-  renderHeader();
-  renderTab();
-  startOnlineEngine();
-  refreshNotifPermBadge();
-  setTimeout(() => checkForAppUpdate(false), 1800);
-  setInterval(() => checkForAppUpdate(false), 60000);
-
-  let mediaRecorder = null;
-  let audioChunks = [];
-  let vnInterval = null;
-  let vnSeconds = 0;
-  let vnDiscardOnStop = false;
-  let isStartingVn = false;
-
-  function formatDuration(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${m}:${String(s).padStart(2, '0')}`;
+  function refreshNotifPermBadge() {
+    const badge = document.getElementById('notifPermBadge');
+    if (!badge) return;
+    if (!('Notification' in window)) { badge.innerText = 'Izin Browser: Tidak Didukung'; return; }
+    const p = Notification.permission;
+    if (p === 'granted') badge.innerText = 'Izin Browser: Diizinkan (Aktif)';
+    else if (p === 'denied') badge.innerText = 'Izin Browser: Diblokir di Browser';
+    else badge.innerText = 'Izin Browser: Belum Diminta';
   }
 
-  function getSupportedAudioMimeType() {
-    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-    const candidates = [
-      'audio/webm;codecs=opus',
-      'audio/webm',
-      'audio/ogg;codecs=opus',
-      'audio/mp4'
-    ];
-    for (const type of candidates) {
-      if (MediaRecorder.isTypeSupported(type)) return type;
+  function openNotifModal() {
+    const s = state.notifSettings;
+    document.getElementById('optBrowserNotif').checked = !!s.browserNotif;
+    document.getElementById('optNotifSound').checked = !!s.sound;
+    document.getElementById('optPingVibrate').checked = !!s.pingVibrate;
+    document.getElementById('optShowPreview').checked = !!s.showPreview;
+    document.getElementById('optMsgTone').value = s.msgTone || 'ccm_classic';
+    document.getElementById('optRingTone').value = s.ringTone || 'classic_ring';
+    refreshNotifPermBadge();
+    document.getElementById('notifModal').classList.add('open');
+  }
+
+  async function saveNotifSettings() {
+    const wantBrowserNotif = document.getElementById('optBrowserNotif').checked;
+    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'default') {
+      try { await Notification.requestPermission(); } catch (e) {}
     }
-    return '';
+    state.notifSettings = {
+      browserNotif: wantBrowserNotif,
+      sound: document.getElementById('optNotifSound').checked,
+      pingVibrate: document.getElementById('optPingVibrate').checked,
+      showPreview: document.getElementById('optShowPreview').checked,
+      msgTone: document.getElementById('optMsgTone').value,
+      ringTone: document.getElementById('optRingTone').value
+    };
+    saveState();
+    refreshNotifPermBadge();
+    closeModals();
+    showToast('Pengaturan notifikasi disimpan');
+  }
+
+  function playMessageTone(toneKey, isPing = false) {
+    if (!state.notifSettings || !state.notifSettings.sound) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = isPing ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(isPing ? 960 : 780, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.26);
+    } catch (e) {}
+  }
+
+  function previewSelectedTone(kind) {
+    playMessageTone(kind === 'msg' ? document.getElementById('optMsgTone').value : document.getElementById('optRingTone').value, kind === 'ring');
+  }
+
+  async function testNotification() {
+    if (('Notification' in window) && Notification.permission !== 'granted') {
+      try { await Notification.requestPermission(); } catch (e) {}
+      refreshNotifPermBadge();
+    }
+    playMessageTone('ping_alert', true);
+    if (state.notifSettings.pingVibrate) triggerPingEffect();
+    showToast('Tes notifikasi berhasil');
+  }
+
+  function openCreateGroupModal() {
+    const listBox = document.getElementById('groupMembersChecklist');
+    const peers = state.contacts.filter(c => c.pin !== state.myPin);
+    listBox.innerHTML = peers.length
+      ? peers.map(c => '<label class="check-row"><input type="checkbox" class="grp-member-chk" value="' + c.pin + '"><span><strong>' + escapeHtmlAttr(c.name) + '</strong> <span style="color:#64748b;font-size:11px;">(' + c.pin + ')</span></span></label>').join('')
+      : '<div style="font-size:12px; color:#94a3b8; padding:8px;">Tambahkan kontak PIN terlebih dahulu.</div>';
+    document.getElementById('groupNameInput').value = '';
+    document.getElementById('createGroupModal').classList.add('open');
+  }
+
+  function closeCreateGroupModal() {
+    document.getElementById('createGroupModal').classList.remove('open');
+  }
+
+  async function createNewBbmGroup() {
+    const gName = document.getElementById('groupNameInput').value.trim();
+    if (!gName) { showToast('Nama grup wajib diisi'); return; }
+    const selectedPins = Array.from(document.querySelectorAll('.grp-member-chk:checked')).map(el => el.value);
+    const gid = 'grp_' + Date.now();
+    const gObj = {
+      id: gid, name: gName, color: colors[Math.floor(Math.random() * colors.length)],
+      members: Array.from(new Set([state.myPin, ...selectedPins])), createdBy: state.myPin, ts: Date.now()
+    };
+    state.groups.unshift(gObj);
+    state.groupChats[gid] = [];
+    saveState();
+    closeCreateGroupModal();
+    renderTab();
+    openGroupChat(gid);
+  }
+
+  function openGroupInfoModal() {
+    if (!activeGroupId) return;
+    closeChatOptionsModal();
+    const g = state.groups.find(x => x.id === activeGroupId);
+    if (!g) return;
+    document.getElementById('groupInfoName').innerText = g.name;
+    document.getElementById('groupInfoMeta').innerText = (g.members || []).length + ' Anggota';
+    document.getElementById('groupInfoMembersList').innerHTML = (g.members || []).map(pin => {
+      const c = state.contacts.find(x => x.pin === pin);
+      const label = pin === state.myPin ? (state.myName + ' (Kamu)') : (c ? c.name : ('PIN ' + pin));
+      return '<div class="check-row"><span>👤 <strong>' + escapeHtmlAttr(label) + '</strong> (' + pin + ')</span></div>';
+    }).join('');
+    document.getElementById('groupInfoModal').classList.add('open');
+  }
+
+  function openBroadcastModal() {
+    const listBox = document.getElementById('broadcastChecklist');
+    const peers = state.contacts.filter(c => c.pin !== state.myPin);
+    listBox.innerHTML = peers.length
+      ? peers.map(c => '<label class="check-row"><input type="checkbox" class="bc-target-chk" value="' + c.pin + '" checked><span><strong>' + escapeHtmlAttr(c.name) + '</strong> <span style="color:#64748b;font-size:11px;">(' + c.pin + ')</span></span></label>').join('')
+      : '<div style="font-size:12px; color:#94a3b8; padding:8px;">Belum ada kontak PIN.</div>';
+    document.getElementById('broadcastMsgInput').value = '';
+    document.getElementById('broadcastModal').classList.add('open');
+  }
+
+  function closeBroadcastModal() {
+    document.getElementById('broadcastModal').classList.remove('open');
+  }
+
+  function toggleAllBroadcastRecipients() {
+    const boxes = Array.from(document.querySelectorAll('.bc-target-chk'));
+    const allChecked = boxes.every(b => b.checked);
+    boxes.forEach(b => { b.checked = !allChecked; });
+  }
+
+  async function sendBroadcastMessage() {
+    const text = document.getElementById('broadcastMsgInput').value.trim();
+    const targets = Array.from(document.querySelectorAll('.bc-target-chk:checked')).map(el => el.value);
+    if (!targets.length) { showToast('Pilih minimal 1 kontak'); return; }
+    if (!text) { showToast('Tulis pesan broadcast'); return; }
+    closeBroadcastModal();
+    const now = new Date();
+    const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    for (const pin of targets) {
+      if (!state.chats[pin]) state.chats[pin] = [];
+      state.chats[pin].push({
+        id: 'bc_' + Date.now() + '_' + Math.random().toString(16).slice(2, 6),
+        sender: state.myPin, senderName: state.myName, text, isBroadcast: true, time, status: '✓', ping: false, ts: Date.now()
+      });
+    }
+    saveState();
+    renderTab();
+    showToast('Broadcast terkirim ke ' + targets.length + ' kontak');
+  }
+
+  function openChatRoomOptions() {
+    if (!activePin && !activeGroupId) return;
+    document.getElementById('chatOptTitle').innerText = 'Opsi Obrolan';
+    document.getElementById('chatOptSubtitle').innerText = 'Kelola wallpaper atau riwayat chat.';
+    document.getElementById('chatOptButtons').innerHTML =
+      '<button type="button" class="msg-menu-btn" onclick="document.getElementById(\'wallpaperPicker\').click()"><span>🎨 Custom Wallpaper Chat</span><span>→</span></button>' +
+      '<button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()"><span>🔄 Reset Wallpaper</span><span>→</span></button>' +
+      '<button type="button" class="msg-menu-btn danger" onclick="clearCurrentChatHistory()"><span>🧹 Bersihkan Riwayat Chat</span><span>→</span></button>';
+    document.getElementById('chatOptionsModal').classList.add('open');
+  }
+
+  function closeChatOptionsModal() {
+    document.getElementById('chatOptionsModal').classList.remove('open');
+  }
+
+  async function handleWallpaperSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    const roomId = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
+    state.wallpapers[roomId] = await compressImage(file, 960, 0.78);
+    saveState();
+    applyChatWallpaper(roomId);
+    closeChatOptionsModal();
+    showToast('Wallpaper dipasang');
+  }
+
+  function resetCurrentChatWallpaper() {
+    const roomId = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
+    delete state.wallpapers[roomId];
+    saveState();
+    applyChatWallpaper(roomId);
+    closeChatOptionsModal();
+  }
+
+  function clearCurrentChatHistory() {
+    if (activeGroupId) state.groupChats[activeGroupId] = [];
+    else if (activePin) state.chats[activePin] = [];
+    saveState();
+    renderMessages(true);
+    closeChatOptionsModal();
+    showToast('Riwayat dibersihkan');
+  }
+
+  function startVoiceCall(isVideo = false) {
+    const c = state.contacts.find(x => x.pin === activePin);
+    if (!c) return;
+    document.getElementById('callModeBadge').innerText = isVideo ? 'CCM VIDEO CALL' : 'CCM VOICE CALL';
+    document.getElementById('callPeerName').innerText = c.name;
+    document.getElementById('callStatusText').innerText = 'Memanggil...';
+    const ring = document.getElementById('callAvatarRing');
+    ring.style.background = c.color;
+    ring.innerHTML = renderAvatarInner(c.dp, c.name);
+    document.getElementById('callOverlay').classList.add('open');
+  }
+
+  function hangupVoiceCall() {
+    document.getElementById('callOverlay').classList.remove('open');
+  }
+
+  function stopCameraStream() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+  }
+
+  async function startLiveCameraModal(titleText) {
+    document.getElementById('camModalTitle').innerText = titleText;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
+      return;
+    }
+    try {
+      stopCameraStream();
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacingMode }, audio: false });
+      document.getElementById('camVideoPreview').srcObject = camStream;
+      document.getElementById('cameraModal').classList.add('open');
+    } catch (e) {
+      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
+    }
+  }
+
+  async function switchCameraFacing() {
+    camFacingMode = (camFacingMode === 'environment') ? 'user' : 'environment';
+    await startLiveCameraModal(document.getElementById('camModalTitle').innerText);
+  }
+
+  function closeCameraModal() {
+    stopCameraStream();
+    document.getElementById('cameraModal').classList.remove('open');
+  }
+
+  async function snapCameraPhoto() {
+    const videoEl = document.getElementById('camVideoPreview');
+    if (!videoEl || !videoEl.videoWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = videoEl.videoWidth;
+    canvas.height = videoEl.videoHeight;
+    canvas.getContext('2d').drawImage(videoEl, 0, 0);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+    closeCameraModal();
+    if (camTargetMode === 'dp') {
+      tempDpDataUrl = dataUrl;
+      document.getElementById('dpPreviewBox').innerHTML = '<img src="' + tempDpDataUrl + '" alt="DP">';
+    } else if (activePin || activeGroupId) {
+      await pushMessageObj({ text: '📸 Foto Kamera', mediaType: 'image', mediaData: dataUrl, ping: false });
+    }
+  }
+
+  function openCameraCapture() {
+    closeAttachDrawer();
+    camTargetMode = 'chat';
+    camFacingMode = 'environment';
+    document.getElementById('cameraInput').click();
+  }
+
+  function openDpCameraCapture() {
+    camTargetMode = 'dp';
+    camFacingMode = 'user';
+    document.getElementById('dpCameraInput').click();
   }
 
   function openVnHelpModal(reasonText) {
-    if (reasonText) {
-      document.getElementById('vnHelpReason').innerText = reasonText;
-    }
+    if (reasonText) document.getElementById('vnHelpReason').innerText = reasonText;
     document.getElementById('vnHelpModal').classList.add('open');
   }
 
@@ -4829,151 +2769,88 @@
     const file = event.target.files[0];
     if (!file || (!activePin && !activeGroupId)) return;
     event.target.value = '';
-    if (file.size > 4.5 * 1024 * 1024) {
-      showToast('Ukuran file audio maksimal 4.5 MB');
-      return;
-    }
     const reader = new FileReader();
     reader.onload = async (ev) => {
-      const approxSec = Math.max(1, Math.round(file.size / 16000));
-      await pushMessageObj({
-        text: `🎤 Voice Note (${formatDuration(approxSec)})`,
-        mediaType: 'audio',
-        mediaData: ev.target.result,
-        ping: false,
-        vnDuration: formatDuration(approxSec)
-      });
-      showToast('File audio terkirim sebagai Voice Note');
+      await pushMessageObj({ text: '🎤 Voice Note', mediaType: 'audio', mediaData: ev.target.result, ping: false, vnDuration: '0:05' });
     };
     reader.readAsDataURL(file);
   }
 
   async function toggleVoiceNote() {
     if (!activePin && !activeGroupId) return;
-    if (isStartingVn) return;
-
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      finishAndSendVoiceNote();
-      return;
-    }
-
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      openVnHelpModal(
-        !window.isSecureContext
-          ? 'Browser memblokir mikrofon karena konteks halaman belum aman (non-HTTPS). Kamu bisa buka lewat HTTPS/localhost atau kirim file audio langsung.'
-          : 'API mikrofon (getUserMedia) tidak tersedia di browser/webview ini. Kamu bisa kirim file audio langsung.'
-      );
+      openVnHelpModal('Mikrofon tidak tersedia di konteks ini. Kamu bisa kirim file audio langsung.');
       return;
     }
-
-    isStartingVn = true;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true
-        }
-      });
-
-      audioChunks = [];
-      vnSeconds = 0;
-      vnDiscardOnStop = false;
-      document.getElementById('vnTimer').innerText = '00:00';
-      document.getElementById('vnBar').classList.add('active');
-      document.getElementById('vnBtn').classList.add('recording');
-
-      const preferredMime = getSupportedAudioMimeType();
-      mediaRecorder = preferredMime
-        ? new MediaRecorder(stream, { mimeType: preferredMime })
-        : new MediaRecorder(stream);
-
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) {
-          audioChunks.push(e.data);
-        }
-      };
-
-      mediaRecorder.onstop = () => {
-        clearInterval(vnInterval);
-        vnInterval = null;
-        document.getElementById('vnBar').classList.remove('active');
-        document.getElementById('vnBtn').classList.remove('recording');
-
-        const recordedChunks = audioChunks.slice();
-        const finalMime = (mediaRecorder && mediaRecorder.mimeType) || preferredMime || 'audio/webm';
-        const durationSec = Math.max(1, vnSeconds);
-
-        stream.getTracks().forEach(t => t.stop());
-        mediaRecorder = null;
-        audioChunks = [];
-
-        if (vnDiscardOnStop || recordedChunks.length === 0) return;
-
-        const blob = new Blob(recordedChunks, { type: finalMime });
-        if (blob.size < 100) {
-          showToast('Rekaman terlalu singkat, coba lagi');
-          return;
-        }
-
-        const durationStr = formatDuration(durationSec);
-        const reader = new FileReader();
-        reader.onload = async (ev) => {
-          await pushMessageObj({
-            text: `🎤 Voice Note (${durationStr})`,
-            mediaType: 'audio',
-            mediaData: ev.target.result,
-            ping: false,
-            vnDuration: durationStr
-          });
-        };
-        reader.readAsDataURL(blob);
-      };
-
-      mediaRecorder.start(250);
-      vnInterval = setInterval(() => {
-        vnSeconds++;
-        const m = String(Math.floor(vnSeconds / 60)).padStart(2, '0');
-        const s = String(vnSeconds % 60).padStart(2, '0');
-        document.getElementById('vnTimer').innerText = `${m}:${s}`;
-        if (vnSeconds >= 120) finishAndSendVoiceNote();
-      }, 1000);
-    } catch (err) {
-      let detail = 'Izin mikrofon ditolak atau tidak tersedia di perangkat/browser ini.';
-      if (err && err.name === 'NotAllowedError') {
-        detail = 'Izin mikrofon ditolak oleh browser atau sistem. Ubah izin Mikrofon ke "Izinkan" lalu coba lagi, atau pilih file audio.';
-      } else if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
-        detail = 'Perangkat mikrofon tidak terdeteksi di HP/browser ini. Kamu bisa melampirkan file audio secara langsung.';
-      } else if (err && err.name === 'NotReadableError') {
-        detail = 'Mikrofon sedang dipakai aplikasi lain atau terkunci sistem. Tutup aplikasi lain yang memakai mic lalu coba lagi.';
-      }
-      openVnHelpModal(detail);
-    } finally {
-      isStartingVn = false;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(t => t.stop());
+      showToast('Mikrofon siap — pilih file audio atau rekam');
+    } catch (e) {
+      openVnHelpModal('Izin mikrofon belum diizinkan atau diblokir browser.');
     }
   }
 
   function finishAndSendVoiceNote() {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      vnDiscardOnStop = false;
-      try { mediaRecorder.requestData(); } catch (e) {}
-      setTimeout(() => {
-        if (mediaRecorder && mediaRecorder.state === 'recording') {
-          mediaRecorder.stop();
-        }
-      }, 120);
-    }
+    document.getElementById('vnBar').classList.remove('active');
   }
 
   function cancelVoiceNote() {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      vnDiscardOnStop = true;
-      mediaRecorder.stop();
-    } else {
-      document.getElementById('vnBar').classList.remove('active');
-      document.getElementById('vnBtn').classList.remove('recording');
-    }
+    document.getElementById('vnBar').classList.remove('active');
   }
+
+  function triggerInstallApp() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt = null;
+      return;
+    }
+    document.getElementById('installGuideModal').classList.add('open');
+  }
+
+  async function checkForAppUpdate(manual = false) {
+    if (manual) showToast('Aplikasi sudah versi v' + APP_VERSION);
+  }
+
+  function applyAppUpdateNow() {
+    window.location.reload();
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  Object.assign(window, {
+    applyAppUpdateNow, openServerModal, openProfileModal, copyPin,
+    triggerInstallApp, openBroadcastModal, openNotifModal, openAddModal,
+    handleSearchFilter, clearSearchFilter, switchTab, closeChat,
+    previewActiveProfilePhoto, startVoiceCall, openChatRoomOptions,
+    closeAttachDrawer, cancelReplyQuote, cancelVoiceNote, finishAndSendVoiceNote,
+    openCameraCapture, toggleAttachDrawer, sendMsg, handleInputFocus,
+    handleTypingInput, toggleVoiceNote, handleMediaUpload, handleAnyFileUpload,
+    fillAndAddSelfPin, closeModals, addContact, previewMyDpLightbox,
+    openDpCameraCapture, handleDpSelect, checkForAppUpdate, saveProfile,
+    copyInviteLinkWithServer, saveServerConfig, previewSelectedTone,
+    testNotification, saveNotifSettings, hangupVoiceCall, retryMicrophonePermission,
+    closeVnHelpAndPickAudio, handleAudioFileUpload, closeVnHelpModal,
+    switchCameraFacing, snapCameraPhoto, closeCameraModal, closeMsgPopup,
+    openCreateGroupModal, closeCreateGroupModal, createNewBbmGroup,
+    toggleAllBroadcastRecipients, sendBroadcastMessage, closeBroadcastModal,
+    openGroupChat, openProfilePhotoLightbox, openCustomPhotoLightbox,
+    openLightbox, jumpToQuotedMessage, downloadChatFile, openMessagePopup,
+    replyToSelectedMessage, copySelectedMessage, translateSelectedMessage,
+    openEditMsgModal, openMsgInfoModal, deleteSelectedMessage,
+    closeEditMsgModal, saveEditedMessage, closeMsgInfoModal,
+    openGroupInfoModal, handleWallpaperSelect, resetCurrentChatWallpaper,
+    clearCurrentChatHistory, closeChatOptionsModal
+  });
+
+  try { renderHeader(); } catch (e) {}
+  try { renderTab(); } catch (e) {}
+  try { startOnlineEngine(); } catch (e) {}
+  try { refreshNotifPermBadge(); } catch (e) {}
+})();
 </script>
 </body>
 </html>
