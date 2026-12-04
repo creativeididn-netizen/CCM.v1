@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.6.4">
+<meta name="app-version" content="3.6.5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -395,19 +395,18 @@
 
   .item-body { flex: 1; min-width: 0; }
 
-  .delete-chat-button {
-    flex: 0 0 auto;
-    min-height: 36px;
-    padding: 4px 9px;
-    border: 1px solid var(--border-subtle);
-    border-radius: 9px;
-    color: #fda4af;
-    background: rgba(159, 18, 57, 0.14);
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
+  [data-chat-pin], [data-chat-group], [data-message-id] { -webkit-touch-callout: none; }
+  [data-chat-pin]:focus-visible, [data-chat-group]:focus-visible, [data-message-id]:focus-visible {
+    outline: 2px solid var(--accent-sky);
+    outline-offset: -2px;
   }
-  .delete-chat-button:hover, .delete-chat-button:focus-visible { background: rgba(159, 18, 57, 0.32); }
+
+  @media (pointer: coarse) {
+    [data-chat-pin], [data-chat-group], [data-message-id] {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
 
   .item-top {
     display: flex;
@@ -763,21 +762,6 @@
     font-size: 10.5px; color: rgba(255, 255, 255, 0.72); margin-top: 3px;
   }
 
-  .message-options-button {
-    display: grid;
-    place-items: center;
-    flex: 0 0 32px;
-    height: 32px;
-    color: var(--txt-primary);
-    font-size: 16px;
-    line-height: 1;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    cursor: pointer;
-  }
-  .message-options-button:hover, .message-options-button:focus-visible { background: rgba(255, 255, 255, 0.16); }
-
   .reply-banner {
     display: none; align-items: center; justify-content: space-between; gap: 10px;
     padding: 8px 14px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
@@ -1102,7 +1086,7 @@
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.6.4 • Mode Lokal</span>
+    <span id="connText">v3.6.5 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1548,7 +1532,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.6.4';
+  const APP_VERSION = '3.6.5';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1877,12 +1861,6 @@
     subEl.innerHTML = '<div class="chat-sub-track">' + unitHtml + unitHtml + '</div>';
   }
 
-  function deleteChatListButton(pin, groupId) {
-    return '<button type="button" class="delete-chat-button" data-pin="' + escapeHtmlAttr(pin) +
-      '" data-group-id="' + escapeHtmlAttr(groupId) + '" title="Hapus Chat" aria-label="Hapus Chat" ' +
-      'onclick="event.stopPropagation(); openDeleteChatDialog(this.dataset.pin || null, this.dataset.groupId || null)">Hapus</button>';
-  }
-
   function renderTab() {
     updateNavBadges();
     const container = document.getElementById('tabContent');
@@ -1907,13 +1885,13 @@
         const unreadCount = countUnread(c.pin, msgs);
         const unreadHtml = unreadCount > 0 ? '<span class="unread-pill">' + unreadCount + '</span>' : '';
         const stBadge = last.sender === state.myPin ? getStatusBadgeHtml(last) : unreadHtml;
-        return '<div class="list-item" onclick="openChat(\'' + c.pin + '\')">' +
+        return '<div class="list-item" tabindex="0" aria-haspopup="dialog" data-chat-pin="' + escapeHtmlAttr(c.pin) +
+        '" onclick="openChat(this.dataset.chatPin)">' +
           '<div class="avatar clickable-dp" style="background:' + c.color + '" onclick="event.stopPropagation(); openProfilePhotoLightbox(\'' + c.pin + '\')">' + renderAvatarInner(c.dp, c.name) + '<div class="status-dot ' + (isContactActuallyOnline(c) ? 'online' : 'offline') + '"></div></div>' +
           '<div class="item-body">' +
             '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(c.name) + '</span><span class="item-time">' + last.time + '</span></div>' +
             '<div class="item-sub">' + (isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : '<span class="preview-snippet ' + (last.ping ? 'is-ping' : '') + '">' + escapeHtmlAttr(formatPreviewText(last)) + '</span>') + stBadge + '</div>' +
           '</div>' +
-          deleteChatListButton(c.pin, null) +
         '</div>';
       }).join('');
     } else if (currentTab === 1) {
@@ -1926,7 +1904,8 @@
         return;
       }
       container.innerHTML = list.map(c =>
-        '<div class="list-item" onclick="openChat(\'' + c.pin + '\')">' +
+        '<div class="list-item" tabindex="0" aria-haspopup="dialog" data-chat-pin="' + escapeHtmlAttr(c.pin) +
+        '" onclick="openChat(this.dataset.chatPin)">' +
           '<div class="avatar clickable-dp" style="background:' + c.color + '" onclick="event.stopPropagation(); openProfilePhotoLightbox(\'' + c.pin + '\')">' + renderAvatarInner(c.dp, c.name) + '<div class="status-dot ' + (isContactActuallyOnline(c) ? 'online' : 'offline') + '"></div></div>' +
           '<div class="item-body">' +
             '<div class="item-top">' +
@@ -1950,13 +1929,13 @@
         const last = gMsgs[gMsgs.length - 1];
         const preview = last ? ((last.senderName || last.sender) + ': ' + formatPreviewText(last)) : ((g.members || []).length + ' anggota • Ketuk untuk buka grup');
         const timeStr = last ? last.time : '';
-        return '<div class="list-item" onclick="openGroupChat(\'' + g.id + '\')">' +
+        return '<div class="list-item" tabindex="0" aria-haspopup="dialog" data-chat-group="' + escapeHtmlAttr(g.id) +
+          '" onclick="openGroupChat(this.dataset.chatGroup)">' +
           '<div class="avatar" style="background:' + (g.color || '#4f46e5') + '">👥</div>' +
           '<div class="item-body">' +
             '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(g.name) + '</span><span class="item-time">' + timeStr + '</span></div>' +
             '<div class="item-sub"><span class="preview-snippet">' + escapeHtmlAttr(preview) + '</span><span class="status-badge">' + (g.members || []).length + ' PIN</span></div>' +
           '</div>' +
-          (last ? deleteChatListButton(null, g.id) : '') +
         '</div>';
       }).join('');
     } else {
@@ -2184,11 +2163,11 @@
         bodyHtml = '<div class="' + (m.ping ? 'ping-label' : '') + '">' + escapeHtmlAttr(m.text) + '</div>';
       }
       const trHtml = m.translatedText ? '<div class="translated-box">🌐 ' + escapeHtmlAttr(m.translatedText) + '</div>' : '';
-      const options = '<button type="button" class="message-options-button" title="Opsi pesan" aria-label="Opsi pesan" ' +
-        'data-message-id="' + escapeHtmlAttr(m.id) + '" onclick="event.stopPropagation(); openMessagePopup(this.dataset.messageId)">⋮</button>';
-      return '<div id="msg_dom_' + m.id + '" class="bubble ' + (isMe ? 'me' : 'them') + ' ' + (m.ping ? 'ping' : '') + '" onclick="openMessagePopup(\'' + m.id + '\')">' +
+      const messageId = escapeHtmlAttr(m.id);
+      return '<div id="msg_dom_' + messageId + '" class="bubble ' + (isMe ? 'me' : 'them') + ' ' + (m.ping ? 'ping' : '') +
+        '" tabindex="0" aria-haspopup="dialog" data-message-id="' + messageId + '" onclick="openMessagePopup(this.dataset.messageId)">' +
         senderTagHtml + bcTagHtml + quoteHtml + bodyHtml + trHtml +
-        '<div class="msg-meta">' + editedHtml + '<span>' + m.time + '</span>' + stHtml + options + '</div>' +
+        '<div class="msg-meta">' + editedHtml + '<span>' + m.time + '</span>' + stHtml + '</div>' +
       '</div>';
     }).join('');
 
@@ -3468,14 +3447,20 @@
     showToast('Broadcast terkirim ke ' + targets.length + ' kontak');
   }
 
-  function openChatRoomOptions() {
-    if (!activePin && !activeGroupId) return;
-    document.getElementById('chatOptTitle').innerText = 'Opsi Obrolan';
-    document.getElementById('chatOptSubtitle').innerText = 'Kelola wallpaper atau riwayat chat.';
-    document.getElementById('chatOptButtons').innerHTML =
-      '<button type="button" class="msg-menu-btn danger" onclick="openDeleteChatDialog()"><span>🗑️ Hapus Chat</span><span>→</span></button>' +
-      '<button type="button" class="msg-menu-btn" onclick="document.getElementById(\'wallpaperPicker\').click()"><span>🎨 Custom Wallpaper Chat</span><span>→</span></button>' +
-      '<button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()"><span>🔄 Reset Wallpaper</span><span>→</span></button>';
+  function openChatRoomOptions(pin = activePin, groupId = activeGroupId) {
+    const contact = groupId ? state.groups.find(g => g.id === groupId) : state.contacts.find(c => c.pin === pin);
+    if (!contact) return;
+    const inRoom = pin === activePin && groupId === activeGroupId;
+    document.getElementById('chatOptTitle').textContent = 'Opsi Obrolan';
+    document.getElementById('chatOptSubtitle').textContent = contact.name;
+    const deleteOption = '<button type="button" class="msg-menu-btn danger" data-pin="' + escapeHtmlAttr(pin) +
+      '" data-group-id="' + escapeHtmlAttr(groupId) +
+      '" onclick="openDeleteChatDialog(this.dataset.pin || null, this.dataset.groupId || null)"><span>🗑️ Hapus Chat</span><span>→</span></button>';
+    const wallpaperOptions = inRoom
+      ? '<button type="button" class="msg-menu-btn" onclick="document.getElementById(\'wallpaperPicker\').click()"><span>🎨 Custom Wallpaper Chat</span><span>→</span></button>' +
+        '<button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()"><span>🔄 Reset Wallpaper</span><span>→</span></button>'
+      : '';
+    document.getElementById('chatOptButtons').innerHTML = deleteOption + wallpaperOptions;
     document.getElementById('chatOptionsModal').classList.add('open');
   }
 
@@ -3804,6 +3789,100 @@
     openGroupInfoModal, handleWallpaperSelect, resetCurrentChatWallpaper,
     closeChatOptionsModal, openDeleteChatDialog, closeDeleteChatDialog, confirmDeleteChat,
     sendSharelok, openShareliveModal, closeShareliveModal, confirmStartSharelive, stopSharelive
+  });
+
+  function bindPressMenu(container, selector, openMenu) {
+    if (!container) return;
+    const appRoot = document.getElementById('appRoot');
+    let press = null;
+    let suppressClick = false;
+
+    function clearPress() {
+      if (!press) return;
+      clearTimeout(press.timer);
+      press = null;
+    }
+
+    function endPress(event) {
+      if (press?.pointerId === event.pointerId) clearPress();
+    }
+
+    function menuItem(event) {
+      const target = event.target;
+      if (target?.closest?.('a, button, input, select, textarea')) return null;
+      return target?.closest?.(selector) || null;
+    }
+
+    appRoot.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.isPrimary === false) return;
+      suppressClick = false;
+      clearPress();
+    }, { capture: true, passive: true });
+
+    container.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.isPrimary === false) return;
+      const item = menuItem(event);
+      if (!item) return;
+      const tab = currentTab;
+      const pin = activePin;
+      const group = activeGroupId;
+      press = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        timer: setTimeout(() => {
+          if (document.hidden || tab !== currentTab || pin !== activePin || group !== activeGroupId) return;
+          suppressClick = true;
+          openMenu(item);
+        }, 500)
+      };
+    }, { passive: true });
+
+    window.addEventListener('pointermove', event => {
+      if (press?.pointerId !== event.pointerId) return;
+      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) clearPress();
+    }, { passive: true });
+    window.addEventListener('pointerup', endPress, { capture: true, passive: true });
+    window.addEventListener('pointercancel', endPress, { capture: true, passive: true });
+    window.addEventListener('blur', clearPress);
+    container.addEventListener('scroll', clearPress, { passive: true });
+
+    appRoot.addEventListener('click', event => {
+      if (!suppressClick || (event.detail === 0 && !event.pointerType)) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+
+    container.addEventListener('contextmenu', event => {
+      const item = menuItem(event);
+      if (!item) return;
+      event.preventDefault();
+      clearPress();
+      if (suppressClick && event.pointerType !== 'mouse') return;
+      suppressClick = true;
+      openMenu(item);
+    });
+
+    container.addEventListener('keydown', event => {
+      const item = menuItem(event);
+      if (!item || event.target !== item) return;
+      if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+        event.preventDefault();
+        clearPress();
+        openMenu(item);
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        item.click();
+      }
+    });
+  }
+
+  bindPressMenu(document.getElementById('tabContent'), '[data-chat-pin], [data-chat-group]', item => {
+    openChatRoomOptions(item.dataset.chatPin || null, item.dataset.chatGroup || null);
+  });
+  bindPressMenu(document.getElementById('chatMessages'), '[data-message-id]', item => {
+    openMessagePopup(item.dataset.messageId);
   });
 
   (function lockViewportForKeyboard() {
