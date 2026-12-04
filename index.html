@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.5">
+<meta name="app-version" content="3.6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -583,6 +583,22 @@
 
   .chat-view > .header { flex-shrink: 0; position: sticky; top: 0; z-index: 12; }
 
+  .live-share-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: rgba(225, 29, 72, 0.22);
+    border-bottom: 1px solid rgba(244, 63, 94, 0.35);
+    font-size: 12px;
+    color: #ffe4e6;
+    flex-shrink: 0;
+    z-index: 11;
+  }
+
+  .live-share-banner.active { display: flex; }
+
   @keyframes slideInRight {
     from { transform: translateX(20px); opacity: 0.7; }
     to { transform: translateX(0); opacity: 1; }
@@ -669,6 +685,38 @@
     margin-bottom: 5px;
   }
 
+  .loc-box {
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 4px;
+    min-width: 215px;
+    font-size: 12.5px;
+  }
+  .loc-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.22);
+    color: #bbf7d0;
+    margin-bottom: 5px;
+  }
+  .loc-pill.live {
+    background: rgba(244, 63, 94, 0.28);
+    color: #fecdd3;
+  }
+  .loc-map-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #7dd3fc;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 12px;
+  }
+
   .media-preview { max-width: 100%; max-height: 240px; border-radius: 12px; display: block; margin-bottom: 4px; background: #000; }
   .audio-bubble { width: 100%; min-width: 215px; margin-bottom: 3px; }
   .audio-bubble audio { width: 100%; height: 38px; display: block; border-radius: 8px; }
@@ -718,22 +766,22 @@
   .vn-bar.active { display: flex; }
 
   .attach-drawer {
-    display: none; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    display: none; grid-template-columns: repeat(3, 1fr); gap: 8px;
     padding: 12px 14px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); flex-shrink: 0;
   }
   .attach-drawer.open { display: grid; animation: fadeIn 0.14s ease-out; }
 
   .attach-item {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    background: transparent; border: none; color: var(--txt-primary); cursor: pointer; padding: 6px 4px; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    background: transparent; border: none; color: var(--txt-primary); cursor: pointer; padding: 5px 4px; border-radius: 12px;
   }
   .attach-item:active { background: rgba(255,255,255,0.06); }
 
   .attach-circle {
-    width: 46px; height: 46px; border-radius: 15px;
-    display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: var(--shadow-sm);
+    width: 42px; height: 42px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: var(--shadow-sm);
   }
-  .attach-label { font-size: 11.5px; font-weight: 600; color: var(--txt-sub); }
+  .attach-label { font-size: 11px; font-weight: 600; color: var(--txt-sub); }
 
   .chat-input {
     display: flex; gap: 7px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
@@ -958,7 +1006,7 @@
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.5 • Mode Lokal</span>
+    <span id="connText">v3.6 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1025,6 +1073,11 @@
       </div>
     </div>
 
+    <div class="live-share-banner" id="liveShareBanner">
+      <span id="liveShareBannerText">📡 Sharelive lokasi aktif...</span>
+      <button type="button" class="btn-ping" style="height:26px; padding:0 10px; font-size:10.5px;" onclick="stopSharelive(false)">Stop</button>
+    </div>
+
     <div class="chat-messages" id="chatMessages" onclick="closeAttachDrawer()"></div>
 
     <div class="reply-banner" id="replyBanner">
@@ -1056,6 +1109,14 @@
         <div class="attach-circle" style="background:rgba(16, 185, 129, 0.18); color:#34d399;">📎</div>
         <span class="attach-label">File 100MB</span>
       </button>
+      <button type="button" class="attach-item" onclick="sendSharelok()">
+        <div class="attach-circle" style="background:rgba(34, 197, 94, 0.18); color:#4ade80;">📍</div>
+        <span class="attach-label">Sharelok</span>
+      </button>
+      <button type="button" class="attach-item" onclick="closeAttachDrawer(); openShareliveModal();">
+        <div class="attach-circle" style="background:rgba(244, 63, 94, 0.18); color:#fb7185;">📡</div>
+        <span class="attach-label">Sharelive</span>
+      </button>
       <button type="button" class="attach-item" onclick="closeAttachDrawer(); openChatRoomOptions();">
         <div class="attach-circle" style="background:rgba(245, 158, 11, 0.18); color:#fbbf24;">🎨</div>
         <span class="attach-label">Wallpaper</span>
@@ -1063,7 +1124,7 @@
     </div>
 
     <div class="chat-input">
-      <button type="button" class="btn-plus" title="Lampirkan Media / File" onclick="toggleAttachDrawer()">+</button>
+      <button type="button" class="btn-plus" title="Lampirkan Media / Lokasi / File" onclick="toggleAttachDrawer()">+</button>
       <button type="button" class="btn-ping" onclick="sendMsg(true)">PING!</button>
       <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleMediaUpload(event)">
       <input type="file" id="mediaPicker" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)">
@@ -1073,6 +1134,22 @@
         <button type="button" class="btn-vn" id="vnBtn" title="Rekam Voice Note" onclick="toggleVoiceNote()">🎤</button>
       </div>
       <button type="button" class="btn-send" onclick="sendMsg(false)">Kirim</button>
+    </div>
+  </div>
+
+  <div class="modal" id="shareliveModal">
+    <div class="modal-card">
+      <h3>📡 Sharelive Lokasi</h3>
+      <p>Bagikan lokasi GPS kamu secara langsung ke obrolan ini selama durasi yang dipilih:</p>
+      <select id="shareliveDurationSelect" class="select-field">
+        <option value="15">15 Menit</option>
+        <option value="30">30 Menit</option>
+        <option value="60">60 Menit</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeShareliveModal()">Batal</button>
+        <button type="button" class="btn-send" onclick="confirmStartSharelive()">Mulai Sharelive</button>
+      </div>
     </div>
   </div>
 
@@ -1364,7 +1441,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.5';
+  const APP_VERSION = '3.6';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1425,6 +1502,12 @@
   let camFacingMode = 'environment';
   let camTargetMode = 'chat';
 
+  let roomHistoryPushed = false;
+  let skipNextPopState = false;
+  let liveShareWatchId = null;
+  let liveShareStopTimer = null;
+  let liveShareSession = null;
+
   function showToast(msg) {
     try {
       let t = document.getElementById('uiToast');
@@ -1456,6 +1539,11 @@
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
+  function formatClockNow() {
+    const now = new Date();
+    return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  }
+
   function getDbUrl(path) {
     const base = (state.firebaseUrl || '').replace(/\/+$/, '');
     return base ? (base + '/' + path + '.json') : null;
@@ -1476,7 +1564,7 @@
   }
 
   function closeModals() {
-    ['addModal', 'profileModal', 'serverModal', 'notifModal'].forEach(id => {
+    ['addModal', 'profileModal', 'serverModal', 'notifModal', 'shareliveModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('open');
     });
@@ -1539,6 +1627,8 @@
     if (msg.mediaType === 'video') return '🎥 Mengirim Video';
     if (msg.mediaType === 'audio') return '🎤 Voice Note (' + (msg.vnDuration || '0:01') + ')';
     if (msg.mediaType === 'file') return '📎 File: ' + (msg.fileName || 'Dokumen') + ' (' + formatBytes(msg.fileSize) + ')';
+    if (msg.mediaType === 'sharelok') return '📍 Sharelok: ' + (msg.placeText || 'Lokasi Saat Ini');
+    if (msg.mediaType === 'sharelive') return (msg.liveActive ? '📡 Sharelive lokasi aktif' : '📡 Sharelive lokasi berakhir');
     return msg.text || '';
   }
 
@@ -1737,6 +1827,31 @@
     }
   }
 
+  function pushRoomHistory() {
+    try {
+      if (!roomHistoryPushed && window.history && typeof window.history.pushState === 'function') {
+        window.history.pushState({ ccmRoom: true }, '');
+        roomHistoryPushed = true;
+      }
+    } catch (e) {}
+  }
+
+  function refreshLiveShareBanner() {
+    const banner = document.getElementById('liveShareBanner');
+    const textEl = document.getElementById('liveShareBannerText');
+    if (!banner || !textEl) return;
+    const activeHere = liveShareSession && (
+      (activeGroupId && liveShareSession.groupId === activeGroupId) ||
+      (activePin && liveShareSession.pin === activePin)
+    );
+    if (activeHere) {
+      banner.classList.add('active');
+      textEl.innerText = '📡 Sharelive aktif (update ' + (liveShareSession.lastTime || formatClockNow()) + ')';
+    } else {
+      banner.classList.remove('active');
+    }
+  }
+
   function openChat(pin) {
     closeAttachDrawer();
     activeGroupId = null;
@@ -1752,7 +1867,9 @@
     document.querySelectorAll('#chatView .btn-call').forEach(b => { b.style.display = ''; });
     applyChatWallpaper('dm_' + pin);
     refreshActiveChatPresence();
+    refreshLiveShareBanner();
     document.getElementById('chatView').classList.add('open');
+    pushRoomHistory();
     renderMessages(true);
     if (state.firebaseUrl) pollServer();
   }
@@ -1772,20 +1889,32 @@
     document.getElementById('chatSub').innerHTML = 'CCM Group • ' + (g.members || []).length + ' Anggota';
     document.querySelectorAll('#chatView .btn-call').forEach(b => { b.style.display = 'none'; });
     applyChatWallpaper('grp_' + groupId);
+    refreshLiveShareBanner();
     document.getElementById('chatView').classList.add('open');
+    pushRoomHistory();
     renderMessages(true);
     if (state.firebaseUrl) pollServer();
   }
 
-  function closeChat() {
+  function closeChat(fromPopState = false) {
     clearMyTypingState();
     cancelReplyQuote();
+    closeAttachDrawer();
     activePin = null;
     activeGroupId = null;
     lastRenderedChatSignature = '';
+    refreshLiveShareBanner();
     document.getElementById('chatView').classList.remove('open');
     if (state.firebaseUrl) pollServer();
-    renderTab();
+    switchTab(0);
+    if (!fromPopState && roomHistoryPushed && window.history && typeof window.history.back === 'function') {
+      roomHistoryPushed = false;
+      skipNextPopState = true;
+      try { window.history.back(); } catch (e) {}
+      setTimeout(() => { skipNextPopState = false; }, 120);
+    } else {
+      roomHistoryPushed = false;
+    }
   }
 
   function getCurrentMessageList() {
@@ -1796,7 +1925,7 @@
 
   function computeChatSignature(msgs) {
     const room = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
-    return room + '|' + msgs.map(m => m.id + ':' + m.status + ':' + (m.edited ? 1 : 0) + ':' + (m.translatedText || '')).join(',');
+    return room + '|' + msgs.map(m => m.id + ':' + m.status + ':' + (m.edited ? 1 : 0) + ':' + (m.translatedText || '') + ':' + (m.liveActive ? 1 : 0) + ':' + (m.lat || '') + ':' + (m.lng || '')).join(',');
   }
 
   function renderMessages(force = true) {
@@ -1823,7 +1952,23 @@
         : '';
 
       let bodyHtml = '';
-      if (m.mediaType === 'image') {
+      if (m.mediaType === 'sharelok') {
+        const mapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(m.lat + ',' + m.lng);
+        bodyHtml = '<div class="loc-box" onclick="event.stopPropagation()">' +
+          '<span class="loc-pill">📍 SHARELOK</span>' +
+          '<div><strong>' + escapeHtmlAttr(m.placeText || 'Lokasi Saat Ini') + '</strong></div>' +
+          '<div style="font-size:11px;opacity:0.82;margin-top:2px;">Lat: ' + Number(m.lat).toFixed(5) + ', Lng: ' + Number(m.lng).toFixed(5) + '</div>' +
+          '<a class="loc-map-link" href="' + escapeHtmlAttr(mapsUrl) + '" target="_blank" rel="noopener noreferrer">Buka di Google Maps →</a>' +
+        '</div>';
+      } else if (m.mediaType === 'sharelive') {
+        const mapsUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(m.lat + ',' + m.lng);
+        bodyHtml = '<div class="loc-box" onclick="event.stopPropagation()">' +
+          '<span class="loc-pill live">' + (m.liveActive ? '📡 SHARELIVE AKTIF' : '📡 SHARELIVE SELESAI') + '</span>' +
+          '<div><strong>' + escapeHtmlAttr(m.liveActive ? 'Lokasi langsung diperbarui' : 'Berbagi lokasi langsung berakhir') + '</strong></div>' +
+          '<div style="font-size:11px;opacity:0.82;margin-top:2px;">Lat: ' + Number(m.lat).toFixed(5) + ', Lng: ' + Number(m.lng).toFixed(5) + ' • ' + escapeHtmlAttr(m.updatedAt || m.time) + '</div>' +
+          '<a class="loc-map-link" href="' + escapeHtmlAttr(mapsUrl) + '" target="_blank" rel="noopener noreferrer">Lihat Posisi di Peta →</a>' +
+        '</div>';
+      } else if (m.mediaType === 'image') {
         bodyHtml = '<img src="' + m.mediaData + '" class="media-preview" onclick="event.stopPropagation(); openLightbox(\'image\', \'' + m.mediaData + '\')">';
       } else if (m.mediaType === 'video') {
         bodyHtml = '<video src="' + m.mediaData + '" class="media-preview" controls playsinline onclick="event.stopPropagation()"></video>';
@@ -1923,10 +2068,9 @@
     await pushMessageObj({ text, mediaType: null, mediaData: null, ping: isPing });
   }
 
-  async function pushMessageObj({ text, mediaType, mediaData, ping, vnDuration = null, fileName = null, fileSize = null }) {
-    if (!activePin && !activeGroupId) return;
-    const now = new Date();
-    const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  async function pushMessageObj(extraFields) {
+    if (!activePin && !activeGroupId) return null;
+    const time = formatClockNow();
     const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
 
     const msgObj = {
@@ -1934,17 +2078,18 @@
       sender: state.myPin,
       senderName: state.myName,
       senderColor: state.myColor,
-      text,
-      mediaType,
-      mediaData,
-      vnDuration,
-      fileName,
-      fileSize,
+      text: '',
+      mediaType: null,
+      mediaData: null,
+      vnDuration: null,
+      fileName: null,
+      fileSize: null,
       replyTo: activeReplyQuote ? { ...activeReplyQuote } : null,
       time,
       status: '✓',
-      ping,
-      ts: Date.now()
+      ping: false,
+      ts: Date.now(),
+      ...extraFields
     };
 
     cancelReplyQuote();
@@ -1955,7 +2100,7 @@
       state.groupChats[activeGroupId].push(msgObj);
       saveState();
       renderMessages(true);
-      if (ping) triggerPingEffect();
+      if (msgObj.ping) triggerPingEffect();
       if (base) {
         try {
           await fetch(base + '/groupRooms/' + activeGroupId + '/' + msgId + '.json', {
@@ -1965,14 +2110,14 @@
           });
         } catch (e) {}
       }
-      return;
+      return msgObj;
     }
 
     if (!state.chats[activePin]) state.chats[activePin] = [];
     state.chats[activePin].push(msgObj);
     saveState();
     renderMessages(true);
-    if (ping) triggerPingEffect();
+    if (msgObj.ping) triggerPingEffect();
 
     if (activePin === state.myPin) {
       msgObj.status = 'R';
@@ -1989,6 +2134,150 @@
           body: JSON.stringify(msgObj)
         });
       } catch (e) {}
+    }
+    return msgObj;
+  }
+
+  function getGpsPosition() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('GPS tidak tersedia'));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        enableHighAccuracy: true,
+        timeout: 12000,
+        maximumAge: 5000
+      });
+    });
+  }
+
+  async function sendSharelok() {
+    closeAttachDrawer();
+    if (!activePin && !activeGroupId) return;
+    showToast('Mengambil lokasi GPS...');
+    try {
+      const pos = await getGpsPosition();
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      await pushMessageObj({
+        text: '📍 Sharelok',
+        mediaType: 'sharelok',
+        lat,
+        lng,
+        placeText: 'Lokasi Saat Ini (' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ')'
+      });
+      showToast('Sharelok terkirim');
+    } catch (e) {
+      showToast('Gagal mengambil lokasi GPS');
+    }
+  }
+
+  function openShareliveModal() {
+    if (!activePin && !activeGroupId) return;
+    document.getElementById('shareliveModal').classList.add('open');
+  }
+
+  function closeShareliveModal() {
+    document.getElementById('shareliveModal').classList.remove('open');
+  }
+
+  function stopSharelive(silent = false) {
+    if (liveShareWatchId !== null && navigator.geolocation && navigator.geolocation.clearWatch) {
+      try { navigator.geolocation.clearWatch(liveShareWatchId); } catch (e) {}
+      liveShareWatchId = null;
+    }
+    if (liveShareStopTimer) {
+      clearTimeout(liveShareStopTimer);
+      liveShareStopTimer = null;
+    }
+    if (liveShareSession) {
+      const prev = liveShareSession;
+      liveShareSession = null;
+      patchLiveLocationMessage(prev.pin, prev.groupId, prev.msgId, {
+        liveActive: false,
+        updatedAt: formatClockNow()
+      });
+    }
+    refreshLiveShareBanner();
+    if (!silent) showToast('Sharelive dihentikan');
+  }
+
+  async function patchLiveLocationMessage(pin, groupId, msgId, patchObj) {
+    const list = groupId ? (state.groupChats[groupId] || []) : (state.chats[pin] || []);
+    const item = list.find(m => m.id === msgId);
+    if (item) {
+      Object.assign(item, patchObj);
+      saveState();
+      if ((groupId && activeGroupId === groupId) || (pin && activePin === pin)) {
+        renderMessages(true);
+      }
+    }
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && item) {
+      try {
+        const endpoint = groupId
+          ? (base + '/groupRooms/' + groupId + '/' + msgId + '.json')
+          : (base + '/rooms/' + roomKey(state.myPin, pin) + '/' + msgId + '.json');
+        await fetch(endpoint, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patchObj)
+        });
+      } catch (e) {}
+    }
+  }
+
+  async function confirmStartSharelive() {
+    if (!activePin && !activeGroupId) return;
+    if (!navigator.geolocation || !navigator.geolocation.watchPosition) {
+      showToast('Sharelive tidak didukung perangkat ini');
+      return;
+    }
+    const mins = parseInt(document.getElementById('shareliveDurationSelect').value, 10) || 15;
+    closeShareliveModal();
+    stopSharelive(true);
+    showToast('Memulai Sharelive...');
+
+    try {
+      const firstPos = await getGpsPosition();
+      const tNow = formatClockNow();
+      const created = await pushMessageObj({
+        text: '📡 Sharelive lokasi aktif',
+        mediaType: 'sharelive',
+        lat: firstPos.coords.latitude,
+        lng: firstPos.coords.longitude,
+        liveActive: true,
+        updatedAt: tNow
+      });
+      if (!created) return;
+
+      const targetPin = activePin;
+      const targetGroup = activeGroupId;
+      liveShareSession = { pin: targetPin, groupId: targetGroup, msgId: created.id, lastTime: tNow };
+      refreshLiveShareBanner();
+
+      liveShareWatchId = navigator.geolocation.watchPosition((pos) => {
+        if (!liveShareSession) return;
+        const updTime = formatClockNow();
+        liveShareSession.lastTime = updTime;
+        refreshLiveShareBanner();
+        patchLiveLocationMessage(targetPin, targetGroup, created.id, {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          liveActive: true,
+          updatedAt: updTime
+        });
+      }, () => {}, {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 5000
+      });
+
+      liveShareStopTimer = setTimeout(() => stopSharelive(false), mins * 60 * 1000);
+      showToast('Sharelive aktif (' + mins + ' menit)');
+    } catch (e) {
+      showToast('Izin GPS diperlukan untuk Sharelive');
     }
   }
 
@@ -2329,8 +2618,7 @@
     state.myPm = pm || 'Available';
     if (tempDpDataUrl !== null) state.myDp = tempDpDataUrl;
 
-    const now = new Date();
-    const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const timeStr = formatClockNow();
     const upItem = {
       name: state.myName,
       text: dpChanged ? ('mengganti Display Picture (DP) & status: "' + state.myPm + '"') : ('mengubah status: "' + state.myPm + '"'),
@@ -2609,8 +2897,7 @@
     if (!targets.length) { showToast('Pilih minimal 1 kontak'); return; }
     if (!text) { showToast('Tulis pesan broadcast'); return; }
     closeBroadcastModal();
-    const now = new Date();
-    const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const time = formatClockNow();
     for (const pin of targets) {
       if (!state.chats[pin]) state.chats[pin] = [];
       state.chats[pin].push({
@@ -2821,6 +3108,43 @@
     deferredInstallPrompt = e;
   });
 
+  window.addEventListener('popstate', () => {
+    if (skipNextPopState) return;
+
+    const lb = document.getElementById('lightbox');
+    if (lb && lb.classList.contains('open')) {
+      lb.classList.remove('open');
+      if (activePin || activeGroupId) pushRoomHistory();
+      return;
+    }
+
+    const msgPop = document.getElementById('msgActionPopup');
+    if (msgPop && msgPop.classList.contains('open')) {
+      closeMsgPopup();
+      if (activePin || activeGroupId) pushRoomHistory();
+      return;
+    }
+
+    const openMod = Array.from(document.querySelectorAll('.modal.open')).pop();
+    if (openMod) {
+      openMod.classList.remove('open');
+      if (activePin || activeGroupId) pushRoomHistory();
+      return;
+    }
+
+    const callOv = document.getElementById('callOverlay');
+    if (callOv && callOv.classList.contains('open')) {
+      hangupVoiceCall();
+      if (activePin || activeGroupId) pushRoomHistory();
+      return;
+    }
+
+    const chatView = document.getElementById('chatView');
+    if ((chatView && chatView.classList.contains('open')) || activePin || activeGroupId) {
+      closeChat(true);
+    }
+  });
+
   Object.assign(window, {
     applyAppUpdateNow, openServerModal, openProfileModal, copyPin,
     triggerInstallApp, openBroadcastModal, openNotifModal, openAddModal,
@@ -2843,8 +3167,37 @@
     openEditMsgModal, openMsgInfoModal, deleteSelectedMessage,
     closeEditMsgModal, saveEditedMessage, closeMsgInfoModal,
     openGroupInfoModal, handleWallpaperSelect, resetCurrentChatWallpaper,
-    clearCurrentChatHistory, closeChatOptionsModal
+    clearCurrentChatHistory, closeChatOptionsModal,
+    sendSharelok, openShareliveModal, closeShareliveModal, confirmStartSharelive, stopSharelive
   });
+
+  (function lockViewportForKeyboard() {
+    const appEl = document.getElementById('appRoot');
+    if (!appEl) return;
+
+    function syncViewportLayout() {
+      const vv = window.visualViewport;
+      if (!vv) {
+        appEl.style.height = '100%';
+        appEl.style.top = '0px';
+        return;
+      }
+      appEl.style.height = Math.round(vv.height) + 'px';
+      appEl.style.top = Math.round(vv.offsetTop) + 'px';
+      try { window.scrollTo(0, 0); } catch (e) {}
+      const msgBox = document.getElementById('chatMessages');
+      if (msgBox && document.getElementById('chatView')?.classList.contains('open')) {
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportLayout);
+      window.visualViewport.addEventListener('scroll', syncViewportLayout);
+    }
+    window.addEventListener('resize', syncViewportLayout);
+    syncViewportLayout();
+  })();
 
   try { renderHeader(); } catch (e) {}
   try { renderTab(); } catch (e) {}
