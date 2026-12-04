@@ -1,0 +1,4624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CCM Pulse">
+<link id="dynamicManifest" rel="manifest">
+<link id="appleTouchIcon" rel="apple-touch-icon">
+<title>CCM Pulse — Realistic Messenger</title>
+<style>
+  :root {
+    --bg-outer: #090d16;
+    --bg-app: #111827;
+    --bg-surface: #182234;
+    --bg-surface-elevated: #1f2c42;
+    --bg-surface-hover: #26354f;
+    --bg-input: #0f1623;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --accent-blue: #0ea5e9;
+    --accent-blue-dark: #0284c7;
+    --accent-sky: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --txt-primary: #f8fafc;
+    --txt-sub: #94a3b8;
+    --txt-muted: #64748b;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg-outer);
+    color: var(--txt-primary);
+    display: flex;
+    justify-content: center;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-app);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .conn-banner {
+    background: #0c121e;
+    color: var(--txt-sub);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .conn-banner.online {
+    background: rgba(20, 83, 45, 0.45);
+    color: #86efac;
+    border-bottom-color: rgba(34, 197, 94, 0.25);
+  }
+
+  .server-chip {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .server-chip:active { transform: scale(0.95); background: rgba(255,255,255,0.18); }
+
+  .header {
+    background: var(--bg-surface);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+    z-index: 3;
+  }
+
+  .profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    padding: 3px;
+    border-radius: 14px;
+    transition: background 0.15s ease;
+  }
+
+  .profile-btn:active { background: rgba(255, 255, 255, 0.05); }
+
+  .avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--accent-blue), var(--accent-blue-dark));
+    border: 2.5px solid rgba(255, 255, 255, 0.24);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  }
+
+  #myAvatarContent {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .status-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    border: 2.5px solid var(--bg-surface);
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    z-index: 3;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  .status-dot.offline { background: #64748b; }
+
+  .user-meta { min-width: 0; flex: 1; }
+
+  .user-name {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--txt-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .pin-tag {
+    font-size: 10.5px;
+    color: var(--accent-sky);
+    font-weight: 700;
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .pin-tag:active { transform: scale(0.95); }
+
+  .user-pm {
+    font-size: 12.5px;
+    color: var(--txt-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+
+  .chat-sub-marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  }
+
+  .chat-sub-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    white-space: nowrap;
+    animation: bbmStatusMarquee 13s linear infinite;
+  }
+
+  .chat-sub-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes bbmStatusMarquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+
+  .icon-btn {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--txt-primary);
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .icon-btn:hover { background: var(--bg-surface-hover); }
+  .icon-btn:active { transform: scale(0.94); }
+
+  .add-pin-btn {
+    background: var(--accent-blue);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+  }
+
+  .add-pin-btn:hover { background: var(--accent-blue-dark); }
+
+  .search-wrap {
+    padding: 10px 12px 6px;
+    background: var(--bg-app);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 38px;
+    transition: border-color 0.15s ease;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--accent-blue);
+  }
+
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--txt-primary);
+    font-size: 13.5px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .search-box input::placeholder { color: var(--txt-muted); }
+
+  .search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    color: var(--txt-sub);
+    border: none;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 10px 14px;
+    scroll-behavior: smooth;
+  }
+
+  .content::-webkit-scrollbar, .chat-messages::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-thumb, .chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.14s ease, transform 0.12s ease;
+  }
+
+  .list-item:hover { background: var(--bg-surface-elevated); }
+  .list-item:active { transform: scale(0.988); }
+
+  .item-body { flex: 1; min-width: 0; }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--txt-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pin-mini {
+    font-size: 11px;
+    color: var(--txt-muted);
+    font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .item-time {
+    font-size: 11.5px;
+    color: var(--txt-muted);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .item-sub {
+    font-size: 13px;
+    color: var(--txt-sub);
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .preview-snippet {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .preview-snippet.is-ping {
+    color: #fb7185;
+    font-weight: 800;
+  }
+
+  .status-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--txt-sub);
+    flex-shrink: 0;
+  }
+
+  .st-d {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+  }
+
+  .st-r {
+    background: rgba(14, 165, 233, 0.18);
+    color: #38bdf8;
+  }
+
+  .unread-pill {
+    background: var(--accent-blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 2px 10px;
+  }
+
+  .section-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--txt-sub);
+  }
+
+  .btn-primary-sm {
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .empty-state {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--txt-sub);
+  }
+
+  .empty-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    opacity: 0.85;
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--txt-primary);
+    margin-bottom: 6px;
+  }
+
+  .empty-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--txt-sub);
+  }
+
+  .nav {
+    display: flex;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 4px;
+    z-index: 3;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--txt-muted);
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 12px;
+    position: relative;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .nav-btn svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav-btn.active {
+    color: var(--accent-sky);
+    background: rgba(14, 165, 233, 0.12);
+    font-weight: 700;
+  }
+
+  .nav-badge {
+    display: none;
+    position: absolute;
+    top: 3px;
+    right: 22%;
+    background: var(--accent-red);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--bg-surface);
+  }
+
+  .chat-view {
+    position: absolute;
+    inset: 0;
+    background: #0b111d;
+    display: none;
+    flex-direction: column;
+    z-index: 10;
+  }
+
+  .chat-view.open {
+    display: flex;
+    animation: slideInRight 0.18s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(20px); opacity: 0.7; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 14px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #0b111d;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .chat-messages.has-wallpaper {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .bubble {
+    max-width: 80%;
+    padding: 9px 13px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    word-wrap: break-word;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    transition: transform 0.1s ease;
+  }
+
+  .bubble:active { transform: scale(0.99); }
+
+  .bubble.me {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.them {
+    align-self: flex-start;
+    background: var(--bg-surface-elevated);
+    color: var(--txt-primary);
+    border: 1px solid var(--border-subtle);
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble.ping {
+    border: 1.5px solid #f43f5e !important;
+    background: linear-gradient(135deg, #be123c, #881337) !important;
+  }
+
+  .ping-label {
+    color: #ffe4e6;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    font-size: 15.5px;
+  }
+
+  .quote-block {
+    background: rgba(0, 0, 0, 0.24);
+    border-left: 3px solid #7dd3fc;
+    border-radius: 8px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .quote-sender { font-weight: 700; color: #bae6fd; font-size: 11px; margin-bottom: 2px; }
+  .quote-text { color: rgba(255, 255, 255, 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+
+  .group-sender-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .broadcast-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+    margin-bottom: 5px;
+  }
+
+  .media-preview {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 4px;
+    background: #000;
+  }
+
+  .audio-bubble { width: 100%; min-width: 210px; margin-bottom: 3px; }
+  .audio-bubble audio { width: 100%; height: 36px; display: block; border-radius: 8px; }
+
+  .file-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 4px;
+    min-width: 210px;
+  }
+  .file-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(14, 165, 233, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .file-meta { flex: 1; min-width: 0; }
+  .file-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-size { font-size: 11px; color: rgba(255,255,255,0.72); margin-top: 2px; }
+  .file-dl-btn {
+    background: #fff;
+    color: #0369a1;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .msg-meta {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 3px;
+  }
+
+  .reply-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-blue);
+    font-size: 12.5px;
+  }
+  .reply-banner.active { display: flex; }
+  .reply-banner-body { flex: 1; min-width: 0; }
+  .reply-banner-title { color: var(--accent-sky); font-weight: 700; font-size: 11.5px; }
+  .reply-banner-text { color: var(--txt-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .vn-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: #9f1239;
+    font-size: 12.5px;
+    color: #ffe4e6;
+  }
+  .vn-bar.active { display: flex; }
+
+  .attach-drawer {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .attach-drawer.open {
+    display: grid;
+    animation: fadeIn 0.14s ease-out;
+  }
+
+  .attach-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--txt-primary);
+    cursor: pointer;
+    padding: 6px 4px;
+    border-radius: 12px;
+  }
+  .attach-item:active { background: rgba(255,255,255,0.06); }
+
+  .attach-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .attach-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--txt-sub);
+  }
+
+  .chat-input {
+    display: flex;
+    gap: 7px;
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    align-items: center;
+  }
+
+  .btn-plus {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--txt-primary);
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-plus:active { transform: scale(0.92); }
+
+  .btn-ping {
+    background: #e11d48;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0 11px;
+    height: 38px;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-ping:active { transform: scale(0.93); }
+
+  .composer-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 0 6px 0 14px;
+    height: 40px;
+    min-width: 0;
+  }
+
+  .composer-pill:focus-within {
+    border-color: var(--accent-blue);
+  }
+
+  .composer-pill input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--txt-primary);
+    font-size: 14.5px;
+    outline: none;
+    min-width: 0;
+  }
+
+  .btn-vn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--txt-sub);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .btn-vn.recording {
+    background: var(--accent-red);
+    color: #fff;
+    animation: pulseVn 1s infinite;
+  }
+
+  @keyframes pulseVn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .btn-send {
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0 15px;
+    height: 38px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-send:active { transform: scale(0.94); background: var(--accent-blue-dark); }
+
+  .btn-call {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 11px;
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 25;
+  }
+
+  .modal.open {
+    display: flex;
+    animation: fadeIn 0.14s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 20px;
+    width: 100%;
+    max-width: 365px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--txt-primary);
+  }
+
+  .modal-card p {
+    font-size: 13px;
+    color: var(--txt-sub);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .modal-card input[type="text"], .modal-card input:not([type="checkbox"]) {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    color: var(--txt-primary);
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .modal-card input:focus { border-color: var(--accent-blue); }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .dp-editor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    background: var(--bg-input);
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .dp-preview {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: var(--accent-blue);
+    border: 2.5px solid rgba(255, 255, 255, 0.25);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .dp-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 12px; }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 13px;
+  }
+
+  .setting-info { flex: 1; min-width: 0; }
+  .setting-title { font-size: 13.5px; font-weight: 600; color: var(--txt-primary); }
+  .setting-desc { font-size: 11.5px; color: var(--txt-sub); margin-top: 2px; line-height: 1.35; }
+
+  .switch-toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+  .switch-toggle input { opacity: 0; width: 0; height: 0; }
+  .switch-slider {
+    position: absolute; inset: 0; background: #334155; border-radius: 999px; cursor: pointer; transition: 0.2s;
+  }
+  .switch-slider::before {
+    content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch-toggle input:checked + .switch-slider { background: var(--accent-blue); }
+  .switch-toggle input:checked + .switch-slider::before { transform: translateX(20px); }
+
+  .perm-status-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    background: rgba(14, 165, 233, 0.14);
+    color: var(--accent-sky);
+  }
+
+  .select-field {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    color: var(--txt-primary);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .check-list-box {
+    max-height: 195px;
+    overflow-y: auto;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 13px;
+    padding: 6px;
+    margin-bottom: 10px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+  .check-row:hover { background: rgba(255, 255, 255, 0.05); }
+  .check-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-blue); }
+
+  .msg-menu-popup {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 45;
+  }
+  .msg-menu-popup.open { display: flex; }
+
+  .msg-menu-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 18px;
+    width: 100%;
+    max-width: 330px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .msg-menu-preview {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--txt-sub);
+    margin-bottom: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+  }
+
+  .msg-menu-actions { display: flex; flex-direction: column; gap: 7px; }
+
+  .msg-menu-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--txt-primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .msg-menu-btn:hover { background: var(--bg-surface-hover); }
+  .msg-menu-btn.danger { color: #fda4af; background: rgba(159, 18, 57, 0.25); border-color: rgba(244, 63, 94, 0.3); }
+
+  .translated-box {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    font-size: 12.5px;
+    color: #bae6fd;
+  }
+
+  .edited-tag { font-size: 10px; opacity: 0.75; font-style: italic; }
+
+  .presence-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .presence-pill.is-online { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+  .presence-pill.is-offline { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
+  .presence-dot-inline { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .presence-pill.is-online .presence-dot-inline { background: #22c55e; }
+  .presence-pill.is-offline .presence-dot-inline { background: #64748b; }
+
+  .typing-indicator {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--accent-sky); font-weight: 600; font-size: 12px;
+  }
+  .typing-dots span {
+    display: inline-block; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent-sky); animation: typingBounce 1.1s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-3px); opacity: 1; } }
+
+  .call-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #162238 0%, #090d16 100%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 20px 34px;
+    z-index: 35;
+    text-align: center;
+    overflow: hidden;
+  }
+  .call-overlay.open { display: flex; }
+
+  .remote-video-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #060a12;
+    display: none;
+    z-index: 1;
+  }
+
+  .local-video-pip {
+    position: absolute;
+    top: 66px;
+    right: 16px;
+    width: 108px;
+    height: 152px;
+    border-radius: 16px;
+    object-fit: cover;
+    background: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    transform: scaleX(-1);
+    display: none;
+    z-index: 4;
+  }
+
+  .local-video-pip.is-fullscreen-self {
+    inset: 0;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    z-index: 2;
+  }
+
+  .call-layer-top, .call-layer-mid, .call-controls {
+    position: relative;
+    z-index: 5;
+  }
+
+  .call-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .call-btn-circle {
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .call-overlay.is-video-mode .call-layer-top {
+    background: rgba(9, 13, 22, 0.55);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .call-overlay.is-video-mode .call-layer-mid {
+    margin-top: auto;
+    margin-bottom: 16px;
+    background: rgba(9, 13, 22, 0.52);
+    backdrop-filter: blur(8px);
+    padding: 10px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .call-overlay.is-video-mode .call-avatar-ring {
+    display: none;
+  }
+
+  .call-avatar-ring {
+    width: 96px; height: 96px; border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800; overflow: hidden;
+    margin: 0 auto 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+  }
+  .call-avatar-ring.ringing { animation: callPulse 1.3s infinite ease-in-out; }
+  .call-avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes callPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .call-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .call-status { font-size: 13.5px; color: #86efac; font-weight: 600; }
+  .call-controls { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; }
+  .call-btn-circle {
+    width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 22px; color: #fff;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .call-btn-accept { background: #16a34a; }
+  .call-btn-hangup { background: #e11d48; }
+  .call-btn-mute { background: rgba(255,255,255,0.12); font-size: 14px; width: auto; border-radius: 999px; padding: 0 18px; height: 46px; }
+
+  .lightbox {
+    position: absolute; inset: 0; background: rgba(0, 0, 0, 0.94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 30; padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img, .lightbox video { max-width: 100%; max-height: 82dvh; border-radius: 14px; }
+
+  .bubble.highlight-flash { box-shadow: 0 0 0 2.5px var(--accent-sky) !important; }
+
+  .toast-pill {
+    position: absolute;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--border-strong);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--shadow-md);
+  }
+  .toast-pill.show { animation: toastAnim 1.8s ease forwards; }
+  @keyframes toastAnim {
+    0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .shake { animation: shake 0.4s ease-in-out; }
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+  <div class="conn-banner" id="connBanner">
+    <span id="connText">Mode Lokal • Klik Server untuk Online</span>
+    <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
+  </div>
+
+  <div class="header">
+    <div class="profile-btn" onclick="openProfileModal()">
+      <div class="avatar" id="myAvatar"><span id="myAvatarContent">B</span><div class="status-dot"></div></div>
+      <div class="user-meta">
+        <div class="user-name"><span id="myNameDisplay">User CCM</span> <span class="pin-tag" id="myPinDisplay" onclick="event.stopPropagation(); copyPin()">PIN: --------</span></div>
+        <div class="user-pm" id="myPmDisplay">Available • CCM Online</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="installPwaBtn" title="Instal ke Layar Utama" onclick="triggerInstallApp()">📲</button>
+      <button type="button" class="icon-btn" title="Broadcast Message" onclick="openBroadcastModal()">📢</button>
+      <button type="button" class="icon-btn" title="Notifikasi & Nada" onclick="openNotifModal()">🔔</button>
+      <button type="button" class="icon-btn add-pin-btn" onclick="openAddModal()">+ PIN</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span style="color:var(--txt-muted); font-size:14px;">🔍</span>
+      <input type="text" id="mainSearchInput" placeholder="Cari nama, PIN, grup, atau pesan..." oninput="handleSearchFilter(this.value)">
+      <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearchFilter()">✕</button>
+    </div>
+  </div>
+
+  <div class="content" id="tabContent"></div>
+
+  <div class="nav">
+    <div class="nav-btn active" id="nav0" onclick="switchTab(0)">
+      <span class="nav-badge" id="nav0Badge">0</span>
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chats</span>
+    </div>
+    <div class="nav-btn" id="nav1" onclick="switchTab(1)">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Contacts</span>
+    </div>
+    <div class="nav-btn" id="nav2" onclick="switchTab(2)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      <span>Groups</span>
+    </div>
+    <div class="nav-btn" id="nav3" onclick="switchTab(3)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Updates</span>
+    </div>
+  </div>
+
+  <div class="chat-view" id="chatView">
+    <div class="header">
+      <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+        <button type="button" class="icon-btn" style="padding:0 9px;" onclick="closeChat()">←</button>
+        <div class="avatar" id="chatAvatar" style="width:40px;height:40px;font-size:15px;border-radius:12px;">U</div>
+        <div class="user-meta">
+          <div class="user-name" id="chatTitle">Nama Kontak</div>
+          <div class="user-pm chat-sub-marquee" id="chatSub">PIN: --------</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <button type="button" class="btn-call" id="btnVoiceCallHeader" title="Telepon Suara" onclick="startVoiceCall(false)">📞</button>
+        <button type="button" class="btn-call" id="btnVideoCallHeader" style="background:#0284c7;" title="Video Call" onclick="startVoiceCall(true)">📹</button>
+        <button type="button" class="icon-btn" title="Opsi Obrolan" onclick="openChatRoomOptions()">⋮</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages" onclick="closeAttachDrawer()"></div>
+
+    <div class="reply-banner" id="replyBanner">
+      <div class="reply-banner-body">
+        <div class="reply-banner-title" id="replyBannerSender">Membalas...</div>
+        <div class="reply-banner-text" id="replyBannerText"></div>
+      </div>
+      <button type="button" class="icon-btn" style="min-width:28px;height:28px;padding:0;color:var(--txt-sub);" onclick="cancelReplyQuote()">✕</button>
+    </div>
+
+    <div class="vn-bar" id="vnBar">
+      <span>● Merekam Voice Note... <strong id="vnTimer">00:00</strong></span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="icon-btn" style="height:30px;padding:0 10px;color:#fecdd3;" onclick="cancelVoiceNote()">Batal</button>
+        <button type="button" class="btn-send" style="height:30px;padding:0 12px;font-size:12px;" onclick="finishAndSendVoiceNote()">Kirim VN</button>
+      </div>
+    </div>
+
+    <div class="attach-drawer" id="attachDrawer">
+      <button type="button" class="attach-item" onclick="openCameraCapture()">
+        <div class="attach-circle" style="background:rgba(14, 165, 233, 0.18); color:#38bdf8;">📸</div>
+        <span class="attach-label">Kamera</span>
+      </button>
+      <button type="button" class="attach-item" onclick="document.getElementById('mediaPicker').click()">
+        <div class="attach-circle" style="background:rgba(168, 85, 247, 0.18); color:#c084fc;">🖼️</div>
+        <span class="attach-label">Galeri</span>
+      </button>
+      <button type="button" class="attach-item" onclick="document.getElementById('anyFilePicker').click()">
+        <div class="attach-circle" style="background:rgba(16, 185, 129, 0.18); color:#34d399;">📎</div>
+        <span class="attach-label">File 100MB</span>
+      </button>
+      <button type="button" class="attach-item" onclick="closeAttachDrawer(); openChatRoomOptions();">
+        <div class="attach-circle" style="background:rgba(245, 158, 11, 0.18); color:#fbbf24;">🎨</div>
+        <span class="attach-label">Wallpaper</span>
+      </button>
+    </div>
+
+    <div class="chat-input">
+      <button type="button" class="btn-plus" title="Lampirkan Media / File" onclick="toggleAttachDrawer()">+</button>
+      <button type="button" class="btn-ping" onclick="sendMsg(true)">PING!</button>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleMediaUpload(event)">
+      <input type="file" id="mediaPicker" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)">
+      <input type="file" id="anyFilePicker" style="display:none" onchange="handleAnyFileUpload(event)">
+      <div class="composer-pill">
+        <input type="text" id="msgInput" placeholder="Tulis pesan..." onfocus="closeAttachDrawer()" oninput="handleTypingInput()" onkeypress="if(event.key==='Enter') sendMsg(false)">
+        <button type="button" class="btn-vn" id="vnBtn" title="Rekam Voice Note" onclick="toggleVoiceNote()">🎤</button>
+      </div>
+      <button type="button" class="btn-send" onclick="sendMsg(false)">Kirim</button>
+    </div>
+  </div>
+
+  <div class="modal" id="addModal">
+    <div class="modal-card">
+      <h3>Invite to CCM (Add by PIN)</h3>
+      <p>Masukkan 8 digit PIN teman kamu, atau tambahkan PIN kamu sendiri untuk catatan pribadi.</p>
+      <input type="text" id="newPinInput" maxlength="8" placeholder="8 Digit PIN (contoh: 8F2A19C4)" style="text-transform:uppercase">
+      <input type="text" id="newNameInput" placeholder="Nama Kontak / Catatan (Opsional)">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+        <button type="button" class="icon-btn" style="color:var(--accent-sky);" onclick="fillAndAddSelfPin()">+ PIN Sendiri</button>
+        <div class="modal-actions" style="margin-top:0;">
+          <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Batal</button>
+          <button type="button" class="btn-send" onclick="addContact()">Invite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-card">
+      <h3>Profil & Display Picture (DP)</h3>
+      <div class="dp-editor">
+        <div class="dp-preview" id="dpPreviewBox">B</div>
+        <div style="flex:1;">
+          <div style="font-size:12.5px; color:var(--accent-sky); margin-bottom:7px;">PIN: <strong id="modalPinText"></strong></div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="icon-btn" onclick="openDpCameraCapture()">📸 Kamera</button>
+            <button type="button" class="icon-btn" onclick="document.getElementById('dpPicker').click()">🖼️ Galeri</button>
+          </div>
+          <input type="file" id="dpCameraInput" accept="image/*" capture="user" style="display:none" onchange="handleDpSelect(event)">
+          <input type="file" id="dpPicker" accept="image/*" style="display:none" onchange="handleDpSelect(event)">
+        </div>
+      </div>
+      <input type="text" id="editNameInput" placeholder="Display Name">
+      <input type="text" id="editPmInput" placeholder="Personal Message / Status">
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Batal</button>
+        <button type="button" class="btn-send" onclick="saveProfile()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="serverModal">
+    <div class="modal-card">
+      <h3>Server Online (Multi-User)</h3>
+      <p>Tempelkan <strong>Firebase Database URL</strong> agar bisa chat, grup, telpon, dan kirim file antar HP secara real-time:</p>
+      <input type="text" id="firebaseUrlInput" placeholder="https://nama-project-default-rtdb.firebaseio.com">
+      <p style="font-size:11.5px; color:#fbbf24;">Tips: Setelah terhubung, klik <strong>Salin Link Undangan</strong> untuk dibagikan ke teman agar mereka langsung otomatis terhubung.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+        <button type="button" class="icon-btn" style="color:#86efac;" onclick="copyInviteLinkWithServer()">🔗 Salin Link Undangan</button>
+        <div class="modal-actions" style="margin-top:0;">
+          <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Tutup</button>
+          <button type="button" class="btn-send" onclick="saveServerConfig()">Hubungkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="notifModal">
+    <div class="modal-card">
+      <h3>Notifikasi & Nada Dering</h3>
+      <div class="perm-status-pill" id="notifPermBadge">Izin Browser: Mengecek...</div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Notifikasi Sistem HP/Browser</div>
+          <div class="setting-desc">Pop-up pemberitahuan saat ada pesan baru.</div>
+        </div>
+        <label class="switch-toggle"><input type="checkbox" id="optBrowserNotif"><span class="switch-slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Suara Notifikasi & Nada</div>
+          <div class="setting-desc">Nada pesan masuk & dering panggilan suara.</div>
+        </div>
+        <label class="switch-toggle"><input type="checkbox" id="optNotifSound"><span class="switch-slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Getar saat PING!!!</div>
+          <div class="setting-desc">Getarkan HP saat menerima PING!!!.</div>
+        </div>
+        <label class="switch-toggle"><input type="checkbox" id="optPingVibrate"><span class="switch-slider"></span></label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-title">Pratinjau Isi Pesan</div>
+          <div class="setting-desc">Tampilkan isi teks di banner notifikasi.</div>
+        </div>
+        <label class="switch-toggle"><input type="checkbox" id="optShowPreview"><span class="switch-slider"></span></label>
+      </div>
+
+      <div class="setting-row" style="display:block;">
+        <div class="setting-title" style="margin-bottom:6px;">Nada Pesan Masuk</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <select id="optMsgTone" class="select-field" style="margin-bottom:0; flex:1;">
+            <option value="ccm_classic">CCM Classic Beep</option>
+            <option value="crystal_chime">Crystal Chime</option>
+            <option value="soft_pop">Soft Bubble Pop</option>
+            <option value="ping_alert">Urgent Ping Tone</option>
+          </select>
+          <button type="button" class="icon-btn" onclick="previewSelectedTone('msg')">▶</button>
+        </div>
+      </div>
+
+      <div class="setting-row" style="display:block;">
+        <div class="setting-title" style="margin-bottom:6px;">Nada Dering Telpon</div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <select id="optRingTone" class="select-field" style="margin-bottom:0; flex:1;">
+            <option value="classic_ring">Classic Ringtone</option>
+            <option value="pulse_marimba">Pulse Marimba</option>
+            <option value="radar_call">Radar Call</option>
+          </select>
+          <button type="button" class="icon-btn" onclick="previewSelectedTone('ring')">▶</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
+        <button type="button" class="icon-btn" onclick="testNotification()">Tes Notif</button>
+        <div class="modal-actions" style="margin-top:0;">
+          <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Batal</button>
+          <button type="button" class="btn-send" onclick="saveNotifSettings()">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="call-overlay" id="callOverlay">
+    <video id="remoteVideoEl" class="remote-video-stage" autoplay playsinline></video>
+    <video id="localVideoEl" class="local-video-pip" autoplay playsinline muted></video>
+    <div class="call-layer-top" id="callModeBadge" style="font-size:12px; color:var(--txt-sub); font-weight:700; letter-spacing:1.2px;">CCM VOICE CALL</div>
+    <div class="call-layer-mid">
+      <div class="call-avatar-ring ringing" id="callAvatarRing">U</div>
+      <div class="call-name" id="callPeerName">Nama Kontak</div>
+      <div class="call-status" id="callStatusText">Menghubungkan...</div>
+    </div>
+    <div class="call-controls" id="callControlsArea">
+      <button type="button" class="call-btn-circle call-btn-hangup" title="Tutup Panggilan" onclick="hangupVoiceCall()">✕</button>
+    </div>
+  </div>
+
+  <div class="modal" id="vnHelpModal">
+    <div class="modal-card">
+      <h3>Akses Mikrofon / Voice Note</h3>
+      <p id="vnHelpReason">Jika browser memblokir mikrofon, aktifkan izin mikrofon atau pilih file audio secara langsung.</p>
+      <div class="setting-row" style="display:block;">
+        <div class="setting-title" style="margin-bottom:4px;">Cara Mengaktifkan Izin Mic:</div>
+        <div class="setting-desc">
+          1. Pastikan halaman dibuka lewat <strong>HTTPS</strong>.<br>
+          2. Ketuk ikon gembok di address bar → <strong>Izin / Permissions</strong> → <strong>Mikrofon</strong> → <strong>Izinkan</strong>.
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <button type="button" class="icon-btn" style="color:var(--accent-sky);" onclick="retryMicrophonePermission()">Coba Lagi</button>
+        <button type="button" class="icon-btn" style="color:#86efac;" onclick="closeVnHelpAndPickAudio()">📁 Pilih File Audio</button>
+      </div>
+      <input type="file" id="audioFilePicker" accept="audio/*" style="display:none" onchange="handleAudioFileUpload(event)">
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeVnHelpModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="cameraModal">
+    <div class="modal-card" style="max-width:380px; text-align:center;">
+      <h3 id="camModalTitle">Ambil Foto Kamera</h3>
+      <div style="position:relative; width:100%; border-radius:14px; overflow:hidden; background:#000; margin-bottom:12px;">
+        <video id="camVideoPreview" autoplay playsinline muted style="width:100%; max-height:300px; object-fit:cover; display:block;"></video>
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="icon-btn" onclick="switchCameraFacing()">🔄 Putar</button>
+        <button type="button" class="btn-send" onclick="snapCameraPhoto()">📸 Jepret</button>
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeCameraModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="msg-menu-popup" id="msgActionPopup" onclick="if(event.target===this) closeMsgPopup()">
+    <div class="msg-menu-card">
+      <h3>Opsi Pesan</h3>
+      <div class="msg-menu-preview" id="msgPopupPreview"></div>
+      <div class="msg-menu-actions" id="msgPopupButtons"></div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeMsgPopup()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="editMsgModal">
+    <div class="modal-card">
+      <h3>Edit Pesan</h3>
+      <p>Ubah isi pesan teks kamu:</p>
+      <input type="text" id="editMsgInput" placeholder="Tulis ulang pesan...">
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeEditMsgModal()">Batal</button>
+        <button type="button" class="btn-send" onclick="saveEditedMessage()">Simpan Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="msgInfoModal">
+    <div class="modal-card">
+      <h3>Info Pesan</h3>
+      <div id="msgInfoBody" style="font-size:13px; color:var(--txt-sub); line-height:1.7;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-send" onclick="closeMsgInfoModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="chatOptionsModal">
+    <div class="modal-card">
+      <h3 id="chatOptTitle">Opsi Obrolan & Kontak</h3>
+      <p id="chatOptSubtitle">Kelola wallpaper, riwayat obrolan, atau kontak/grup.</p>
+      <input type="file" id="wallpaperPicker" accept="image/*" style="display:none" onchange="handleWallpaperSelect(event)">
+      <div class="msg-menu-actions" id="chatOptButtons"></div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeChatOptionsModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="createGroupModal">
+    <div class="modal-card">
+      <h3>Buat CCM Group Baru</h3>
+      <p>Beri nama grup dan pilih anggota dari daftar kontak PIN kamu.</p>
+      <input type="text" id="groupNameInput" placeholder="Nama Grup (contoh: Tongkrongan Depok)">
+      <div style="font-size:12px; color:var(--accent-sky); font-weight:700; margin-bottom:6px;">Pilih Anggota Grup:</div>
+      <div class="check-list-box" id="groupMembersChecklist"></div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeCreateGroupModal()">Batal</button>
+        <button type="button" class="btn-send" onclick="createNewBbmGroup()">Buat Grup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="groupInfoModal">
+    <div class="modal-card">
+      <h3 id="groupInfoName">Info Grup</h3>
+      <p id="groupInfoMeta">Anggota grup aktif</p>
+      <div class="check-list-box" id="groupInfoMembersList"></div>
+      <div id="addMemberToGroupBox" style="margin-top:8px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-send" onclick="document.getElementById('groupInfoModal').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="broadcastModal">
+    <div class="modal-card">
+      <h3>📢 Broadcast Message</h3>
+      <p>Kirim satu pesan sekaligus ke banyak kontak PIN pilihanmu.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; color:var(--accent-sky); font-weight:700;">Penerima:</span>
+        <button type="button" class="icon-btn" style="height:28px; padding:0 9px; font-size:11.5px;" onclick="toggleAllBroadcastRecipients()">Pilih Semua / Batal</button>
+      </div>
+      <div class="check-list-box" id="broadcastChecklist"></div>
+      <input type="text" id="broadcastMsgInput" placeholder="Tulis pesan broadcast...">
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeBroadcastModal()">Batal</button>
+        <button type="button" class="btn-send" onclick="sendBroadcastMessage()">Kirim Broadcast</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="installGuideModal">
+    <div class="modal-card">
+      <h3>Instal ke Layar Utama (PWA)</h3>
+      <p>Pasang <strong>CCM Pulse</strong> di layar utama HP agar tampil layar penuh seperti aplikasi native.</p>
+      <div class="setting-row" style="display:block;">
+        <div class="setting-title" style="margin-bottom:4px;">Cara Instal Manual:</div>
+        <div class="setting-desc">
+          • <strong>Android (Chrome):</strong> Ketuk menu <strong>⋮</strong> di pojok kanan atas → <strong>Tambahkan ke Layar utama / Install app</strong>.<br>
+          • <strong>iPhone (Safari):</strong> Ketuk tombol <strong>Bagikan (Share)</strong> → <strong>Tambah ke Layar Utama</strong>.
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-send" onclick="document.getElementById('installGuideModal').classList.remove('open')">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <div id="lightboxContent" onclick="event.stopPropagation()"></div>
+    <button type="button" class="icon-btn" style="margin-top:14px;" onclick="document.getElementById('lightbox').classList.remove('open')">Tutup Preview</button>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_FIREBASE_URL = "";
+
+  const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
+  const state = JSON.parse(localStorage.getItem('ccm_multi_v2')) || {
+    myPin: Math.random().toString(16).substring(2, 10).toUpperCase(),
+    myName: 'User ' + Math.floor(100 + Math.random() * 900),
+    myPm: 'Available • CCM Online',
+    myColor: colors[Math.floor(Math.random() * colors.length)],
+    myDp: '',
+    firebaseUrl: DEFAULT_FIREBASE_URL,
+    notifSettings: {
+      browserNotif: true,
+      sound: true,
+      pingVibrate: true,
+      showPreview: true,
+      msgTone: 'ccm_classic',
+      ringTone: 'classic_ring'
+    },
+    contacts: [],
+    chats: {},
+    updates: []
+  };
+
+  if (DEFAULT_FIREBASE_URL && !state.firebaseUrl) {
+    state.firebaseUrl = DEFAULT_FIREBASE_URL;
+  }
+
+  let myTypingState = { targetPin: '', ts: 0 };
+  let lastTypingPushTs = 0;
+  let typingClearTimer = null;
+
+  function handleTypingInput() {
+    if (!activePin || !state.firebaseUrl) return;
+    const now = Date.now();
+    myTypingState = { targetPin: activePin, ts: now };
+    clearTimeout(typingClearTimer);
+    typingClearTimer = setTimeout(() => {
+      clearMyTypingState();
+    }, 3200);
+
+    if (now - lastTypingPushTs > 1500) {
+      lastTypingPushTs = now;
+      pushTypingPatch(activePin, now);
+    }
+  }
+
+  function clearMyTypingState() {
+    if (!myTypingState.targetPin && !myTypingState.ts) return;
+    myTypingState = { targetPin: '', ts: 0 };
+    pushTypingPatch('', 0);
+  }
+
+  async function pushTypingPatch(targetPin, tsVal) {
+    const url = getDbUrl(`users/${state.myPin}`);
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          typingTo: targetPin,
+          typingTs: tsVal,
+          lastSeen: Date.now()
+        })
+      });
+    } catch (e) {}
+  }
+
+  if (!state.groups) state.groups = [];
+  if (!state.groupChats) state.groupChats = {};
+  if (!state.wallpapers) state.wallpapers = {};
+
+  let activeGroupId = null;
+  let activeReplyQuote = null;
+
+  function openFileDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('ccm_pulse_files_db', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('files')) {
+          db.createObjectStore('files', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveBlobToIdb(id, blob, fileName, mimeType) {
+    try {
+      const db = await openFileDb();
+      return new Promise((resolve) => {
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').put({ id, blob, fileName, mimeType, ts: Date.now() });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (e) { return false; }
+  }
+
+  async function getBlobFromIdb(id) {
+    try {
+      const db = await openFileDb();
+      return new Promise((resolve) => {
+        const tx = db.transaction('files', 'readonly');
+        const req = tx.objectStore('files').get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) { return null; }
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  let searchQuery = '';
+
+  function handleSearchFilter(val) {
+    searchQuery = (val || '').trim().toLowerCase();
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (clearBtn) clearBtn.style.display = searchQuery ? 'flex' : 'none';
+    renderTab();
+  }
+
+  function clearSearchFilter() {
+    searchQuery = '';
+    const inp = document.getElementById('mainSearchInput');
+    if (inp) inp.value = '';
+    const clearBtn = document.getElementById('searchClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    renderTab();
+  }
+
+  function toggleAttachDrawer() {
+    const drawer = document.getElementById('attachDrawer');
+    if (!drawer) return;
+    drawer.classList.toggle('open');
+  }
+
+  function closeAttachDrawer() {
+    const drawer = document.getElementById('attachDrawer');
+    if (drawer) drawer.classList.remove('open');
+  }
+
+  function updateNavBadges() {
+    let totalUnread = 0;
+    for (const c of state.contacts) {
+      const msgs = state.chats[c.pin] || [];
+      totalUnread += msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
+    }
+    const nav0Badge = document.getElementById('nav0Badge');
+    if (nav0Badge) {
+      if (totalUnread > 0) {
+        nav0Badge.innerText = totalUnread > 99 ? '99+' : totalUnread;
+        nav0Badge.style.display = 'inline-flex';
+      } else {
+        nav0Badge.style.display = 'none';
+      }
+    }
+  }
+
+  let currentTab = 0;
+  let activePin = null;
+  let tempDpDataUrl = null;
+  let lastPingSeen = {};
+  let syncInterval = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem('ccm_multi_v2', JSON.stringify(state));
+    } catch (e) {
+      console.warn('Storage penuh, membersihkan cache media lama...');
+    }
+  }
+
+  function getDbUrl(path) {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (!base) return null;
+    return `${base}/${path}.json`;
+  }
+
+  function roomKey(pinA, pinB) {
+    return [pinA, pinB].sort().join('_');
+  }
+
+  function renderAvatarInner(dp, name) {
+    if (dp) return `<img src="${dp}" alt="DP">`;
+    return (name || 'U')[0].toUpperCase();
+  }
+
+  function compressImage(file, maxSize, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function copyPin() {
+    navigator.clipboard?.writeText(state.myPin);
+    showToast('PIN ' + state.myPin + ' disalin');
+  }
+
+  function showToast(msg) {
+    let t = document.getElementById('uiToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'uiToast';
+      t.className = 'toast-pill';
+      document.getElementById('appRoot').appendChild(t);
+    }
+    t.innerText = msg;
+    t.classList.remove('show');
+    void t.offsetWidth;
+    t.classList.add('show');
+  }
+
+  async function syncMyProfileToServer() {
+    const url = getDbUrl(`users/${state.myPin}`);
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pin: state.myPin,
+          name: state.myName,
+          pm: state.myPm,
+          color: state.myColor,
+          dp: state.myDp || '',
+          lastSeen: Date.now(),
+          typingTo: myTypingState.targetPin || '',
+          typingTs: myTypingState.ts || 0
+        })
+      });
+      updateConnBanner(true);
+    } catch (e) {
+      updateConnBanner(false);
+    }
+  }
+
+  async function pollServer() {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (!base) return;
+
+    try {
+      try {
+        const roomsRes = await fetch(`${base}/rooms.json?shallow=true`);
+        const roomsKeysObj = await roomsRes.json();
+        if (roomsKeysObj && typeof roomsKeysObj === 'object') {
+          for (const rk of Object.keys(roomsKeysObj)) {
+            const parts = rk.split('_');
+            if (parts.length === 2 && parts.includes(state.myPin)) {
+              const otherPin = parts[0] === state.myPin ? parts[1] : parts[0];
+              if (otherPin && otherPin !== state.myPin && !state.contacts.some(x => x.pin === otherPin)) {
+                let peerName = 'PIN ' + otherPin;
+                let peerPm = 'CCM User';
+                let peerColor = colors[Math.floor(Math.random() * colors.length)];
+                let peerDp = '';
+                try {
+                  const pInfoRes = await fetch(`${base}/users/${otherPin}.json`);
+                  const pInfo = await pInfoRes.json();
+                  if (pInfo) {
+                    peerName = pInfo.name || peerName;
+                    peerPm = pInfo.pm || peerPm;
+                    peerColor = pInfo.color || peerColor;
+                    peerDp = pInfo.dp || '';
+                  }
+                } catch (e) {}
+                state.contacts.unshift({
+                  pin: otherPin,
+                  name: peerName,
+                  pm: peerPm,
+                  color: peerColor,
+                  dp: peerDp,
+                  online: true
+                });
+                showToast(`Kontak baru masuk otomatis: ${peerName}`);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      for (let i = 0; i < state.contacts.length; i++) {
+        const c = state.contacts[i];
+        const uRes = await fetch(`${base}/users/${c.pin}.json`);
+        const uData = await uRes.json();
+        if (uData) {
+          const wasOnline = prevContactOnlineMap[c.pin];
+          c.name = uData.name || c.name;
+          c.pm = uData.pm || c.pm;
+          c.color = uData.color || c.color;
+          c.dp = uData.dp || '';
+          c.lastSeen = uData.lastSeen || 0;
+          c.typingTo = uData.typingTo || '';
+          c.typingTs = uData.typingTs || 0;
+          c.online = (Date.now() - c.lastSeen) < 30000;
+          if (wasOnline !== undefined && wasOnline !== c.online) {
+            showToast(`${c.name} sekarang ${c.online ? 'ONLINE' : 'OFFLINE'}`);
+          }
+          prevContactOnlineMap[c.pin] = c.online;
+        } else {
+          c.online = false;
+          prevContactOnlineMap[c.pin] = false;
+        }
+
+        const rKey = roomKey(state.myPin, c.pin);
+        const mRes = await fetch(`${base}/rooms/${rKey}.json`);
+        const mData = await mRes.json();
+        if (mData) {
+          const msgList = Object.values(mData).sort((a, b) => a.ts - b.ts);
+          for (const m of msgList) {
+            if (m.sender !== state.myPin) {
+              const targetStatus = (activePin === c.pin) ? 'R' : 'D';
+              if (m.status !== 'R' && m.status !== targetStatus) {
+                m.status = targetStatus;
+                await fetch(`${base}/rooms/${rKey}/${m.id}/status.json`, {
+                  method: 'PUT',
+                  body: JSON.stringify(targetStatus)
+                });
+              }
+              if (!notifiedMsgIds[m.id] && (Date.now() - m.ts < 30000)) {
+                notifiedMsgIds[m.id] = true;
+                localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
+                if (m.ping && (!lastPingSeen[m.id])) {
+                  lastPingSeen[m.id] = true;
+                  triggerPingEffect();
+                }
+                if (activePin !== c.pin || document.hidden) {
+                  const preview = m.ping ? 'PING!!!' : formatPreviewText(m);
+                  triggerSystemNotification(c.name, preview, !!m.ping);
+                }
+              }
+            }
+          }
+          state.chats[c.pin] = msgList;
+        }
+      }
+
+      try {
+        const grpRes = await fetch(`${base}/groups.json`);
+        const grpData = await grpRes.json();
+        if (grpData && typeof grpData === 'object') {
+          for (const g of Object.values(grpData)) {
+            if (g && Array.isArray(g.members) && g.members.includes(state.myPin)) {
+              const idx = state.groups.findIndex(x => x.id === g.id);
+              if (idx === -1) {
+                state.groups.unshift(g);
+                showToast(`Ditambahkan ke grup: ${g.name}`);
+              } else {
+                state.groups[idx] = { ...state.groups[idx], ...g };
+              }
+              const gmRes = await fetch(`${base}/groupRooms/${g.id}.json`);
+              const gmData = await gmRes.json();
+              if (gmData && typeof gmData === 'object') {
+                const gMsgs = Object.values(gmData).sort((a, b) => a.ts - b.ts);
+                for (const gm of gMsgs) {
+                  if (gm.sender !== state.myPin && !notifiedMsgIds[gm.id] && (Date.now() - gm.ts < 30000)) {
+                    notifiedMsgIds[gm.id] = true;
+                    localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
+                    if (gm.ping && !lastPingSeen[gm.id]) {
+                      lastPingSeen[gm.id] = true;
+                      triggerPingEffect();
+                    }
+                    if (activeGroupId !== g.id || document.hidden) {
+                      triggerSystemNotification(`${g.name} • ${gm.senderName || gm.sender}`, gm.ping ? 'PING!!!' : formatPreviewText(gm), !!gm.ping);
+                    }
+                  }
+                }
+                state.groupChats[g.id] = gMsgs;
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      const upRes = await fetch(`${base}/updates.json?orderBy="$key"&limitToLast=20`);
+      const upData = await upRes.json();
+      if (upData) {
+        state.updates = Object.values(upData).sort((a, b) => b.ts - a.ts);
+      }
+
+      saveState();
+      if (activePin || activeGroupId) { renderMessages(); if (activePin) refreshActiveChatPresence(); }
+      else renderTab();
+      updateConnBanner(true);
+    } catch (e) {
+      updateConnBanner(false);
+    }
+  }
+
+  let lastNetOnline = navigator.onLine;
+  let prevContactOnlineMap = {};
+
+  function isContactActuallyOnline(contact) {
+    if (!contact) return false;
+    if (!navigator.onLine) return false;
+    if (contact.pin === state.myPin) return true;
+    if (!state.firebaseUrl) return !!contact.online;
+    if (contact.lastSeen) {
+      return (Date.now() - contact.lastSeen) < 30000;
+    }
+    return !!contact.online;
+  }
+
+  function getPresenceLabel(contact) {
+    if (!contact) return 'Offline';
+    if (isContactActuallyOnline(contact)) return 'Online';
+    if (contact.lastSeen) {
+      const mins = Math.max(1, Math.floor((Date.now() - contact.lastSeen) / 60000));
+      if (mins < 60) return `Offline (${mins}m lalu)`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `Offline (${hrs}j lalu)`;
+    }
+    return 'Offline';
+  }
+
+  function isPeerTypingNow(contact) {
+    if (!contact || !contact.typingTo || contact.typingTo !== state.myPin) return false;
+    return (Date.now() - (contact.typingTs || 0)) < 4500;
+  }
+
+  function refreshActiveChatPresence() {
+    if (!activePin && !activeGroupId) return;
+    const c = state.contacts.find(x => x.pin === activePin);
+    if (!c) return;
+    const subEl = document.getElementById('chatSub');
+    if (!subEl) return;
+    if (isPeerTypingNow(c)) {
+      subEl.innerHTML = `<span class="typing-indicator">sedang mengetik <span class="typing-dots"><span></span><span></span><span></span></span></span>`;
+      return;
+    }
+    const isOn = isContactActuallyOnline(c);
+    const pClass = isOn ? 'is-online' : 'is-offline';
+    const pText = getPresenceLabel(c);
+    const pmText = escapeHtmlAttr(c.pm || 'Available');
+    const unitHtml = `
+      <span style="display:inline-flex; align-items:center; gap:6px;">
+        <span class="presence-pill ${pClass}"><span class="presence-dot-inline"></span>${pText}</span>
+        <span>• ${pmText} • PIN: ${c.pin}</span>
+      </span>
+    `;
+    subEl.innerHTML = `<div class="chat-sub-track">${unitHtml}${unitHtml}</div>`;
+  }
+
+  function updateConnBanner(isOnline) {
+    const banner = document.getElementById('connBanner');
+    const text = document.getElementById('connText');
+    if (!navigator.onLine) {
+      banner.classList.remove('online');
+      text.innerText = '○ OFFLINE • Koneksi internet terputus';
+      return;
+    }
+    if (!state.firebaseUrl) {
+      banner.classList.remove('online');
+      text.innerText = 'Mode Lokal • Klik "Server" untuk Online Multi-User';
+    } else if (isOnline) {
+      banner.classList.add('online');
+      text.innerText = '● ONLINE • Server Multi-User Terhubung';
+    } else {
+      banner.classList.remove('online');
+      text.innerText = '● OFFLINE / MENYAMBUNG ULANG KE SERVER';
+    }
+  }
+
+  window.addEventListener('online', () => {
+    lastNetOnline = true;
+    showToast('Kamu kembali ONLINE');
+    updateConnBanner(true);
+    if (state.firebaseUrl) {
+      syncMyProfileToServer();
+      pollServer();
+    }
+  });
+
+  window.addEventListener('offline', () => {
+    lastNetOnline = false;
+    showToast('Kamu sedang OFFLINE');
+    updateConnBanner(false);
+    renderTab();
+    refreshActiveChatPresence();
+  });
+
+  if (!state.notifSettings) {
+    state.notifSettings = {
+      browserNotif: true,
+      sound: true,
+      pingVibrate: true,
+      showPreview: true
+    };
+  }
+
+  let notifiedMsgIds = JSON.parse(localStorage.getItem('ccm_notified_ids_v1') || '{}');
+
+  if (!state.notifSettings.msgTone) state.notifSettings.msgTone = 'ccm_classic';
+  if (!state.notifSettings.ringTone) state.notifSettings.ringTone = 'classic_ring';
+
+  let ringLoopTimer = null;
+  let activeCall = null;
+  let localCallStream = null;
+  let peerConn = null;
+  let callTimerInterval = null;
+  let callSeconds = 0;
+  let isMuted = false;
+  let isCamOff = false;
+  let callFacingMode = 'user';
+
+  function playMessageTone(toneKey, isPing = false) {
+    if (!state.notifSettings || !state.notifSettings.sound) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      if (isPing) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(960, now);
+        osc.frequency.setValueAtTime(640, now + 0.12);
+        osc.frequency.setValueAtTime(1080, now + 0.24);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.38);
+        return;
+      }
+
+      const selected = toneKey || state.notifSettings.msgTone || 'ccm_classic';
+      const notes = selected === 'crystal_chime'
+        ? [[880, 0, 0.14], [1174.66, 0.11, 0.22]]
+        : selected === 'soft_pop'
+        ? [[420, 0, 0.08], [620, 0.07, 0.12]]
+        : selected === 'ping_alert'
+        ? [[920, 0, 0.12], [920, 0.16, 0.28]]
+        : [[740, 0, 0.11], [980, 0.11, 0.22]];
+
+      notes.forEach(([freq, startOffset, endOffset]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = selected === 'soft_pop' ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + startOffset);
+        gain.gain.setValueAtTime(0.08, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + endOffset);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + startOffset); osc.stop(now + endOffset + 0.02);
+      });
+    } catch (e) {}
+  }
+
+  function playSingleRingBurst(toneKey) {
+    if (!state.notifSettings || !state.notifSettings.sound) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const selected = toneKey || state.notifSettings.ringTone || 'classic_ring';
+
+      if (selected === 'pulse_marimba') {
+        [523.25, 659.25, 783.99, 659.25].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.13);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.13); osc.stop(now + idx * 0.13 + 0.13);
+        });
+      } else if (selected === 'radar_call') {
+        [1046.5, 1318.5, 1046.5].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.12);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.13);
+        });
+      } else {
+        [0, 0.22].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now + offset);
+          osc.frequency.setValueAtTime(880, now + offset + 0.1);
+          gain.gain.setValueAtTime(0.09, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.2);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + offset); osc.stop(now + offset + 0.21);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function startRingtoneLoop(toneKey) {
+    stopRingtoneLoop();
+    playSingleRingBurst(toneKey);
+    ringLoopTimer = setInterval(() => {
+      playSingleRingBurst(toneKey);
+      if (state.notifSettings && state.notifSettings.pingVibrate && navigator.vibrate) {
+        navigator.vibrate([300, 200]);
+      }
+    }, 1500);
+  }
+
+  function stopRingtoneLoop() {
+    if (ringLoopTimer) {
+      clearInterval(ringLoopTimer);
+      ringLoopTimer = null;
+    }
+  }
+
+  function previewSelectedTone(kind) {
+    if (kind === 'msg') {
+      const val = document.getElementById('optMsgTone').value;
+      playMessageTone(val, false);
+    } else {
+      const val = document.getElementById('optRingTone').value;
+      startRingtoneLoop(val);
+      setTimeout(stopRingtoneLoop, 3100);
+    }
+  }
+
+  function renderCallControls(isIncoming, isVideo = false) {
+    const area = document.getElementById('callControlsArea');
+    if (isIncoming) {
+      area.innerHTML = `
+        <button type="button" class="call-btn-circle call-btn-hangup" title="Tolak" onclick="rejectIncomingCall()">✕</button>
+        <button type="button" class="call-btn-circle call-btn-accept" title="Angkat" onclick="acceptIncomingCall()">${isVideo ? '📹' : '📞'}</button>
+      `;
+    } else if (isVideo) {
+      area.innerHTML = `
+        <button type="button" class="call-btn-circle call-btn-mute" id="muteBtn" onclick="toggleMuteCall()">${isMuted ? '🔇 Mic Off' : '🎙️ Mic'}</button>
+        <button type="button" class="call-btn-circle call-btn-mute" id="camToggleBtn" onclick="toggleVideoTrack()">${isCamOff ? '🚫 Cam Off' : '📷 Cam'}</button>
+        <button type="button" class="call-btn-circle call-btn-mute" id="flipCamBtn" onclick="flipCallCamera()">🔄 Putar</button>
+        <button type="button" class="call-btn-circle call-btn-hangup" title="Tutup Video Call" onclick="hangupVoiceCall()">✕</button>
+      `;
+    } else {
+      area.innerHTML = `
+        <button type="button" class="call-btn-circle call-btn-mute" id="muteBtn" onclick="toggleMuteCall()">${isMuted ? '🔇 Muted' : '🎙️ Mic On'}</button>
+        <button type="button" class="call-btn-circle call-btn-hangup" title="Tutup Telepon" onclick="hangupVoiceCall()">✕</button>
+      `;
+    }
+  }
+
+  function attachStreamToVideoEl(videoEl, stream, isMutedEl) {
+    if (!videoEl || !stream) return;
+    videoEl.muted = !!isMutedEl;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('autoplay', '');
+    videoEl.srcObject = stream;
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setTimeout(() => videoEl.play().catch(() => {}), 250);
+      });
+    }
+  }
+
+  function syncLocalVideoStage() {
+    const remoteVid = document.getElementById('remoteVideoEl');
+    const localVid = document.getElementById('localVideoEl');
+    if (!localVid) return;
+    const hasRemoteVideo = remoteVid && remoteVid.srcObject && remoteVid.srcObject.getVideoTracks().length > 0;
+    localVid.classList.toggle('is-fullscreen-self', !hasRemoteVideo);
+    localVid.style.transform = (callFacingMode === 'user') ? 'scaleX(-1)' : 'none';
+  }
+
+  async function acquireCallMedia(isVideo) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast('Browser tidak mendukung akses kamera/mic (wajib HTTPS)');
+      return null;
+    }
+
+    if (localCallStream) {
+      localCallStream.getTracks().forEach(t => t.stop());
+      localCallStream = null;
+    }
+
+    if (isVideo) {
+      const videoAttempts = [
+        { audio: true, video: { facingMode: callFacingMode } },
+        { audio: true, video: true },
+        { audio: false, video: { facingMode: callFacingMode } },
+        { audio: false, video: true }
+      ];
+      for (const constraints of videoAttempts) {
+        try {
+          const st = await navigator.mediaDevices.getUserMedia(constraints);
+          if (st && st.getVideoTracks().length > 0) {
+            return st;
+          }
+        } catch (err) {}
+      }
+    }
+
+    try {
+      const audioOnly = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (isVideo) showToast('Kamera tidak tersedia/ditolak, memakai audio saja');
+      return audioOnly;
+    } catch (err2) {
+      showToast('Izin kamera & mikrofon ditolak browser');
+      return null;
+    }
+  }
+
+  function openCallUi(peerName, peerDp, peerColor, statusText, isIncoming, isVideo = false) {
+    const overlay = document.getElementById('callOverlay');
+    const ring = document.getElementById('callAvatarRing');
+    const remoteVid = document.getElementById('remoteVideoEl');
+    const localVid = document.getElementById('localVideoEl');
+    const badge = document.getElementById('callModeBadge');
+
+    overlay.classList.toggle('is-video-mode', !!isVideo);
+    badge.innerText = isVideo ? 'CCM VIDEO CALL' : 'CCM VOICE CALL';
+    remoteVid.style.display = isVideo ? 'block' : 'none';
+    localVid.style.display = isVideo ? 'block' : 'none';
+    if (isVideo) syncLocalVideoStage();
+
+    ring.style.background = peerColor || '#0284c7';
+    ring.innerHTML = renderAvatarInner(peerDp, peerName);
+    ring.classList.add('ringing');
+    document.getElementById('callPeerName').innerText = peerName;
+    document.getElementById('callStatusText').innerText = statusText;
+    renderCallControls(isIncoming, isVideo);
+    overlay.classList.add('open');
+  }
+
+  function closeCallUi() {
+    stopRingtoneLoop();
+    if (callTimerInterval) {
+      clearInterval(callTimerInterval);
+      callTimerInterval = null;
+    }
+    callSeconds = 0;
+    isMuted = false;
+    isCamOff = false;
+    const overlay = document.getElementById('callOverlay');
+    const remoteVid = document.getElementById('remoteVideoEl');
+    const localVid = document.getElementById('localVideoEl');
+    if (remoteVid) { remoteVid.srcObject = null; remoteVid.style.display = 'none'; }
+    if (localVid) { localVid.srcObject = null; localVid.style.display = 'none'; localVid.classList.remove('is-fullscreen-self'); }
+    overlay.classList.remove('is-video-mode');
+    document.getElementById('callAvatarRing').classList.remove('ringing');
+    overlay.classList.remove('open');
+  }
+
+  function startCallTimer() {
+    if (callTimerInterval) clearInterval(callTimerInterval);
+    callSeconds = 0;
+    callTimerInterval = setInterval(() => {
+      callSeconds++;
+      document.getElementById('callStatusText').innerText = 'Terhubung • ' + formatDuration(callSeconds);
+    }, 1000);
+  }
+
+  async function setupPeerConnection(remotePin, callId, isVideo = false) {
+    const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+    peerConn = new RTCPeerConnection(config);
+    const remoteVid = document.getElementById('remoteVideoEl');
+    const localVid = document.getElementById('localVideoEl');
+    const remoteAudio = new Audio();
+    remoteAudio.autoplay = true;
+    remoteAudio.playsInline = true;
+
+    peerConn.ontrack = (event) => {
+      const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
+      if (isVideo && remoteVid) {
+        attachStreamToVideoEl(remoteVid, stream, false);
+        syncLocalVideoStage();
+      } else {
+        remoteAudio.srcObject = stream;
+        remoteAudio.play().catch(() => {});
+      }
+    };
+
+    localCallStream = await acquireCallMedia(isVideo);
+    if (localCallStream) {
+      localCallStream.getTracks().forEach(t => peerConn.addTrack(t, localCallStream));
+      if (isVideo && localVid) {
+        attachStreamToVideoEl(localVid, localCallStream, true);
+        syncLocalVideoStage();
+      }
+    }
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && callId) {
+      peerConn.onicecandidate = async (ev) => {
+        if (ev.candidate) {
+          const candKey = 'cand_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+          await fetch(`${base}/calls/${callId}/candidates/${state.myPin}/${candKey}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(ev.candidate.toJSON())
+          });
+        }
+      };
+    }
+  }
+
+  function toggleMuteCall() {
+    if (!localCallStream || localCallStream.getAudioTracks().length === 0) {
+      showToast('Mikrofon tidak aktif');
+      return;
+    }
+    isMuted = !isMuted;
+    localCallStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
+    const btn = document.getElementById('muteBtn');
+    const isVid = !!(activeCall && activeCall.isVideo);
+    if (btn) btn.innerText = isMuted ? (isVid ? '🔇 Mic Off' : '🔇 Muted') : (isVid ? '🎙️ Mic' : '🎙️ Mic On');
+    showToast(isMuted ? 'Mikrofon dimatikan' : 'Mikrofon diaktifkan');
+  }
+
+  async function toggleVideoTrack() {
+    if (!activeCall || !activeCall.isVideo) return;
+    const localVid = document.getElementById('localVideoEl');
+    let vTracks = localCallStream ? localCallStream.getVideoTracks() : [];
+
+    if (!vTracks.length) {
+      const fresh = await acquireCallMedia(true);
+      if (fresh && fresh.getVideoTracks().length > 0) {
+        localCallStream = fresh;
+        vTracks = fresh.getVideoTracks();
+        if (localVid) {
+          attachStreamToVideoEl(localVid, localCallStream, true);
+          syncLocalVideoStage();
+        }
+        if (peerConn) {
+          const vTrack = vTracks[0];
+          const sender = peerConn.getSenders().find(s => s.track && s.track.kind === 'video');
+          if (sender) await sender.replaceTrack(vTrack);
+          else peerConn.addTrack(vTrack, localCallStream);
+        }
+        isCamOff = false;
+        const btn = document.getElementById('camToggleBtn');
+        if (btn) btn.innerText = '📷 Cam';
+        showToast('Kamera dinyalakan');
+      }
+      return;
+    }
+
+    isCamOff = !isCamOff;
+    vTracks.forEach(t => { t.enabled = !isCamOff; });
+    if (localVid) localVid.style.opacity = isCamOff ? '0.2' : '1';
+    const btn = document.getElementById('camToggleBtn');
+    if (btn) btn.innerText = isCamOff ? '🚫 Cam Off' : '📷 Cam';
+    showToast(isCamOff ? 'Kamera dimatikan' : 'Kamera dinyalakan');
+  }
+
+  async function flipCallCamera() {
+    if (!activeCall || !activeCall.isVideo) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+
+    const nextFacing = (callFacingMode === 'user') ? 'environment' : 'user';
+    try {
+      const newVidStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { exact: nextFacing } },
+        audio: false
+      }).catch(() => navigator.mediaDevices.getUserMedia({
+        video: { facingMode: nextFacing },
+        audio: false
+      }));
+
+      const newVideoTrack = newVidStream.getVideoTracks()[0];
+      if (!newVideoTrack) {
+        showToast('Kamera lain tidak ditemukan');
+        return;
+      }
+
+      callFacingMode = nextFacing;
+      if (!localCallStream) {
+        localCallStream = new MediaStream();
+      }
+
+      const oldVideoTracks = localCallStream.getVideoTracks();
+      oldVideoTracks.forEach(t => {
+        t.stop();
+        localCallStream.removeTrack(t);
+      });
+      localCallStream.addTrack(newVideoTrack);
+
+      const localVid = document.getElementById('localVideoEl');
+      if (localVid) {
+        attachStreamToVideoEl(localVid, localCallStream, true);
+        syncLocalVideoStage();
+      }
+
+      if (peerConn) {
+        const sender = peerConn.getSenders().find(s => s.track && s.track.kind === 'video');
+        if (sender) await sender.replaceTrack(newVideoTrack);
+        else peerConn.addTrack(newVideoTrack, localCallStream);
+      }
+
+      isCamOff = false;
+      const camBtn = document.getElementById('camToggleBtn');
+      if (camBtn) camBtn.innerText = '📷 Cam';
+      showToast(callFacingMode === 'user' ? 'Kamera Depan' : 'Kamera Belakang');
+    } catch (e) {
+      showToast('Perangkat hanya memiliki 1 kamera / gagal memutar');
+    }
+  }
+
+  async function startVoiceCall(isVideo = false) {
+    if (!activePin && !activeGroupId) return;
+    const contact = state.contacts.find(c => c.pin === activePin);
+    if (!contact) return;
+
+    isMuted = false;
+    isCamOff = false;
+    callFacingMode = 'user';
+
+    const callId = 'call_' + state.myPin + '_' + activePin + '_' + Date.now();
+    activeCall = { callId, peerPin: activePin, isCaller: true, isVideo: !!isVideo, status: 'ringing' };
+    openCallUi(contact.name, contact.dp, contact.color, isVideo ? 'Memanggil Video Call...' : 'Memanggil (Nada Dering)...', false, !!isVideo);
+    startRingtoneLoop(state.notifSettings.ringTone);
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (!base) {
+      localCallStream = await acquireCallMedia(!!isVideo);
+      if (isVideo && localCallStream) {
+        const localVid = document.getElementById('localVideoEl');
+        attachStreamToVideoEl(localVid, localCallStream, true);
+        syncLocalVideoStage();
+      }
+      setTimeout(() => {
+        if (activeCall && activeCall.callId === callId) {
+          stopRingtoneLoop();
+          activeCall.status = 'connected';
+          startCallTimer();
+        }
+      }, 2000);
+      return;
+    }
+
+    await setupPeerConnection(activePin, callId, !!isVideo);
+    if (peerConn) {
+      const offer = await peerConn.createOffer();
+      await peerConn.setLocalDescription(offer);
+      await fetch(`${base}/calls/${callId}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: callId,
+          callerPin: state.myPin,
+          callerName: state.myName,
+          callerDp: state.myDp || '',
+          callerColor: state.myColor,
+          calleePin: activePin,
+          isVideo: !!isVideo,
+          status: 'ringing',
+          offer: JSON.stringify(offer),
+          ts: Date.now()
+        })
+      });
+    }
+  }
+
+  async function acceptIncomingCall() {
+    if (!activeCall) return;
+    stopRingtoneLoop();
+    const { callId, peerPin, offerStr, isVideo } = activeCall;
+    activeCall.status = 'connected';
+    renderCallControls(false, !!isVideo);
+    document.getElementById('callStatusText').innerText = isVideo ? 'Menghubungkan video...' : 'Menghubungkan suara...';
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && offerStr) {
+      await setupPeerConnection(peerPin, callId, !!isVideo);
+      if (peerConn) {
+        await peerConn.setRemoteDescription(new RTCSessionDescription(JSON.parse(offerStr)));
+        const answer = await peerConn.createAnswer();
+        await peerConn.setLocalDescription(answer);
+        await fetch(`${base}/calls/${callId}/answer.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(JSON.stringify(answer))
+        });
+        await fetch(`${base}/calls/${callId}/status.json`, {
+          method: 'PUT',
+          body: JSON.stringify('connected')
+        });
+      }
+    } else if (isVideo) {
+      localCallStream = await acquireCallMedia(true);
+      if (localCallStream) {
+        const localVid = document.getElementById('localVideoEl');
+        attachStreamToVideoEl(localVid, localCallStream, true);
+        syncLocalVideoStage();
+      }
+    }
+    startCallTimer();
+  }
+
+  async function rejectIncomingCall() {
+    if (!activeCall) return;
+    const callId = activeCall.callId;
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && callId) {
+      await fetch(`${base}/calls/${callId}/status.json`, {
+        method: 'PUT',
+        body: JSON.stringify('ended')
+      });
+    }
+    cleanupCallMedia();
+    activeCall = null;
+    closeCallUi();
+  }
+
+  async function hangupVoiceCall() {
+    if (activeCall) {
+      const callId = activeCall.callId;
+      const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+      if (base && callId) {
+        await fetch(`${base}/calls/${callId}/status.json`, {
+          method: 'PUT',
+          body: JSON.stringify('ended')
+        });
+      }
+    }
+    cleanupCallMedia();
+    activeCall = null;
+    closeCallUi();
+  }
+
+  function cleanupCallMedia() {
+    if (localCallStream) {
+      localCallStream.getTracks().forEach(t => t.stop());
+      localCallStream = null;
+    }
+    if (peerConn) {
+      peerConn.close();
+      peerConn = null;
+    }
+  }
+
+  async function pollIncomingCalls() {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (!base) return;
+    try {
+      const res = await fetch(`${base}/calls.json?orderBy="$key"&limitToLast=15`);
+      const data = await res.json();
+      if (!data) return;
+      const calls = Object.values(data);
+
+      if (activeCall && activeCall.callId) {
+        const cur = calls.find(x => x.id === activeCall.callId);
+        if (cur) {
+          if (cur.status === 'ended') {
+            cleanupCallMedia();
+            activeCall = null;
+            closeCallUi();
+            showToast('Panggilan berakhir');
+            return;
+          }
+          if (activeCall.isCaller && cur.answer && peerConn && !peerConn.currentRemoteDescription) {
+            stopRingtoneLoop();
+            await peerConn.setRemoteDescription(new RTCSessionDescription(JSON.parse(cur.answer)));
+            startCallTimer();
+          }
+          if (cur.candidates && peerConn && peerConn.remoteDescription) {
+            const remoteSide = activeCall.isCaller ? activeCall.peerPin : activeCall.peerPin;
+            const cMap = cur.candidates[remoteSide] || {};
+            for (const cand of Object.values(cMap)) {
+              if (cand && !cand._added) {
+                cand._added = true;
+                try { await peerConn.addIceCandidate(new RTCIceCandidate(cand)); } catch (e) {}
+              }
+            }
+          }
+        }
+      }
+
+      if (!activeCall) {
+        const incoming = calls.find(x =>
+          x.calleePin === state.myPin &&
+          x.status === 'ringing' &&
+          (Date.now() - (x.ts || 0) < 25000)
+        );
+        if (incoming) {
+          const incomingVideo = !!incoming.isVideo;
+          activeCall = {
+            callId: incoming.id,
+            peerPin: incoming.callerPin,
+            isCaller: false,
+            isVideo: incomingVideo,
+            status: 'ringing',
+            offerStr: incoming.offer
+          };
+          openCallUi(
+            incoming.callerName || ('PIN ' + incoming.callerPin),
+            incoming.callerDp || '',
+            incoming.callerColor || '#0284c7',
+            incomingVideo ? 'Video call masuk...' : 'Panggilan suara masuk...',
+            true,
+            incomingVideo
+          );
+          startRingtoneLoop(state.notifSettings.ringTone);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function playNotifBeep(isPing = false) {
+    if (!state.notifSettings || !state.notifSettings.sound) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = isPing ? 'sawtooth' : 'sine';
+      osc.frequency.setValueAtTime(isPing ? 960 : 740, ctx.currentTime);
+      if (isPing) {
+        osc.frequency.setValueAtTime(640, ctx.currentTime + 0.12);
+        osc.frequency.setValueAtTime(1040, ctx.currentTime + 0.24);
+      }
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isPing ? 0.36 : 0.18));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + (isPing ? 0.38 : 0.2));
+    } catch (e) {}
+  }
+
+  function getPureBadgeIconDataUrl() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+      <rect width="96" height="96" rx="24" fill="#0f172a"/>
+      <path d="M24 28c0-6.6 5.4-12 12-12h24c6.6 0 12 5.4 12 12v22c0 6.6-5.4 12-12 12H42l-11 10V62h-1c-3.3 0-6-2.7-6-6V28z" fill="#38bdf8"/>
+      <circle cx="72" cy="24" r="10" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  async function triggerSystemNotification(title, body, isPing = false) {
+    playMessageTone(state.notifSettings && state.notifSettings.msgTone, isPing);
+    if (!state.notifSettings || !state.notifSettings.browserNotif) return;
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted') {
+      const notifTitle = '1 pemberitahuan yg wajib kamu lihat';
+      const notifBody = state.notifSettings.showPreview
+        ? `${title}: ${body}`
+        : '1 pemberitahuan yg wajib kamu lihat';
+      const iconUri = window.CCM_APP_ICON_URL || getPureBadgeIconDataUrl();
+      const badgeUri = getPureBadgeIconDataUrl();
+      const opts = {
+        body: notifBody,
+        icon: iconUri,
+        badge: badgeUri,
+        tag: 'ccm-pulse-alert',
+        renotify: true,
+        vibrate: (isPing && state.notifSettings.pingVibrate) ? [250, 100, 250] : [140]
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.showNotification) {
+            await reg.showNotification(notifTitle, opts);
+            return;
+          }
+        }
+        new Notification(notifTitle, opts);
+      } catch (e) {
+        try { new Notification(notifTitle, opts); } catch (e2) {}
+      }
+    }
+  }
+
+  function refreshNotifPermBadge() {
+    const badge = document.getElementById('notifPermBadge');
+    if (!badge) return;
+    if (!('Notification' in window)) {
+      badge.innerText = 'Izin Browser: Tidak Didukung';
+      return;
+    }
+    const p = Notification.permission;
+    if (p === 'granted') badge.innerText = 'Izin Browser: Diizinkan (Aktif)';
+    else if (p === 'denied') badge.innerText = 'Izin Browser: Diblokir di Browser';
+    else badge.innerText = 'Izin Browser: Belum Diminta';
+  }
+
+  async function openNotifModal() {
+    const s = state.notifSettings;
+    document.getElementById('optBrowserNotif').checked = !!s.browserNotif;
+    document.getElementById('optNotifSound').checked = !!s.sound;
+    document.getElementById('optPingVibrate').checked = !!s.pingVibrate;
+    document.getElementById('optShowPreview').checked = !!s.showPreview;
+    document.getElementById('optMsgTone').value = s.msgTone || 'ccm_classic';
+    document.getElementById('optRingTone').value = s.ringTone || 'classic_ring';
+    refreshNotifPermBadge();
+    document.getElementById('notifModal').classList.add('open');
+  }
+
+  async function saveNotifSettings() {
+    const wantBrowserNotif = document.getElementById('optBrowserNotif').checked;
+    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'default') {
+      try {
+        await Notification.requestPermission();
+      } catch (e) {}
+    }
+
+    state.notifSettings = {
+      browserNotif: wantBrowserNotif,
+      sound: document.getElementById('optNotifSound').checked,
+      pingVibrate: document.getElementById('optPingVibrate').checked,
+      showPreview: document.getElementById('optShowPreview').checked,
+      msgTone: document.getElementById('optMsgTone').value,
+      ringTone: document.getElementById('optRingTone').value
+    };
+    saveState();
+    refreshNotifPermBadge();
+    closeModals();
+    showToast('Pengaturan notifikasi disimpan');
+  }
+
+  async function testNotification() {
+    if (('Notification' in window) && Notification.permission === 'default') {
+      await Notification.requestPermission();
+      refreshNotifPermBadge();
+    }
+    playNotifBeep(true);
+    if (state.notifSettings.pingVibrate) {
+      triggerPingEffect();
+    }
+    await triggerSystemNotification('CCM', '1 pemberitahuan yg wajib kamu lihat', true);
+    showToast('Tes notifikasi headbar dijalankan');
+  }
+
+  function triggerPingEffect() {
+    const root = document.getElementById('appRoot');
+    root.classList.remove('shake');
+    void root.offsetWidth;
+    root.classList.add('shake');
+    if (state.notifSettings && state.notifSettings.pingVibrate && navigator.vibrate) {
+      navigator.vibrate([250, 100, 250]);
+    }
+  }
+
+  function renderHeader() {
+    const av = document.getElementById('myAvatar');
+    av.style.background = state.myColor;
+    document.getElementById('myAvatarContent').innerHTML = renderAvatarInner(state.myDp, state.myName);
+    document.getElementById('myNameDisplay').innerText = state.myName;
+    document.getElementById('myPinDisplay').innerText = 'PIN: ' + state.myPin;
+    document.getElementById('myPmDisplay').innerText = state.myPm;
+  }
+
+  function switchTab(idx) {
+    currentTab = idx;
+    [0,1,2,3].forEach(i => document.getElementById('nav'+i).classList.toggle('active', i === idx));
+    if (state.firebaseUrl) pollServer();
+    renderTab();
+  }
+
+  function formatPreviewText(msg) {
+    if (msg.mediaType === 'image') return '📷 Mengirim Foto';
+    if (msg.mediaType === 'video') return '🎥 Mengirim Video';
+    if (msg.mediaType === 'audio') return '🎤 Voice Note (' + (msg.vnDuration || '0:01') + ')';
+    if (msg.mediaType === 'file') return '📎 File: ' + (msg.fileName || 'Dokumen') + ' (' + formatBytes(msg.fileSize) + ')';
+    return msg.text;
+  }
+
+  function renderTab() {
+    updateNavBadges();
+    const container = document.getElementById('tabContent');
+    const q = searchQuery;
+
+    if (currentTab === 0) {
+      let active = state.contacts.filter(c => state.chats[c.pin] && state.chats[c.pin].length > 0);
+      if (q) {
+        active = active.filter(c => {
+          const last = state.chats[c.pin][state.chats[c.pin].length - 1];
+          return (c.name || '').toLowerCase().includes(q) ||
+                 (c.pin || '').toLowerCase().includes(q) ||
+                 (last && (last.text || '').toLowerCase().includes(q));
+        });
+      }
+      if (!active.length) {
+        container.innerHTML = `<div class="empty-state">
+          <div class="empty-icon">💬</div>
+          <div class="empty-title">${q ? 'Obrolan tidak ditemukan' : 'Belum Ada Obrolan Aktif'}</div>
+          <div class="empty-desc">${q ? 'Coba kata kunci nama atau PIN lain.' : `Bagikan PIN kamu (<strong>${state.myPin}</strong>) atau tekan tombol <strong>+ PIN</strong> di atas untuk mulai chatting.`}</div>
+        </div>`;
+        return;
+      }
+      container.innerHTML = active.map(c => {
+        const msgs = state.chats[c.pin];
+        const last = msgs[msgs.length - 1];
+        const unreadCount = msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
+        const unreadHtml = unreadCount > 0 ? `<span class="unread-pill">${unreadCount}</span>` : '';
+        const stBadge = last.sender === state.myPin
+          ? `<span class="status-badge ${last.status === 'R' ? 'st-r' : 'st-d'}">${last.status === 'R' ? 'R ✓✓' : (last.status === 'D' ? 'D ✓' : '✓')}</span>` : unreadHtml;
+        return `
+          <div class="list-item" onclick="openChat('${c.pin}')">
+            <div class="avatar" style="background:${c.color}">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
+            <div class="item-body">
+              <div class="item-top"><span class="item-title">${escapeHtmlAttr(c.name)}</span><span class="item-time">${last.time}</span></div>
+              <div class="item-sub">${isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : `<span class="preview-snippet ${last.ping ? 'is-ping' : ''}">${escapeHtmlAttr(formatPreviewText(last))}</span>`}${stBadge}</div>
+            </div>
+          </div>`;
+      }).join('');
+    } else if (currentTab === 1) {
+      let list = state.contacts;
+      if (q) {
+        list = list.filter(c =>
+          (c.name || '').toLowerCase().includes(q) ||
+          (c.pin || '').toLowerCase().includes(q) ||
+          (c.pm || '').toLowerCase().includes(q)
+        );
+      }
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">
+          <div class="empty-icon">📇</div>
+          <div class="empty-title">${q ? 'Kontak tidak ditemukan' : 'Daftar Kontak Kosong'}</div>
+          <div class="empty-desc">${q ? 'Periksa kembali ejaan nama atau 8 digit PIN.' : 'Tekan <strong>+ PIN</strong> di kanan atas untuk mengundang teman lewat PIN CCM.'}</div>
+        </div>`;
+        return;
+      }
+      container.innerHTML = list.map(c => `
+        <div class="list-item" onclick="openChat('${c.pin}')">
+          <div class="avatar" style="background:${c.color}">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
+          <div class="item-body">
+            <div class="item-top">
+              <span class="item-title">${escapeHtmlAttr(c.name)} <span class="pin-mini">${c.pin}</span></span>
+              <span class="presence-pill ${isContactActuallyOnline(c) ? 'is-online' : 'is-offline'}"><span class="presence-dot-inline"></span>${isContactActuallyOnline(c) ? 'Online' : 'Offline'}</span>
+            </div>
+            <div class="item-sub"><span class="preview-snippet">${escapeHtmlAttr(c.pm)}</span></div>
+          </div>
+        </div>`).join('');
+    } else if (currentTab === 2) {
+      let topBtn = `<div class="section-bar">
+        <span class="section-label">CCM Groups (${state.groups.length})</span>
+        <button type="button" class="btn-primary-sm" onclick="openCreateGroupModal()">+ Buat Grup</button>
+      </div>`;
+      let grps = state.groups;
+      if (q) {
+        grps = grps.filter(g => (g.name || '').toLowerCase().includes(q));
+      }
+      if (!grps.length) {
+        container.innerHTML = topBtn + `<div class="empty-state">
+          <div class="empty-icon">👥</div>
+          <div class="empty-title">${q ? 'Grup tidak ditemukan' : 'Belum Ada CCM Group'}</div>
+          <div class="empty-desc">${q ? 'Coba kata kunci nama grup lain.' : 'Tekan <strong>+ Buat Grup</strong> untuk membuat ruang obrolan bersama beberapa kontak PIN sekaligus.'}</div>
+        </div>`;
+        return;
+      }
+      container.innerHTML = topBtn + grps.map(g => {
+        const gMsgs = state.groupChats[g.id] || [];
+        const last = gMsgs[gMsgs.length - 1];
+        const preview = last ? `${last.senderName || last.sender}: ${formatPreviewText(last)}` : `${(g.members || []).length} anggota • Ketuk untuk buka grup`;
+        const timeStr = last ? last.time : '';
+        return `
+          <div class="list-item" onclick="openGroupChat('${g.id}')">
+            <div class="avatar" style="background:${g.color || '#4f46e5'}">👥</div>
+            <div class="item-body">
+              <div class="item-top"><span class="item-title">${escapeHtmlAttr(g.name)}</span><span class="item-time">${timeStr}</span></div>
+              <div class="item-sub"><span class="preview-snippet">${escapeHtmlAttr(preview)}</span><span class="status-badge">${(g.members || []).length} PIN</span></div>
+            </div>
+          </div>`;
+      }).join('');
+    } else {
+      let ups = state.updates;
+      if (q) {
+        ups = ups.filter(u => (u.name || '').toLowerCase().includes(q) || (u.text || '').toLowerCase().includes(q));
+      }
+      if (!ups.length) {
+        container.innerHTML = `<div class="empty-state">
+          <div class="empty-icon">✨</div>
+          <div class="empty-title">${q ? 'Update tidak ditemukan' : 'Belum Ada Recent Updates'}</div>
+          <div class="empty-desc">Perubahan status atau Display Picture (DP) kamu dan teman akan muncul di sini.</div>
+        </div>`;
+        return;
+      }
+      container.innerHTML = ups.map(u => `
+        <div class="list-item update-card">
+          <div class="avatar" style="background:${u.color || '#0284c7'}; width:42px; height:42px; font-size:15px;">${renderAvatarInner(u.dp, u.name)}</div>
+          <div class="item-body">
+            <div style="font-size:13.5px; line-height:1.4;"><strong>${escapeHtmlAttr(u.name)}</strong> <span style="color:var(--txt-sub);">${escapeHtmlAttr(u.text)}</span></div>
+            <div style="font-size:11px; color:var(--accent-sky); margin-top:4px; font-weight:600;">${u.time}</div>
+          </div>
+        </div>`).join('');
+    }
+  }
+
+  function applyChatWallpaper(roomId) {
+    const box = document.getElementById('chatMessages');
+    const wp = (state.wallpapers && roomId) ? state.wallpapers[roomId] : '';
+    if (wp) {
+      box.classList.add('has-wallpaper');
+      box.style.backgroundImage = `linear-gradient(rgba(6, 10, 19, 0.48), rgba(6, 10, 19, 0.56)), url('${wp}')`;
+    } else {
+      box.classList.remove('has-wallpaper');
+      box.style.backgroundImage = '';
+    }
+  }
+
+  function openChat(pin) {
+    closeAttachDrawer();
+    activeGroupId = null;
+    activePin = pin;
+    cancelReplyQuote();
+    const c = state.contacts.find(x => x.pin === pin);
+    const chatAv = document.getElementById('chatAvatar');
+    chatAv.style.background = c.color;
+    chatAv.innerHTML = renderAvatarInner(c.dp, c.name);
+    document.getElementById('chatTitle').innerText = c.name;
+    document.querySelectorAll('#chatView .btn-call').forEach(b => b.style.display = '');
+    applyChatWallpaper('dm_' + pin);
+    refreshActiveChatPresence();
+    document.getElementById('chatView').classList.add('open');
+    renderMessages();
+    if (state.firebaseUrl) pollServer();
+  }
+
+  function openGroupChat(groupId) {
+    closeAttachDrawer();
+    activePin = null;
+    activeGroupId = groupId;
+    cancelReplyQuote();
+    const g = state.groups.find(x => x.id === groupId);
+    if (!g) return;
+    const chatAv = document.getElementById('chatAvatar');
+    chatAv.style.background = g.color || '#6366f1';
+    chatAv.innerHTML = '👥';
+    document.getElementById('chatTitle').innerText = g.name;
+    document.getElementById('chatSub').innerHTML = `CCM Group • ${(g.members || []).length} Anggota`;
+    document.querySelectorAll('#chatView .btn-call').forEach(b => b.style.display = 'none');
+    applyChatWallpaper('grp_' + groupId);
+    document.getElementById('chatView').classList.add('open');
+    renderMessages();
+    if (state.firebaseUrl) pollServer();
+  }
+
+  function closeChat() {
+    clearMyTypingState();
+    cancelReplyQuote();
+    activePin = null;
+    activeGroupId = null;
+    document.getElementById('chatView').classList.remove('open');
+    if (state.firebaseUrl) pollServer();
+    renderTab();
+  }
+
+  function openLightbox(type, src) {
+    const box = document.getElementById('lightboxContent');
+    if (type === 'image') {
+      box.innerHTML = `<img src="${src}">`;
+    } else {
+      box.innerHTML = `<video src="${src}" controls autoplay></video>`;
+    }
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function escapeHtmlAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getCurrentMessageList() {
+    if (activeGroupId) return state.groupChats[activeGroupId] || [];
+    if (activePin) return state.chats[activePin] || [];
+    return [];
+  }
+
+  function jumpToQuotedMessage(targetId) {
+    const el = document.getElementById('msg_dom_' + targetId);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('highlight-flash');
+    void el.offsetWidth;
+    el.classList.add('highlight-flash');
+    setTimeout(() => el.classList.remove('highlight-flash'), 1200);
+  }
+
+  function renderMessages() {
+    const box = document.getElementById('chatMessages');
+    const msgs = getCurrentMessageList();
+    box.innerHTML = msgs.map(m => {
+      const isMe = m.sender === state.myPin;
+      const stHtml = (isMe && !activeGroupId) ? `<span class="${m.status === 'R' ? 'st-r' : 'st-d'}">${m.status}</span>` : '';
+      const editedHtml = m.edited ? `<span class="edited-tag">diedit</span>` : '';
+      const senderTagHtml = (!isMe && activeGroupId)
+        ? `<div class="group-sender-tag" style="color:${m.senderColor || '#38bdf8'}">${escapeHtmlAttr(m.senderName || ('PIN ' + m.sender))}</div>`
+        : '';
+      const bcTagHtml = m.isBroadcast ? `<div class="broadcast-tag">📢 BROADCAST</div>` : '';
+      const quoteHtml = m.replyTo
+        ? `<div class="quote-block" onclick="event.stopPropagation(); jumpToQuotedMessage('${m.replyTo.id}')">
+            <div class="quote-sender">${escapeHtmlAttr(m.replyTo.senderName)}</div>
+            <div class="quote-text">${escapeHtmlAttr(m.replyTo.preview)}</div>
+          </div>`
+        : '';
+
+      let bodyHtml = '';
+      if (m.mediaType === 'image') {
+        bodyHtml = `<img src="${m.mediaData}" class="media-preview" onclick="event.stopPropagation(); openLightbox('image', '${m.mediaData}')">`;
+      } else if (m.mediaType === 'video') {
+        bodyHtml = `<video src="${m.mediaData}" class="media-preview" controls playsinline onclick="event.stopPropagation()"></video>`;
+      } else if (m.mediaType === 'audio') {
+        bodyHtml = `<div class="audio-bubble" onclick="event.stopPropagation()"><audio src="${m.mediaData}" controls preload="metadata"></audio></div>`;
+      } else if (m.mediaType === 'file') {
+        bodyHtml = `<div class="file-card" onclick="event.stopPropagation()">
+          <div class="file-icon-box">📄</div>
+          <div class="file-meta">
+            <div class="file-name">${escapeHtmlAttr(m.fileName || 'File')}</div>
+            <div class="file-size">${formatBytes(m.fileSize)}</div>
+          </div>
+          <button type="button" class="file-dl-btn" onclick="downloadChatFile('${m.id}')">Unduh</button>
+        </div>`;
+      } else {
+        bodyHtml = `<div class="${m.ping ? 'ping-label' : ''}">${escapeHtmlAttr(m.text)}</div>`;
+      }
+      const trHtml = m.translatedText
+        ? `<div class="translated-box">🌐 ${escapeHtmlAttr(m.translatedText)}</div>`
+        : '';
+      return `
+        <div id="msg_dom_${m.id}" class="bubble ${isMe ? 'me' : 'them'} ${m.ping ? 'ping' : ''}" onclick="openMessagePopup('${m.id}')">
+          ${senderTagHtml}
+          ${bcTagHtml}
+          ${quoteHtml}
+          ${bodyHtml}
+          ${trHtml}
+          <div class="msg-meta">${editedHtml}<span>${m.time}</span>${stHtml}</div>
+        </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  let popupTargetMsgId = null;
+
+  function findActiveMessage(msgId) {
+    const list = getCurrentMessageList();
+    return list.find(x => x.id === msgId) || null;
+  }
+
+  function openMessagePopup(msgId) {
+    const m = findActiveMessage(msgId);
+    if (!m) return;
+    popupTargetMsgId = msgId;
+    const isMe = m.sender === state.myPin;
+    const previewEl = document.getElementById('msgPopupPreview');
+    previewEl.innerText = formatPreviewText(m);
+
+    const canEditText = isMe && !m.mediaType && !m.ping;
+    const canTranslate = !m.mediaType && !m.ping && (m.text || '').trim().length > 0;
+
+    let btnsHtml = `<button type="button" class="msg-menu-btn" onclick="replyToSelectedMessage()"><span>↩️ Balas Pesan (Reply)</span><span>→</span></button>`;
+    if (!m.mediaType && (m.text || '').trim().length > 0) {
+      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="copySelectedMessage()"><span>📋 Salin Teks</span><span>→</span></button>`;
+    }
+    if (canTranslate) {
+      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="translateSelectedMessage()"><span>🌐 Terjemahkan</span><span>→</span></button>`;
+    }
+    if (canEditText) {
+      btnsHtml += `<button type="button" class="msg-menu-btn" onclick="openEditMsgModal()"><span>✏️ Edit Pesan</span><span>→</span></button>`;
+    }
+    btnsHtml += `<button type="button" class="msg-menu-btn" onclick="openMsgInfoModal()"><span>ℹ️ Info Pesan</span><span>→</span></button>`;
+    btnsHtml += `<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus Pesan</span><span>→</span></button>`;
+
+    document.getElementById('msgPopupButtons').innerHTML = btnsHtml;
+    document.getElementById('msgActionPopup').classList.add('open');
+  }
+
+  function copySelectedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m || !m.text) return;
+    closeMsgPopup();
+    navigator.clipboard?.writeText(m.text);
+    showToast('Teks pesan disalin');
+  }
+
+  function openChatRoomOptions() {
+    if (!activePin && !activeGroupId) return;
+    if (activeGroupId) {
+      const g = state.groups.find(x => x.id === activeGroupId);
+      document.getElementById('chatOptTitle').innerText = 'Opsi CCM Group';
+      document.getElementById('chatOptSubtitle').innerText = g ? `${g.name} (${(g.members || []).length} anggota)` : 'Grup BBM';
+      document.getElementById('chatOptButtons').innerHTML = `
+        <button type="button" class="msg-menu-btn" onclick="openGroupInfoModal()">
+          <span>👥 Info & Anggota Grup</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn" onclick="document.getElementById('wallpaperPicker').click()">
+          <span>🖼️ Custom Wallpaper Chat</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()">
+          <span>🔄 Reset Wallpaper Default</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn" onclick="clearCurrentChatHistory()">
+          <span>🧹 Bersihkan Riwayat Chat</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn danger" onclick="deleteCurrentChatAndContact()">
+          <span>🚪 Keluar & Hapus Grup</span><span>→</span>
+        </button>
+      `;
+    } else {
+      const c = state.contacts.find(x => x.pin === activePin);
+      document.getElementById('chatOptTitle').innerText = 'Opsi Obrolan & Kontak';
+      document.getElementById('chatOptSubtitle').innerText = c
+        ? `Obrolan dengan ${c.name} (PIN: ${c.pin})`
+        : `Obrolan PIN: ${activePin}`;
+      document.getElementById('chatOptButtons').innerHTML = `
+        <button type="button" class="msg-menu-btn" onclick="document.getElementById('wallpaperPicker').click()">
+          <span>🖼️ Custom Wallpaper Chat</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()">
+          <span>🔄 Reset Wallpaper Default</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn" onclick="clearCurrentChatHistory()">
+          <span>🧹 Bersihkan Riwayat Chat</span><span>→</span>
+        </button>
+        <button type="button" class="msg-menu-btn danger" onclick="deleteCurrentChatAndContact()">
+          <span>🗑️ Hapus Chat & Kontak</span><span>→</span>
+        </button>
+      `;
+    }
+    document.getElementById('chatOptionsModal').classList.add('open');
+  }
+
+  function closeChatOptionsModal() {
+    document.getElementById('chatOptionsModal').classList.remove('open');
+  }
+
+  async function handleWallpaperSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    const roomId = activeGroupId ? ('grp_' + activeGroupId) : (activePin ? ('dm_' + activePin) : null);
+    if (!roomId) return;
+    const compressedWp = await compressImage(file, 960, 0.78);
+    state.wallpapers[roomId] = compressedWp;
+    saveState();
+    applyChatWallpaper(roomId);
+    closeChatOptionsModal();
+    showToast('Wallpaper ruang chat dipasang');
+  }
+
+  function resetCurrentChatWallpaper() {
+    const roomId = activeGroupId ? ('grp_' + activeGroupId) : (activePin ? ('dm_' + activePin) : null);
+    if (!roomId) return;
+    delete state.wallpapers[roomId];
+    saveState();
+    applyChatWallpaper(roomId);
+    closeChatOptionsModal();
+    showToast('Wallpaper dikembalikan ke default');
+  }
+
+  async function clearCurrentChatHistory() {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (activeGroupId) {
+      const gid = activeGroupId;
+      closeChatOptionsModal();
+      state.groupChats[gid] = [];
+      saveState();
+      renderMessages();
+      showToast('Riwayat chat grup dibersihkan');
+      if (base) await fetch(`${base}/groupRooms/${gid}.json`, { method: 'DELETE' });
+      return;
+    }
+    if (!activePin) return;
+    const targetPin = activePin;
+    closeChatOptionsModal();
+
+    state.chats[targetPin] = [];
+    saveState();
+    renderMessages();
+    showToast('Riwayat chat dibersihkan');
+
+    if (base) {
+      const rKey = roomKey(state.myPin, targetPin);
+      await fetch(`${base}/rooms/${rKey}.json`, { method: 'DELETE' });
+    }
+  }
+
+  async function deleteCurrentChatAndContact() {
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (activeGroupId) {
+      const gid = activeGroupId;
+      const g = state.groups.find(x => x.id === gid);
+      closeChatOptionsModal();
+      delete state.groupChats[gid];
+      state.groups = state.groups.filter(x => x.id !== gid);
+      saveState();
+      closeChat();
+      showToast('Keluar dari grup');
+      if (base && g) {
+        const remaining = (g.members || []).filter(p => p !== state.myPin);
+        if (remaining.length === 0) {
+          await fetch(`${base}/groups/${gid}.json`, { method: 'DELETE' });
+          await fetch(`${base}/groupRooms/${gid}.json`, { method: 'DELETE' });
+        } else {
+          await fetch(`${base}/groups/${gid}/members.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(remaining)
+          });
+        }
+      }
+      return;
+    }
+    if (!activePin) return;
+    const targetPin = activePin;
+    closeChatOptionsModal();
+
+    delete state.chats[targetPin];
+    state.contacts = state.contacts.filter(c => c.pin !== targetPin);
+    saveState();
+    closeChat();
+    showToast('Chat & kontak dihapus');
+
+    if (base) {
+      const rKey = roomKey(state.myPin, targetPin);
+      await fetch(`${base}/rooms/${rKey}.json`, { method: 'DELETE' });
+    }
+  }
+
+  function openCreateGroupModal() {
+    const listBox = document.getElementById('groupMembersChecklist');
+    const peers = state.contacts.filter(c => c.pin !== state.myPin);
+    if (!peers.length) {
+      listBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:8px;">Tambahkan kontak PIN terlebih dahulu sebelum membuat grup.</div>`;
+    } else {
+      listBox.innerHTML = peers.map(c => `
+        <label class="check-row">
+          <input type="checkbox" class="grp-member-chk" value="${c.pin}">
+          <span><strong>${escapeHtmlAttr(c.name)}</strong> <span style="color:#64748b;font-size:11px;">(${c.pin})</span></span>
+        </label>
+      `).join('');
+    }
+    document.getElementById('groupNameInput').value = '';
+    document.getElementById('createGroupModal').classList.add('open');
+  }
+
+  function closeCreateGroupModal() {
+    document.getElementById('createGroupModal').classList.remove('open');
+  }
+
+  async function createNewBbmGroup() {
+    const gName = document.getElementById('groupNameInput').value.trim();
+    if (!gName) {
+      showToast('Nama grup wajib diisi');
+      return;
+    }
+    const selectedPins = Array.from(document.querySelectorAll('.grp-member-chk:checked')).map(el => el.value);
+    const members = Array.from(new Set([state.myPin, ...selectedPins]));
+    const gid = 'grp_' + Date.now() + '_' + Math.random().toString(16).substring(2, 6).toUpperCase();
+    const gObj = {
+      id: gid,
+      name: gName,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      members,
+      createdBy: state.myPin,
+      ts: Date.now()
+    };
+
+    state.groups.unshift(gObj);
+    state.groupChats[gid] = [];
+    saveState();
+    closeCreateGroupModal();
+    renderTab();
+    openGroupChat(gid);
+    showToast('CCM Group dibuat');
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base) {
+      await fetch(`${base}/groups/${gid}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(gObj)
+      });
+    }
+  }
+
+  function openGroupInfoModal() {
+    if (!activeGroupId) return;
+    closeChatOptionsModal();
+    const g = state.groups.find(x => x.id === activeGroupId);
+    if (!g) return;
+    document.getElementById('groupInfoName').innerText = g.name;
+    document.getElementById('groupInfoMeta').innerText = `ID Grup: ${g.id} • ${(g.members || []).length} Anggota`;
+    document.getElementById('groupInfoMembersList').innerHTML = (g.members || []).map(pin => {
+      if (pin === state.myPin) {
+        return `<div class="check-row"><span>👤 <strong>${escapeHtmlAttr(state.myName)}</strong> (Kamu • ${pin})</span></div>`;
+      }
+      const c = state.contacts.find(x => x.pin === pin);
+      return `<div class="check-row"><span>👤 <strong>${escapeHtmlAttr(c ? c.name : ('PIN ' + pin))}</strong> (${pin})</span></div>`;
+    }).join('');
+
+    const availableToAdd = state.contacts.filter(c => c.pin !== state.myPin && !(g.members || []).includes(c.pin));
+    const addBox = document.getElementById('addMemberToGroupBox');
+    if (availableToAdd.length) {
+      addBox.innerHTML = `
+        <div style="display:flex; gap:6px;">
+          <select id="addMemberSelect" class="select-field" style="margin-bottom:0; flex:1;">
+            ${availableToAdd.map(c => `<option value="${c.pin}">${escapeHtmlAttr(c.name)} (${c.pin})</option>`).join('')}
+          </select>
+          <button type="button" class="btn-send" style="padding:8px 12px;" onclick="addSelectedMemberToGroup()">+ Tambah</button>
+        </div>`;
+    } else {
+      addBox.innerHTML = '';
+    }
+    document.getElementById('groupInfoModal').classList.add('open');
+  }
+
+  async function addSelectedMemberToGroup() {
+    if (!activeGroupId) return;
+    const g = state.groups.find(x => x.id === activeGroupId);
+    const sel = document.getElementById('addMemberSelect');
+    if (!g || !sel || !sel.value) return;
+    const newPin = sel.value;
+    if (!g.members.includes(newPin)) g.members.push(newPin);
+    saveState();
+    openGroupInfoModal();
+    document.getElementById('chatSub').innerHTML = `CCM Group • ${g.members.length} Anggota`;
+    showToast('Anggota ditambahkan ke grup');
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base) {
+      await fetch(`${base}/groups/${g.id}/members.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(g.members)
+      });
+    }
+  }
+
+  function openBroadcastModal() {
+    const listBox = document.getElementById('broadcastChecklist');
+    const peers = state.contacts.filter(c => c.pin !== state.myPin);
+    if (!peers.length) {
+      listBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:8px;">Belum ada kontak PIN untuk dikirimi broadcast.</div>`;
+    } else {
+      listBox.innerHTML = peers.map(c => `
+        <label class="check-row">
+          <input type="checkbox" class="bc-target-chk" value="${c.pin}" checked>
+          <span><strong>${escapeHtmlAttr(c.name)}</strong> <span style="color:#64748b;font-size:11px;">(${c.pin})</span></span>
+        </label>
+      `).join('');
+    }
+    document.getElementById('broadcastMsgInput').value = '';
+    document.getElementById('broadcastModal').classList.add('open');
+  }
+
+  function closeBroadcastModal() {
+    document.getElementById('broadcastModal').classList.remove('open');
+  }
+
+  function toggleAllBroadcastRecipients() {
+    const boxes = Array.from(document.querySelectorAll('.bc-target-chk'));
+    const allChecked = boxes.every(b => b.checked);
+    boxes.forEach(b => b.checked = !allChecked);
+  }
+
+  async function sendBroadcastMessage() {
+    const text = document.getElementById('broadcastMsgInput').value.trim();
+    const targets = Array.from(document.querySelectorAll('.bc-target-chk:checked')).map(el => el.value);
+    if (!targets.length) {
+      showToast('Pilih minimal 1 kontak penerima');
+      return;
+    }
+    if (!text) {
+      showToast('Tulis pesan broadcast terlebih dahulu');
+      return;
+    }
+    closeBroadcastModal();
+    const now = new Date();
+    const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+
+    for (const targetPin of targets) {
+      if (!state.chats[targetPin]) state.chats[targetPin] = [];
+      const msgId = 'bc_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+      const msgObj = {
+        id: msgId,
+        sender: state.myPin,
+        senderName: state.myName,
+        text,
+        mediaType: null,
+        mediaData: null,
+        isBroadcast: true,
+        time,
+        status: '✓',
+        ping: false,
+        ts: Date.now()
+      };
+      state.chats[targetPin].push(msgObj);
+      if (base) {
+        const rKey = roomKey(state.myPin, targetPin);
+        await fetch(`${base}/rooms/${rKey}/${msgId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(msgObj)
+        });
+      }
+    }
+    saveState();
+    if (activePin) renderMessages();
+    else renderTab();
+    showToast(`Broadcast terkirim ke ${targets.length} kontak!`);
+  }
+
+  const MAX_FILE_BYTES = 100 * 1024 * 1024;
+  const CHUNK_CHAR_SIZE = 1400000;
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function handleAnyFileUpload(event) {
+    closeAttachDrawer();
+    const file = event.target.files[0];
+    if (!file || (!activePin && !activeGroupId)) return;
+    event.target.value = '';
+
+    if (file.size > MAX_FILE_BYTES) {
+      alert('Ukuran file melebihi batas maksimal 100 MB!');
+      return;
+    }
+
+    const fileId = 'file_' + Date.now() + '_' + Math.random().toString(16).substring(2, 8);
+    await saveBlobToIdb(fileId, file, file.name, file.type || 'application/octet-stream');
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (file.size <= 2.5 * 1024 * 1024) {
+      showToast('Mengirim file...');
+      const dataUrl = await blobToBase64(file);
+      await pushMessageObj({
+        text: `📎 ${file.name}`,
+        mediaType: 'file',
+        mediaData: dataUrl,
+        fileName: file.name,
+        fileSize: file.size,
+        fileId,
+        chunkCount: 0,
+        ping: false
+      });
+      showToast('File terkirim');
+      return;
+    }
+
+    showToast(`Memproses file besar (${formatBytes(file.size)})...`);
+    const fullDataUrl = await blobToBase64(file);
+    const totalChunks = Math.ceil(fullDataUrl.length / CHUNK_CHAR_SIZE);
+
+    if (base) {
+      for (let idx = 0; idx < totalChunks; idx++) {
+        const slice = fullDataUrl.slice(idx * CHUNK_CHAR_SIZE, (idx + 1) * CHUNK_CHAR_SIZE);
+        showToast(`Mengunggah paket ${idx + 1}/${totalChunks}...`);
+        await fetch(`${base}/fileChunks/${fileId}/${idx}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(slice)
+        });
+      }
+    }
+
+    await pushMessageObj({
+      text: `📎 ${file.name}`,
+      mediaType: 'file',
+      mediaData: null,
+      fileName: file.name,
+      fileSize: file.size,
+      fileId,
+      chunkCount: totalChunks,
+      ping: false
+    });
+    showToast(`File ${formatBytes(file.size)} terkirim!`);
+  }
+
+  async function downloadChatFile(msgId) {
+    const m = findActiveMessage(msgId);
+    if (!m) return;
+    const fName = m.fileName || 'ccm_file';
+
+    if (m.mediaData) {
+      triggerBrowserDownload(m.mediaData, fName);
+      return;
+    }
+
+    if (m.fileId) {
+      const cached = await getBlobFromIdb(m.fileId);
+      if (cached && cached.blob) {
+        const url = URL.createObjectURL(cached.blob);
+        triggerBrowserDownload(url, fName, true);
+        return;
+      }
+    }
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && m.fileId && m.chunkCount > 0) {
+      showToast(`Mengunduh ${m.chunkCount} paket file...`);
+      let combined = '';
+      for (let i = 0; i < m.chunkCount; i++) {
+        showToast(`Mengunduh paket ${i + 1}/${m.chunkCount}...`);
+        const res = await fetch(`${base}/fileChunks/${m.fileId}/${i}.json`);
+        const part = await res.json();
+        if (!part) {
+          showToast('Gagal mengunduh salah satu paket file');
+          return;
+        }
+        combined += part;
+      }
+      triggerBrowserDownload(combined, fName);
+      showToast('File selesai diunduh');
+      return;
+    }
+
+    showToast('File tidak tersedia di cache');
+  }
+
+  function triggerBrowserDownload(hrefUrl, fileName, revokeAfter = false) {
+    const a = document.createElement('a');
+    a.href = hrefUrl;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (revokeAfter) setTimeout(() => URL.revokeObjectURL(hrefUrl), 5000);
+  }
+
+  function copyInviteLinkWithServer() {
+    const currentUrlInput = document.getElementById('firebaseUrlInput').value.trim() || state.firebaseUrl || '';
+    if (!currentUrlInput) {
+      showToast('Isi Firebase URL dulu sebelum menyalin link');
+      return;
+    }
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('server', currentUrlInput);
+    shareUrl.searchParams.set('invite', state.myPin);
+    navigator.clipboard?.writeText(shareUrl.toString());
+    showToast('Link undangan + server otomatis disalin!');
+  }
+
+  (function applyUrlParamsOnBoot() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const srv = params.get('server');
+      const inv = params.get('invite');
+      let changed = false;
+      if (srv && srv.startsWith('http')) {
+        state.firebaseUrl = srv.trim();
+        changed = true;
+      }
+      if (inv && inv.trim().length === 8) {
+        const cleanInv = inv.trim().toUpperCase();
+        if (cleanInv !== state.myPin && !state.contacts.some(c => c.pin === cleanInv)) {
+          state.contacts.unshift({
+            pin: cleanInv,
+            name: 'Teman (' + cleanInv + ')',
+            pm: 'CCM User',
+            color: colors[Math.floor(Math.random() * colors.length)],
+            dp: '',
+            online: true
+          });
+          changed = true;
+        }
+      }
+      if (changed) saveState();
+    } catch (e) {}
+  })();
+
+  let deferredInstallPrompt = null;
+
+  (function setupPwaManifest() {
+    try {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="124" fill="#0b1120"/>
+        <rect x="36" y="36" width="440" height="440" rx="104" fill="url(#g)" opacity="0.16"/>
+        <path d="M136 164c0-26.5 21.5-48 48-48h144c26.5 0 48 21.5 48 48v116c0 26.5-21.5 48-48 48H224l-56 48v-48h-16c-17.7 0-32-14.3-32-32V164z" fill="url(#g)"/>
+        <circle cx="204" cy="222" r="16" fill="#0b1120"/>
+        <circle cx="256" cy="222" r="16" fill="#0b1120"/>
+        <circle cx="308" cy="222" r="16" fill="#0b1120"/>
+        <circle cx="384" cy="136" r="44" fill="#ef4444" stroke="#0b1120" stroke-width="12"/>
+      </svg>`;
+      window.CCM_APP_ICON_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      const appleIcon = document.getElementById('appleTouchIcon');
+      if (appleIcon) appleIcon.href = iconUrl;
+
+      const manifestObj = {
+        name: 'CCM Pulse Messenger',
+        short_name: 'CCM Pulse',
+        description: 'Aplikasi pesan instan dengan PIN, PING!!!, Voice Note, dan panggilan suara.',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#070b14',
+        theme_color: '#070b14',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestEl = document.getElementById('dynamicManifest');
+      if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('notificationclick', (e) => {
+            e.notification.close();
+            e.waitUntil(
+              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+                if (list.length > 0) return list[0].focus();
+                return self.clients.openWindow('./');
+              })
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    } catch (e) {}
+  })();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  async function triggerInstallApp() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('CCM Pulse sedang dipasang ke layar utama...');
+      }
+      deferredInstallPrompt = null;
+      return;
+    }
+    document.getElementById('installGuideModal').classList.add('open');
+  }
+
+  function closeMsgPopup() {
+    document.getElementById('msgActionPopup').classList.remove('open');
+  }
+
+  function openEditMsgModal() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    closeMsgPopup();
+    document.getElementById('editMsgInput').value = m.text || '';
+    document.getElementById('editMsgModal').classList.add('open');
+    setTimeout(() => document.getElementById('editMsgInput').focus(), 50);
+  }
+
+  function closeEditMsgModal() {
+    document.getElementById('editMsgModal').classList.remove('open');
+  }
+
+  async function saveEditedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    const newText = document.getElementById('editMsgInput').value.trim();
+    if (!newText) {
+      showToast('Pesan tidak boleh kosong');
+      return;
+    }
+    m.text = newText;
+    m.edited = true;
+    m.translatedText = null;
+    saveState();
+    renderMessages();
+    closeEditMsgModal();
+    showToast('Pesan diperbarui');
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && activeGroupId) {
+      await fetch(`${base}/groupRooms/${activeGroupId}/${m.id}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: m.text, edited: true, translatedText: null })
+      });
+    } else if (base && activePin) {
+      const rKey = roomKey(state.myPin, activePin);
+      await fetch(`${base}/rooms/${rKey}/${m.id}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: m.text, edited: true, translatedText: null })
+      });
+    }
+  }
+
+  async function deleteSelectedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    const msgId = m.id;
+    closeMsgPopup();
+
+    if (activeGroupId) {
+      state.groupChats[activeGroupId] = (state.groupChats[activeGroupId] || []).filter(x => x.id !== msgId);
+    } else if (activePin) {
+      state.chats[activePin] = (state.chats[activePin] || []).filter(x => x.id !== msgId);
+    }
+    saveState();
+    renderMessages();
+    showToast('Pesan dihapus');
+
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+    if (base && activeGroupId) {
+      await fetch(`${base}/groupRooms/${activeGroupId}/${msgId}.json`, { method: 'DELETE' });
+    } else if (base && activePin) {
+      const rKey = roomKey(state.myPin, activePin);
+      await fetch(`${base}/rooms/${rKey}/${msgId}.json`, { method: 'DELETE' });
+    }
+  }
+
+  function openMsgInfoModal() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    closeMsgPopup();
+    const isMe = m.sender === state.myPin;
+    const senderLabel = isMe ? `${state.myName} (PIN ${state.myPin})` : `PIN ${m.sender}`;
+    const dt = m.ts ? new Date(m.ts).toLocaleString('id-ID') : (m.time || '-');
+    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat (D)' : 'Terkirim (✓)');
+    const typeLabel = m.ping ? 'PING!!! Alert' : (m.mediaType ? `Media (${m.mediaType})` : 'Teks');
+
+    document.getElementById('msgInfoBody').innerHTML = `
+      <div><strong>Pengirim:</strong> ${escapeHtmlAttr(senderLabel)}</div>
+      <div><strong>Jenis:</strong> ${escapeHtmlAttr(typeLabel)}</div>
+      <div><strong>Waktu:</strong> ${escapeHtmlAttr(dt)}</div>
+      <div><strong>Status:</strong> ${escapeHtmlAttr(statusLabel)}</div>
+      <div><strong>Diedit:</strong> ${m.edited ? 'Ya' : 'Tidak'}</div>
+      <div><strong>ID Pesan:</strong> <span style="font-family:monospace;font-size:11px;">${escapeHtmlAttr(m.id)}</span></div>
+    `;
+    document.getElementById('msgInfoModal').classList.add('open');
+  }
+
+  function closeMsgInfoModal() {
+    document.getElementById('msgInfoModal').classList.remove('open');
+  }
+
+  async function translateSelectedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m || !m.text) return;
+    closeMsgPopup();
+
+    const original = m.text.trim();
+    const isIndonesianLikely = / (yang|dan|di|ke|dari|aku|kamu|saya|lagi|mau|sudah|belum|apa|kenapa|gimana|iya|nggak|tidak|bisa|tolong|terima kasih|halo|apa kabar) /i.test(original);
+    const targetLang = isIndonesianLikely ? 'en' : 'id';
+
+    if (m.translatedText) {
+      m.translatedText = null;
+      saveState();
+      renderMessages();
+      showToast('Terjemahan disembunyikan');
+      return;
+    }
+
+    showToast('Menerjemahkan pesan...');
+    try {
+      const q = encodeURIComponent(original);
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${q}&langpair=autodetect|${targetLang}`);
+      const data = await res.json();
+      const translated = data && data.responseData && data.responseData.translatedText;
+      if (translated && translated.toLowerCase() !== original.toLowerCase()) {
+        m.translatedText = translated;
+        saveState();
+        renderMessages();
+        showToast(targetLang === 'en' ? 'Diterjemahkan ke Inggris' : 'Diterjemahkan ke Indonesia');
+        return;
+      }
+    } catch (e) {}
+
+    m.translatedText = targetLang === 'en'
+      ? `[EN] ${original}`
+      : `[ID] ${original}`;
+    saveState();
+    renderMessages();
+    showToast('Terjemahan lokal ditampilkan');
+  }
+
+  let camStream = null;
+  let camFacingMode = 'environment';
+  let camTargetMode = 'chat';
+
+  function isMobileDevice() {
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  }
+
+  async function openCameraCapture() {
+    closeAttachDrawer();
+    if (!activePin && !activeGroupId) return;
+    camTargetMode = 'chat';
+    camFacingMode = 'environment';
+    if (isMobileDevice()) {
+      document.getElementById('cameraInput').click();
+      return;
+    }
+    await startLiveCameraModal('Ambil Foto Kamera');
+  }
+
+  async function openDpCameraCapture() {
+    camTargetMode = 'dp';
+    camFacingMode = 'user';
+    if (isMobileDevice()) {
+      document.getElementById('dpCameraInput').click();
+      return;
+    }
+    await startLiveCameraModal('Ambil Foto Profil (DP)');
+  }
+
+  async function startLiveCameraModal(titleText) {
+    document.getElementById('camModalTitle').innerText = titleText;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
+      return;
+    }
+    try {
+      stopCameraStream();
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: camFacingMode },
+        audio: false
+      });
+      const videoEl = document.getElementById('camVideoPreview');
+      videoEl.srcObject = camStream;
+      document.getElementById('cameraModal').classList.add('open');
+    } catch (err) {
+      document.getElementById(camTargetMode === 'dp' ? 'dpCameraInput' : 'cameraInput').click();
+    }
+  }
+
+  async function switchCameraFacing() {
+    camFacingMode = (camFacingMode === 'environment') ? 'user' : 'environment';
+    await startLiveCameraModal(document.getElementById('camModalTitle').innerText);
+  }
+
+  function stopCameraStream() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+  }
+
+  function closeCameraModal() {
+    stopCameraStream();
+    document.getElementById('cameraModal').classList.remove('open');
+  }
+
+  async function snapCameraPhoto() {
+    const videoEl = document.getElementById('camVideoPreview');
+    if (!videoEl || !videoEl.videoWidth) return;
+    const maxSize = camTargetMode === 'dp' ? 240 : 720;
+    const quality = camTargetMode === 'dp' ? 0.8 : 0.75;
+    let w = videoEl.videoWidth;
+    let h = videoEl.videoHeight;
+    if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+    else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(videoEl, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+    const target = camTargetMode;
+    closeCameraModal();
+
+    if (target === 'dp') {
+      tempDpDataUrl = dataUrl;
+      const prev = document.getElementById('dpPreviewBox');
+      prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
+      showToast('Foto kamera dipasang ke pratinjau DP');
+    } else if (activePin) {
+      await pushMessageObj({
+        text: '📸 Foto Kamera',
+        mediaType: 'image',
+        mediaData: dataUrl,
+        ping: false
+      });
+    }
+  }
+
+  async function handleMediaUpload(event) {
+    closeAttachDrawer();
+    const file = event.target.files[0];
+    if (!file || (!activePin && !activeGroupId)) return;
+    event.target.value = '';
+
+    const isVideo = file.type.startsWith('video/');
+    if (isVideo) {
+      if (file.size > 4.5 * 1024 * 1024) {
+        alert('Ukuran video maksimal 4.5 MB agar cepat terkirim!');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        await pushMessageObj({
+          text: '🎥 Video',
+          mediaType: 'video',
+          mediaData: e.target.result,
+          ping: false
+        });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const compressed = await compressImage(file, 720, 0.72);
+      await pushMessageObj({
+        text: '📷 Foto',
+        mediaType: 'image',
+        mediaData: compressed,
+        ping: false
+      });
+    }
+  }
+
+  function replyToSelectedMessage() {
+    const m = findActiveMessage(popupTargetMsgId);
+    if (!m) return;
+    closeMsgPopup();
+    const senderLabel = m.sender === state.myPin
+      ? state.myName
+      : (m.senderName || (state.contacts.find(c => c.pin === m.sender)?.name) || ('PIN ' + m.sender));
+    activeReplyQuote = {
+      id: m.id,
+      senderName: senderLabel,
+      preview: formatPreviewText(m)
+    };
+    document.getElementById('replyBannerSender').innerText = 'Membalas ' + senderLabel;
+    document.getElementById('replyBannerText').innerText = activeReplyQuote.preview;
+    document.getElementById('replyBanner').classList.add('active');
+    document.getElementById('msgInput').focus();
+  }
+
+  function cancelReplyQuote() {
+    activeReplyQuote = null;
+    const banner = document.getElementById('replyBanner');
+    if (banner) banner.classList.remove('active');
+  }
+
+  async function sendMsg(isPing) {
+    const input = document.getElementById('msgInput');
+    const text = isPing ? 'PING!!!' : input.value.trim();
+    if (!text || (!activePin && !activeGroupId)) return;
+    if (!isPing) {
+      input.value = '';
+      clearMyTypingState();
+    }
+
+    await pushMessageObj({
+      text,
+      mediaType: null,
+      mediaData: null,
+      ping: isPing
+    });
+  }
+
+  async function pushMessageObj({ text, mediaType, mediaData, ping, vnDuration = null, fileName = null, fileSize = null, fileId = null, chunkCount = 0 }) {
+    if (!activePin && !activeGroupId) return;
+    const now = new Date();
+    const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+
+    const msgObj = {
+      id: msgId,
+      sender: state.myPin,
+      senderName: state.myName,
+      senderColor: state.myColor,
+      text,
+      mediaType,
+      mediaData,
+      vnDuration,
+      fileName,
+      fileSize,
+      fileId,
+      chunkCount,
+      replyTo: activeReplyQuote ? { ...activeReplyQuote } : null,
+      time,
+      status: '✓',
+      ping,
+      ts: Date.now()
+    };
+
+    cancelReplyQuote();
+    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
+
+    if (activeGroupId) {
+      if (!state.groupChats[activeGroupId]) state.groupChats[activeGroupId] = [];
+      state.groupChats[activeGroupId].push(msgObj);
+      saveState();
+      renderMessages();
+      if (ping) triggerPingEffect();
+
+      if (base) {
+        await fetch(`${base}/groupRooms/${activeGroupId}/${msgId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(msgObj)
+        });
+      }
+      return;
+    }
+
+    if (!state.chats[activePin]) state.chats[activePin] = [];
+    state.chats[activePin].push(msgObj);
+    saveState();
+    renderMessages();
+
+    if (ping) triggerPingEffect();
+
+    if (activePin === state.myPin) {
+      msgObj.status = 'R';
+      saveState();
+      renderMessages();
+    }
+
+    if (base) {
+      const rKey = roomKey(state.myPin, activePin);
+      await fetch(`${base}/rooms/${rKey}/${msgId}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(msgObj)
+      });
+    } else {
+      setTimeout(() => {
+        const m = (state.chats[activePin] || []).find(x => x.id === msgId);
+        if (m) { m.status = 'D'; saveState(); if (activePin) renderMessages(); }
+      }, 600);
+      setTimeout(() => {
+        const m = (state.chats[activePin] || []).find(x => x.id === msgId);
+        if (m) { m.status = 'R'; saveState(); if (activePin) renderMessages(); }
+      }, 1600);
+    }
+  }
+
+  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+  function openProfileModal() {
+    tempDpDataUrl = state.myDp || '';
+    document.getElementById('modalPinText').innerText = state.myPin;
+    document.getElementById('editNameInput').value = state.myName;
+    document.getElementById('editPmInput').value = state.myPm;
+    const prev = document.getElementById('dpPreviewBox');
+    prev.style.background = state.myColor;
+    prev.innerHTML = renderAvatarInner(tempDpDataUrl, state.myName);
+    document.getElementById('profileModal').classList.add('open');
+  }
+  function openServerModal() {
+    document.getElementById('firebaseUrlInput').value = state.firebaseUrl || '';
+    document.getElementById('serverModal').classList.add('open');
+  }
+  function closeModals() {
+    document.getElementById('addModal').classList.remove('open');
+    document.getElementById('profileModal').classList.remove('open');
+    document.getElementById('serverModal').classList.remove('open');
+    document.getElementById('notifModal').classList.remove('open');
+  }
+
+  async function handleDpSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    tempDpDataUrl = await compressImage(file, 200, 0.78);
+    const prev = document.getElementById('dpPreviewBox');
+    prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
+  }
+
+  function fillAndAddSelfPin() {
+    document.getElementById('newPinInput').value = state.myPin;
+    if (!document.getElementById('newNameInput').value.trim()) {
+      document.getElementById('newNameInput').value = `${state.myName} (PIN Sendiri)`;
+    }
+    addContact();
+  }
+
+  async function addContact() {
+    const pin = document.getElementById('newPinInput').value.trim().toUpperCase();
+    let name = document.getElementById('newNameInput').value.trim();
+    if (pin.length !== 8) {
+      alert('PIN harus 8 karakter!');
+      return;
+    }
+    if (pin === state.myPin) {
+      const selfName = name || `${state.myName} (PIN Sendiri)`;
+      const existingSelf = state.contacts.find(c => c.pin === pin);
+      if (!existingSelf) {
+        state.contacts.unshift({
+          pin,
+          name: selfName,
+          pm: state.myPm || 'Catatan & Simpan Media Pribadi',
+          color: state.myColor,
+          dp: state.myDp || '',
+          online: true,
+          isSelf: true
+        });
+      }
+      saveState();
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('newNameInput').value = '';
+      closeModals();
+      switchTab(1);
+      openChat(pin);
+      showToast('PIN sendiri ditambahkan');
+      return;
+    }
+
+    let pm = 'CCM User';
+    let color = colors[Math.floor(Math.random() * colors.length)];
+    let dp = '';
+
+    const uUrl = getDbUrl(`users/${pin}`);
+    if (uUrl) {
+      try {
+        const res = await fetch(uUrl);
+        const data = await res.json();
+        if (data) {
+          name = data.name || name || ('PIN ' + pin);
+          pm = data.pm || pm;
+          color = data.color || color;
+          dp = data.dp || '';
+        }
+      } catch (e) {}
+    }
+
+    if (!name) name = 'PIN ' + pin;
+
+    const existing = state.contacts.find(c => c.pin === pin);
+    if (!existing) {
+      state.contacts.unshift({ pin, name, pm, color, dp, online: true });
+    }
+    saveState();
+    document.getElementById('newPinInput').value = '';
+    document.getElementById('newNameInput').value = '';
+    closeModals();
+    switchTab(1);
+    openChat(pin);
+  }
+
+  async function saveProfile() {
+    const name = document.getElementById('editNameInput').value.trim();
+    const pm = document.getElementById('editPmInput').value.trim();
+    const dpChanged = (tempDpDataUrl !== null && tempDpDataUrl !== state.myDp);
+
+    if (name) state.myName = name;
+    state.myPm = pm || 'Available';
+    if (tempDpDataUrl !== null) state.myDp = tempDpDataUrl;
+
+    const now = new Date();
+    const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+    const actionDesc = dpChanged
+      ? `mengganti Display Picture (DP) & status: "${state.myPm}"`
+      : `mengubah status: "${state.myPm}"`;
+
+    const upItem = {
+      name: state.myName,
+      text: actionDesc,
+      time: timeStr,
+      color: state.myColor,
+      dp: state.myDp || '',
+      ts: Date.now()
+    };
+
+    const selfContact = state.contacts.find(c => c.pin === state.myPin);
+    if (selfContact) {
+      selfContact.name = `${state.myName} (PIN Sendiri)`;
+      selfContact.pm = state.myPm;
+      selfContact.color = state.myColor;
+      selfContact.dp = state.myDp || '';
+      selfContact.online = true;
+    }
+
+    state.updates.unshift(upItem);
+    saveState();
+    renderHeader();
+    renderTab();
+    closeModals();
+
+    const upUrl = getDbUrl(`updates/up_${Date.now()}`);
+    if (upUrl) {
+      await syncMyProfileToServer();
+      await fetch(upUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(upItem)
+      });
+    }
+  }
+
+  function saveServerConfig() {
+    const url = document.getElementById('firebaseUrlInput').value.trim();
+    state.firebaseUrl = url;
+    saveState();
+    closeModals();
+    startOnlineEngine();
+  }
+
+  function startOnlineEngine() {
+    if (syncInterval) clearInterval(syncInterval);
+    updateConnBanner(false);
+    if (state.firebaseUrl) {
+      syncMyProfileToServer();
+      pollServer();
+      syncInterval = setInterval(() => {
+        syncMyProfileToServer();
+        pollServer();
+        pollIncomingCalls();
+      }, 2500);
+    }
+  }
+
+  renderHeader();
+  renderTab();
+  startOnlineEngine();
+  refreshNotifPermBadge();
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let vnInterval = null;
+  let vnSeconds = 0;
+  let vnDiscardOnStop = false;
+
+  function formatDuration(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function openVnHelpModal(reasonText) {
+    if (reasonText) {
+      document.getElementById('vnHelpReason').innerText = reasonText;
+    }
+    document.getElementById('vnHelpModal').classList.add('open');
+  }
+
+  function closeVnHelpModal() {
+    document.getElementById('vnHelpModal').classList.remove('open');
+  }
+
+  function closeVnHelpAndPickAudio() {
+    closeVnHelpModal();
+    document.getElementById('audioFilePicker').click();
+  }
+
+  async function retryMicrophonePermission() {
+    closeVnHelpModal();
+    await toggleVoiceNote();
+  }
+
+  async function handleAudioFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file || (!activePin && !activeGroupId)) return;
+    event.target.value = '';
+    if (file.size > 4.5 * 1024 * 1024) {
+      showToast('Ukuran file audio maksimal 4.5 MB');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      const approxSec = Math.max(1, Math.round(file.size / 16000));
+      await pushMessageObj({
+        text: `🎤 Voice Note (${formatDuration(approxSec)})`,
+        mediaType: 'audio',
+        mediaData: ev.target.result,
+        ping: false,
+        vnDuration: formatDuration(approxSec)
+      });
+      showToast('File audio terkirim sebagai Voice Note');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function toggleVoiceNote() {
+    if (!activePin && !activeGroupId) return;
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      finishAndSendVoiceNote();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      openVnHelpModal(
+        !window.isSecureContext
+          ? 'Browser memblokir mikrofon karena konteks halaman belum aman (non-HTTPS). Kamu bisa buka lewat HTTPS/localhost atau kirim file audio langsung.'
+          : 'API mikrofon (getUserMedia) tidak tersedia di browser/webview ini. Kamu bisa kirim file audio langsung.'
+      );
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      vnSeconds = 0;
+      vnDiscardOnStop = false;
+      document.getElementById('vnTimer').innerText = '00:00';
+      document.getElementById('vnBar').classList.add('active');
+      document.getElementById('vnBtn').classList.add('recording');
+
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        clearInterval(vnInterval);
+        document.getElementById('vnBar').classList.remove('active');
+        document.getElementById('vnBtn').classList.remove('recording');
+
+        if (vnDiscardOnStop || audioChunks.length === 0) return;
+
+        const mimeType = mediaRecorder.mimeType || 'audio/webm';
+        const blob = new Blob(audioChunks, { type: mimeType });
+        const durationStr = formatDuration(Math.max(1, vnSeconds));
+
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          await pushMessageObj({
+            text: `🎤 Voice Note (${durationStr})`,
+            mediaType: 'audio',
+            mediaData: ev.target.result,
+            ping: false,
+            vnDuration: durationStr
+          });
+        };
+        reader.readAsDataURL(blob);
+      };
+
+      mediaRecorder.start();
+      vnInterval = setInterval(() => {
+        vnSeconds++;
+        const m = String(Math.floor(vnSeconds / 60)).padStart(2, '0');
+        const s = String(vnSeconds % 60).padStart(2, '0');
+        document.getElementById('vnTimer').innerText = `${m}:${s}`;
+        if (vnSeconds >= 60) finishAndSendVoiceNote();
+      }, 1000);
+    } catch (err) {
+      let detail = 'Izin mikrofon ditolak atau tidak tersedia di perangkat/browser ini.';
+      if (err && err.name === 'NotAllowedError') {
+        detail = 'Izin mikrofon ditolak oleh browser atau sistem. Ubah izin Mikrofon ke "Izinkan" lalu coba lagi, atau pilih file audio.';
+      } else if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
+        detail = 'Perangkat mikrofon tidak terdeteksi di HP/browser ini. Kamu bisa melampirkan file audio secara langsung.';
+      } else if (err && err.name === 'NotReadableError') {
+        detail = 'Mikrofon sedang dipakai aplikasi lain atau terkunci sistem. Tutup aplikasi lain yang memakai mic lalu coba lagi.';
+      }
+      openVnHelpModal(detail);
+    }
+  }
+
+  function finishAndSendVoiceNote() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      vnDiscardOnStop = false;
+      mediaRecorder.stop();
+    }
+  }
+
+  function cancelVoiceNote() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      vnDiscardOnStop = true;
+      mediaRecorder.stop();
+    } else {
+      document.getElementById('vnBar').classList.remove('active');
+      document.getElementById('vnBtn').classList.remove('recording');
+    }
+  }
+</script>
+</body>
+</html>
