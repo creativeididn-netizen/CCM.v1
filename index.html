@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.6.2">
+<meta name="app-version" content="3.6.4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -395,6 +395,20 @@
 
   .item-body { flex: 1; min-width: 0; }
 
+  .delete-chat-button {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 4px 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    color: #fda4af;
+    background: rgba(159, 18, 57, 0.14);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .delete-chat-button:hover, .delete-chat-button:focus-visible { background: rgba(159, 18, 57, 0.32); }
+
   .item-top {
     display: flex;
     justify-content: space-between;
@@ -749,6 +763,21 @@
     font-size: 10.5px; color: rgba(255, 255, 255, 0.72); margin-top: 3px;
   }
 
+  .message-options-button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    color: var(--txt-primary);
+    font-size: 16px;
+    line-height: 1;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .message-options-button:hover, .message-options-button:focus-visible { background: rgba(255, 255, 255, 0.16); }
+
   .reply-banner {
     display: none; align-items: center; justify-content: space-between; gap: 10px;
     padding: 8px 14px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
@@ -881,6 +910,10 @@
   .switch-toggle input:checked + .switch-slider { background: var(--accent-blue); }
   .switch-toggle input:checked + .switch-slider::before { transform: translateX(20px); }
 
+  .notif-permission-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .notif-permission-row .perm-status-pill { flex: 1 1 150px; margin: 0; }
+  .notif-permission-row button:disabled { opacity: 0.55; cursor: wait; }
+
   .perm-status-pill {
     display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px;
     border-radius: 999px; margin-bottom: 10px; background: rgba(14, 165, 233, 0.14); color: var(--accent-sky);
@@ -907,7 +940,8 @@
 
   .msg-menu-card {
     background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 20px;
-    padding: 18px; width: 100%; max-width: 330px; box-shadow: var(--shadow-lg);
+    padding: 18px; width: 100%; max-width: 330px; max-height: 100%;
+    overflow-y: auto; overscroll-behavior: contain; box-shadow: var(--shadow-lg);
   }
   .msg-menu-preview {
     background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px;
@@ -921,6 +955,9 @@
   }
   .msg-menu-btn:hover { background: var(--bg-surface-hover); }
   .msg-menu-btn.danger { color: #fda4af; background: rgba(159, 18, 57, 0.25); border-color: rgba(244, 63, 94, 0.3); }
+  .delete-chat-confirm { background: #be123c; }
+  .delete-chat-confirm:active { background: #9f1239; }
+  .delete-chat-confirm:disabled { opacity: 0.55; cursor: wait; }
 
   .translated-box { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.25); font-size: 12.5px; color: #bae6fd; }
   .edited-tag { font-size: 10px; opacity: 0.75; font-style: italic; }
@@ -1065,7 +1102,7 @@
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.6.2 • Mode Lokal</span>
+    <span id="connText">v3.6.4 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1080,7 +1117,7 @@
     <div class="header-actions">
       <button type="button" class="icon-btn" id="installPwaBtn" title="Instal ke Layar Utama" onclick="triggerInstallApp()">📲</button>
       <button type="button" class="icon-btn" title="Broadcast Message" onclick="openBroadcastModal()">📢</button>
-      <button type="button" class="icon-btn" title="Notifikasi & Nada" onclick="openNotifModal()">🔔</button>
+      <button type="button" class="icon-btn" title="Notifikasi & Nada" aria-label="Pengaturan notifikasi" onclick="openNotifModal()">🔔</button>
       <button type="button" class="icon-btn add-pin-btn" onclick="openAddModal()">+ PIN</button>
     </div>
   </div>
@@ -1128,7 +1165,7 @@
       <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
         <button type="button" class="btn-call" id="btnVoiceCallHeader" title="Telepon Suara" onclick="startVoiceCall(false)">📞</button>
         <button type="button" class="btn-call" id="btnVideoCallHeader" style="background:#0284c7;" title="Video Call" onclick="startVoiceCall(true)">📹</button>
-        <button type="button" class="icon-btn" title="Opsi Obrolan" onclick="openChatRoomOptions()">⋮</button>
+        <button type="button" class="icon-btn" title="Opsi Obrolan" aria-label="Opsi Obrolan" onclick="openChatRoomOptions()">⋮</button>
       </div>
     </div>
 
@@ -1274,14 +1311,17 @@
   <div class="modal" id="notifModal">
     <div class="modal-card">
       <h3>Notifikasi & Nada Dering</h3>
-      <div class="perm-status-pill" id="notifPermBadge">Izin Browser: Mengecek...</div>
+      <div class="notif-permission-row">
+        <div class="perm-status-pill" id="notifPermBadge" role="status">Memeriksa izin notifikasi…</div>
+        <button type="button" class="icon-btn" id="testSystemBanner" onclick="testNotification()">Tes Banner HP</button>
+      </div>
 
       <div class="setting-row">
         <div class="setting-info">
-          <div class="setting-title">Notifikasi Sistem HP/Browser</div>
-          <div class="setting-desc">Pop-up pemberitahuan saat ada pesan baru.</div>
+          <div class="setting-title">Banner di Atas Layar HP</div>
+          <div class="setting-desc">Tampilkan pesan baru lewat notifikasi sistem.</div>
         </div>
-        <label class="switch-toggle"><input type="checkbox" id="optBrowserNotif"><span class="switch-slider"></span></label>
+        <label class="switch-toggle"><input type="checkbox" id="optBrowserNotif" aria-label="Banner di atas layar HP"><span class="switch-slider"></span></label>
       </div>
 
       <div class="setting-row">
@@ -1333,12 +1373,9 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
-        <button type="button" class="icon-btn" onclick="testNotification()">Tes Notif</button>
-        <div class="modal-actions" style="margin-top:0;">
-          <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Batal</button>
-          <button type="button" class="btn-send" onclick="saveNotifSettings()">Simpan</button>
-        </div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" style="color:var(--txt-sub)" onclick="closeModals()">Batal</button>
+        <button type="button" class="btn-send" onclick="saveNotifSettings()">Simpan</button>
       </div>
     </div>
   </div>
@@ -1386,7 +1423,7 @@
     </div>
   </div>
 
-  <div class="msg-menu-popup" id="msgActionPopup" onclick="if(event.target===this) closeMsgPopup()">
+  <div class="msg-menu-popup" id="msgActionPopup" role="dialog" aria-modal="true" aria-label="Opsi Pesan" onclick="if(event.target===this) closeMsgPopup()">
     <div class="msg-menu-card">
       <h3>Opsi Pesan</h3>
       <div class="msg-menu-preview" id="msgPopupPreview"></div>
@@ -1427,6 +1464,17 @@
       <div class="msg-menu-actions" id="chatOptButtons"></div>
       <div class="modal-actions" style="margin-top:12px;">
         <button type="button" class="icon-btn" style="color:var(--txt-sub);" onclick="closeChatOptionsModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="deleteChatModal" role="dialog" aria-modal="true" aria-labelledby="deleteChatTitle">
+    <div class="modal-card">
+      <h3 id="deleteChatTitle">Hapus Chat?</h3>
+      <p id="deleteChatDetail"></p>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" onclick="closeDeleteChatDialog()">Batal</button>
+        <button type="button" class="btn-send delete-chat-confirm" id="deleteChatConfirm" onclick="confirmDeleteChat()">Hapus Chat</button>
       </div>
     </div>
   </div>
@@ -1500,7 +1548,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.6.2';
+  const APP_VERSION = '3.6.4';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1545,6 +1593,7 @@
   if (!state.wallpapers || typeof state.wallpapers !== 'object') state.wallpapers = {};
   if (!state.hiddenMessages || typeof state.hiddenMessages !== 'object' || Array.isArray(state.hiddenMessages)) state.hiddenMessages = {};
   if (!state.readMessages || typeof state.readMessages !== 'object' || Array.isArray(state.readMessages)) state.readMessages = {};
+  if (!state.clearedBefore || typeof state.clearedBefore !== 'object' || Array.isArray(state.clearedBefore)) state.clearedBefore = {};
   for (const messages of [...Object.values(state.chats), ...Object.values(state.groupChats)]) {
     if (!Array.isArray(messages)) continue;
     for (const message of messages) {
@@ -1578,6 +1627,10 @@
   let pollRequested = false;
   const pendingMessageWrites = new Map();
   const deletingMessages = new Set();
+  const deletionStoragePrefix = 'ccm_deletions_v1:' + encodeURIComponent(state.myPin) + ':';
+  const chatDeletions = new Map();
+  let deleteChatTarget = null;
+  let deletingChat = false;
   let incomingNoticeRoom = null;
   let incomingNoticeTimer = null;
   let notificationWorker = null;
@@ -1600,7 +1653,12 @@
   }
 
   function saveState() {
-    try { localStorage.setItem('ccm_multi_v2', JSON.stringify(state)); } catch (e) {}
+    try {
+      localStorage.setItem('ccm_multi_v2', JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function escapeHtmlAttr(str) {
@@ -1631,9 +1689,12 @@
     return groupId ? 'grp_' + groupId : 'dm_' + pin;
   }
 
+  function chatDbPath(pin, groupId) {
+    return groupId ? 'groupRooms/' + groupId : 'rooms/' + roomKey(state.myPin, pin);
+  }
+
   function getMessageDbUrl(pin, groupId, msgId) {
-    const room = groupId ? 'groupRooms/' + groupId : 'rooms/' + roomKey(state.myPin, pin);
-    return getDbUrl(room + '/' + msgId);
+    return getDbUrl(chatDbPath(pin, groupId) + '/' + msgId);
   }
 
   async function writeMessageToServer(url, method, data) {
@@ -1816,6 +1877,12 @@
     subEl.innerHTML = '<div class="chat-sub-track">' + unitHtml + unitHtml + '</div>';
   }
 
+  function deleteChatListButton(pin, groupId) {
+    return '<button type="button" class="delete-chat-button" data-pin="' + escapeHtmlAttr(pin) +
+      '" data-group-id="' + escapeHtmlAttr(groupId) + '" title="Hapus Chat" aria-label="Hapus Chat" ' +
+      'onclick="event.stopPropagation(); openDeleteChatDialog(this.dataset.pin || null, this.dataset.groupId || null)">Hapus</button>';
+  }
+
   function renderTab() {
     updateNavBadges();
     const container = document.getElementById('tabContent');
@@ -1846,6 +1913,7 @@
             '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(c.name) + '</span><span class="item-time">' + last.time + '</span></div>' +
             '<div class="item-sub">' + (isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : '<span class="preview-snippet ' + (last.ping ? 'is-ping' : '') + '">' + escapeHtmlAttr(formatPreviewText(last)) + '</span>') + stBadge + '</div>' +
           '</div>' +
+          deleteChatListButton(c.pin, null) +
         '</div>';
       }).join('');
     } else if (currentTab === 1) {
@@ -1888,6 +1956,7 @@
             '<div class="item-top"><span class="item-title">' + escapeHtmlAttr(g.name) + '</span><span class="item-time">' + timeStr + '</span></div>' +
             '<div class="item-sub"><span class="preview-snippet">' + escapeHtmlAttr(preview) + '</span><span class="status-badge">' + (g.members || []).length + ' PIN</span></div>' +
           '</div>' +
+          (last ? deleteChatListButton(null, g.id) : '') +
         '</div>';
       }).join('');
     } else {
@@ -2069,6 +2138,7 @@
 
     const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 90;
     lastRenderedChatSignature = sig;
+    const deletion = getChatDeletion(activePin, activeGroupId);
 
     box.innerHTML = msgs.map(m => {
       const isMe = m.sender === state.myPin;
@@ -2078,9 +2148,12 @@
         ? '<div class="group-sender-tag" style="color:' + (m.senderColor || '#38bdf8') + '">' + escapeHtmlAttr(m.senderName || ('PIN ' + m.sender)) + '</div>'
         : '';
       const bcTagHtml = m.isBroadcast ? '<div class="broadcast-tag">📢 BROADCAST</div>' : '';
-      const quoteHtml = m.replyTo
-        ? '<div class="quote-block" onclick="event.stopPropagation(); jumpToQuotedMessage(\'' + m.replyTo.id + '\')"><div class="quote-sender">' + escapeHtmlAttr(m.replyTo.senderName) + '</div><div class="quote-text">' + escapeHtmlAttr(m.replyTo.preview) + '</div></div>'
-        : '';
+      let quoteHtml = '';
+      if (m.replyTo) {
+        quoteHtml = isDeletedFromChat(m.replyTo, deletion)
+          ? '<div class="quote-block"><div class="quote-text">Pesan dihapus</div></div>'
+          : '<div class="quote-block" onclick="event.stopPropagation(); jumpToQuotedMessage(\'' + m.replyTo.id + '\')"><div class="quote-sender">' + escapeHtmlAttr(m.replyTo.senderName) + '</div><div class="quote-text">' + escapeHtmlAttr(m.replyTo.preview) + '</div></div>';
+      }
 
       let bodyHtml = '';
       if (m.mediaType === 'sharelok') {
@@ -2111,9 +2184,11 @@
         bodyHtml = '<div class="' + (m.ping ? 'ping-label' : '') + '">' + escapeHtmlAttr(m.text) + '</div>';
       }
       const trHtml = m.translatedText ? '<div class="translated-box">🌐 ' + escapeHtmlAttr(m.translatedText) + '</div>' : '';
+      const options = '<button type="button" class="message-options-button" title="Opsi pesan" aria-label="Opsi pesan" ' +
+        'data-message-id="' + escapeHtmlAttr(m.id) + '" onclick="event.stopPropagation(); openMessagePopup(this.dataset.messageId)">⋮</button>';
       return '<div id="msg_dom_' + m.id + '" class="bubble ' + (isMe ? 'me' : 'them') + ' ' + (m.ping ? 'ping' : '') + '" onclick="openMessagePopup(\'' + m.id + '\')">' +
         senderTagHtml + bcTagHtml + quoteHtml + bodyHtml + trHtml +
-        '<div class="msg-meta">' + editedHtml + '<span>' + m.time + '</span>' + stHtml + '</div>' +
+        '<div class="msg-meta">' + editedHtml + '<span>' + m.time + '</span>' + stHtml + options + '</div>' +
       '</div>';
     }).join('');
 
@@ -2359,7 +2434,7 @@
         liveActive: true,
         updatedAt: tNow
       });
-      if (!created || (state.hiddenMessages[chatRoomId(targetPin, targetGroup)] || []).includes(created.id)) return;
+      if (!created || isDeletedFromChat(created, getChatDeletion(targetPin, targetGroup))) return;
 
       liveShareSession = { pin: targetPin, groupId: targetGroup, msgId: created.id, lastTime: tNow };
       refreshLiveShareBanner();
@@ -2407,13 +2482,18 @@
   function openMessagePopup(msgId) {
     const m = findActiveMessage(msgId);
     if (!m) return;
+    document.getElementById('msgInput')?.blur();
     popupTargetMsgId = msgId;
     const isMe = m.sender === state.myPin;
     document.getElementById('msgPopupPreview').innerText = formatPreviewText(m);
     const canEditText = isMe && !m.mediaType && !m.ping;
     const canTranslate = !m.mediaType && !m.ping && (m.text || '').trim().length > 0;
 
-    let btnsHtml = '<button type="button" class="msg-menu-btn" onclick="replyToSelectedMessage()"><span>↩️ Balas Pesan (Reply)</span><span>→</span></button>';
+    let btnsHtml = '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus untuk saya</span><span>→</span></button>';
+    if (isMe && state.firebaseUrl) {
+      btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage(true)"><span>🗑️ Hapus untuk semua</span><span>→</span></button>';
+    }
+    btnsHtml += '<button type="button" class="msg-menu-btn" onclick="replyToSelectedMessage()"><span>↩️ Balas Pesan (Reply)</span><span>→</span></button>';
     if (!m.mediaType && (m.text || '').trim().length > 0) {
       btnsHtml += '<button type="button" class="msg-menu-btn" onclick="copySelectedMessage()"><span>📋 Salin Teks</span><span>→</span></button>';
     }
@@ -2424,10 +2504,6 @@
       btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openEditMsgModal()"><span>✏️ Edit Pesan</span><span>→</span></button>';
     }
     btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openMsgInfoModal()"><span>ℹ️ Info Pesan</span><span>→</span></button>';
-    btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus untuk saya</span><span>→</span></button>';
-    if (isMe && state.firebaseUrl) {
-      btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage(true)"><span>🗑️ Hapus untuk semua</span><span>→</span></button>';
-    }
 
     document.getElementById('msgPopupButtons').innerHTML = btnsHtml;
     document.getElementById('msgActionPopup').classList.add('open');
@@ -2472,23 +2548,98 @@
     showToast('Pesan diperbarui');
   }
 
-  function hideRoomMessages(pin, groupId, ids) {
-    if (!ids.length) return;
+  function getChatDeletion(pin, groupId) {
     const room = chatRoomId(pin, groupId);
-    const hidden = new Set(state.hiddenMessages[room] || []);
-    for (const id of ids) hidden.add(id);
-    state.hiddenMessages[room] = [...hidden];
+    if (!chatDeletions.has(room)) {
+      const previous = state.hiddenMessages[room];
+      chatDeletions.set(room, {
+        before: Number(state.clearedBefore[room]) || 0,
+        ids: new Set(Array.isArray(previous) ? previous : []),
+        revision: 0
+      });
+    }
+    return chatDeletions.get(room);
+  }
 
+  function isDeletedFromChat(message, deletion) {
+    if (message.deleted === true || deletion.ids.has(message.id)) return true;
+    if (!deletion.before) return false;
+    const time = Number(message.ts) || Number(/^(?:msg|bc)_(\d+)_/.exec(message.id)?.[1]) || 0;
+    return time <= deletion.before;
+  }
+
+  function applyChatDeletion(change) {
+    const deletion = getChatDeletion(change.pin, change.groupId);
+    deletion.before = Math.max(deletion.before, Number(change.before) || 0);
+    for (const id of change.ids) deletion.ids.add(id);
+    if (change.whole) deletion.revision++;
+  }
+
+  function purgeDeletedMessages(pin, groupId) {
     const chats = groupId ? state.groupChats : state.chats;
     const id = groupId || pin;
-    chats[id] = (chats[id] || []).filter(m => !hidden.has(m.id));
-    saveState();
+    const deletion = getChatDeletion(pin, groupId);
+    const messages = chats[id] || [];
+    if (messages.length) chats[id] = messages.filter(m => !isDeletedFromChat(m, deletion));
+  }
+
+  function refreshDeletedChat(pin, groupId) {
     if (activePin === pin && activeGroupId === groupId) {
-      if (activeReplyQuote && hidden.has(activeReplyQuote.id)) cancelReplyQuote();
+      const deletion = getChatDeletion(pin, groupId);
+      if (activeReplyQuote && isDeletedFromChat(activeReplyQuote, deletion)) cancelReplyQuote();
       renderMessages(true);
+    }
+    if (incomingNoticeRoom?.pin === pin && incomingNoticeRoom?.groupId === groupId) {
+      const deletion = getChatDeletion(pin, groupId);
+      if (isDeletedFromChat(incomingNoticeRoom.message, deletion)) dismissIncomingNotice();
     }
     if (activePin || activeGroupId) updateNavBadges();
     else renderTab();
+  }
+
+  function persistChatDeletion(pin, groupId, ids, before = 0, whole = false) {
+    const room = chatRoomId(pin, groupId);
+    const deletion = getChatDeletion(pin, groupId);
+    const newIds = [...new Set(ids)].filter(id => !deletion.ids.has(id));
+    const change = { pin, groupId, ids: newIds, before, whole };
+    const changed = whole || newIds.length || before > deletion.before;
+    applyChatDeletion(change);
+
+    state.hiddenMessages[room] = [...deletion.ids];
+    if (deletion.before) state.clearedBefore[room] = deletion.before;
+    purgeDeletedMessages(pin, groupId);
+    const cacheSaved = saveState();
+    if (!changed) return true;
+
+    try {
+      // Independent records survive writes to the chat cache and overlapping deletions in other tabs.
+      const key = deletionStoragePrefix + Date.now() + ':' + Math.random().toString(36).slice(2);
+      localStorage.setItem(key, JSON.stringify(change));
+      return true;
+    } catch (e) {
+      return cacheSaved;
+    }
+  }
+
+  function readChatDeletion(raw) {
+    try {
+      const change = JSON.parse(raw);
+      if ((change?.pin || change?.groupId) && Array.isArray(change.ids)) return change;
+    } catch (e) {}
+    return null;
+  }
+
+  function restoreChatDeletions() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key?.startsWith(deletionStoragePrefix)) continue;
+        const change = readChatDeletion(localStorage.getItem(key));
+        if (change) applyChatDeletion(change);
+      }
+    } catch (e) {}
+    for (const pin of Object.keys(state.chats)) purgeDeletedMessages(pin, null);
+    for (const groupId of Object.keys(state.groupChats)) purgeDeletedMessages(null, groupId);
   }
 
   async function deleteSelectedMessage(forEveryone = false) {
@@ -2518,11 +2669,13 @@
     if (liveShareSession?.msgId === m.id && liveShareSession.pin === pin && liveShareSession.groupId === groupId && !forEveryone) {
       stopSharelive(true);
     }
-    hideRoomMessages(pin, groupId, [m.id]);
+    const saved = persistChatDeletion(pin, groupId, [m.id]);
+    refreshDeletedChat(pin, groupId);
     if (liveShareSession?.msgId === m.id && liveShareSession.pin === pin && liveShareSession.groupId === groupId) {
       stopSharelive(true);
     }
-    showToast(forEveryone ? 'Pesan dihapus untuk semua' : 'Pesan dihapus untuk saya');
+    if (!saved && !forEveryone) showToast('Penghapusan hanya berlaku untuk sesi ini. Penyimpanan browser tidak tersedia.');
+    else showToast(forEveryone ? 'Pesan dihapus untuk semua' : 'Pesan dihapus untuk saya');
   }
 
   function openMsgInfoModal() {
@@ -2849,38 +3002,40 @@
   }
 
   async function syncRoomMessages(pin, groupId) {
-    const roomPath = groupId ? 'groupRooms/' + groupId : 'rooms/' + roomKey(state.myPin, pin);
+    const roomPath = chatDbPath(pin, groupId);
     const url = getDbUrl(roomPath);
     if (!url) return;
-    const res = await fetch(url);
+    const deletion = getChatDeletion(pin, groupId);
+    const revision = deletion.revision;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
     if (!data || getDbUrl(roomPath) !== url) return;
+    if (revision !== deletion.revision) {
+      pollRequested = true;
+      return;
+    }
 
-    const room = chatRoomId(pin, groupId);
     const chats = groupId ? state.groupChats : state.chats;
     const id = groupId || pin;
-    const hidden = new Set(state.hiddenMessages[room] || []);
+    const messages = Object.entries(data).filter(([key, m]) => m && key === m.id);
+    const deletedIds = messages.filter(([key, m]) => m.deleted === true && !deletion.ids.has(key)).map(([key]) => key);
+    if (deletedIds.length) persistChatDeletion(pin, groupId, deletedIds);
+
     const cached = new Map((chats[id] || []).map(m => [m.id, m]));
     const incoming = [];
     const read = new Set(state.readMessages[pin] || []);
-    const messages = Object.entries(data).filter(([key, m]) => m && key === m.id);
-
     for (const [, m] of messages) {
-      if (m.deleted === true) {
-        hidden.add(m.id);
-        continue;
-      }
+      if (isDeletedFromChat(m, deletion)) continue;
       const peer = groupId ? m.sender !== state.myPin : m.sender === pin && pin !== state.myPin;
-      if (!hidden.has(m.id) && !cached.has(m.id) && peer && getMessageStatus(m) !== 'R' && !read.has(m.id)) {
+      if (!cached.has(m.id) && peer && getMessageStatus(m) !== 'R' && !read.has(m.id)) {
         incoming.push(m);
       }
       cached.set(m.id, m);
     }
-    if (hidden.size) state.hiddenMessages[room] = [...hidden];
-    chats[id] = [...cached.values()].filter(m => !hidden.has(m.id)).sort((a, b) => a.ts - b.ts);
+    chats[id] = [...cached.values()].filter(m => !isDeletedFromChat(m, deletion)).sort((a, b) => a.ts - b.ts);
+    if (deletedIds.length) refreshDeletedChat(pin, groupId);
     if (activePin === pin && activeGroupId === groupId) {
-      if (activeReplyQuote && hidden.has(activeReplyQuote.id)) cancelReplyQuote();
       renderMessages(false);
       markActiveChatRead();
     }
@@ -3006,45 +3161,95 @@
     openNotificationRoom(room);
   }
 
+  function systemNotificationPermission() {
+    if (!window.isSecureContext) return 'insecure';
+    return 'Notification' in window ? Notification.permission : 'unsupported';
+  }
+
+  async function requestSystemNotificationPermission() {
+    if (systemNotificationPermission() === 'default') {
+      try { await Notification.requestPermission(); } catch (e) {}
+    }
+    return systemNotificationPermission();
+  }
+
   function getNotificationWorker() {
     if (!window.isSecureContext || !('serviceWorker' in navigator)) return Promise.resolve(null);
-    if (!notificationWorker) {
-      notificationWorker = navigator.serviceWorker.register('./ccm-notifications-sw.js', { scope: './ccm-notifications/' })
-        .then(async registration => {
-          const worker = registration.installing || registration.waiting;
-          if (!registration.active && worker) {
-            await new Promise(resolve => {
-              function settled() {
-                if (worker.state !== 'activated' && worker.state !== 'redundant') return;
-                worker.removeEventListener('statechange', settled);
-                resolve();
-              }
-              worker.addEventListener('statechange', settled);
-              settled();
-            });
-          }
-          return registration;
-        })
-        .catch(() => null);
-    }
+    if (notificationWorker) return notificationWorker;
+
+    notificationWorker = new Promise(resolve => {
+      let registration;
+      let candidate;
+      let finished = false;
+      const timeout = setTimeout(() => finish(null), 3500);
+
+      function finish(ready) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        candidate?.removeEventListener('statechange', checkState);
+        resolve(ready);
+      }
+
+      function checkState() {
+        if (registration.active) finish(registration);
+        else if (candidate.state === 'redundant') finish(null);
+      }
+
+      Promise.resolve().then(() =>
+        navigator.serviceWorker.register('./ccm-notifications-sw.js', { scope: './ccm-notifications/' })
+      ).then(reg => {
+        if (finished) return;
+        registration = reg;
+        candidate = reg.installing || reg.waiting;
+        if (reg.active || !candidate) {
+          finish(reg.active ? reg : null);
+          return;
+        }
+        candidate.addEventListener('statechange', checkState);
+        checkState();
+      }).catch(() => finish(null));
+    }).then(registration => {
+      if (!registration) notificationWorker = null;
+      return registration;
+    });
     return notificationWorker;
   }
 
-  async function showSystemNotification(title, body, room) {
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  function canAlertForRoom(room) {
+    if (!room) return true;
+    const deleted = isDeletedFromChat(room.message, getChatDeletion(room.pin, room.groupId));
+    return !deleted && (document.hidden || room.pin !== activePin || room.groupId !== activeGroupId);
+  }
+
+  async function showSystemNotification(title, body, room, { sound = state.notifSettings.sound, ping = false } = {}) {
+    if (systemNotificationPermission() !== 'granted' || !canAlertForRoom(room)) return false;
     const options = {
       body,
       tag: room ? 'ccm-' + chatRoomId(room.pin, room.groupId) : 'ccm-test',
-      silent: !state.notifSettings.sound,
+      renotify: true,
+      silent: !sound,
       data: room
     };
+    if (sound && ping && state.notifSettings.pingVibrate) options.vibrate = [200, 120, 200];
+    if (Number.isFinite(room?.message.ts)) options.timestamp = room.message.ts;
+
     const worker = await getNotificationWorker();
+    if (systemNotificationPermission() !== 'granted' || !canAlertForRoom(room)) return false;
     if (worker?.active) {
+      if (room && typeof worker.getNotifications === 'function') {
+        try {
+          const current = await worker.getNotifications({ tag: options.tag });
+          if (current.some(notice => notice.data?.message?.id === room.message.id)) return true;
+        } catch (e) {}
+      }
+      if (!canAlertForRoom(room)) return false;
       try {
         await worker.showNotification(title, options);
-        return;
+        return true;
       } catch (e) {}
     }
+    if (!canAlertForRoom(room)) return false;
     try {
       const notice = new Notification(title, options);
       notice.onclick = () => {
@@ -3052,23 +3257,27 @@
         window.focus();
         openNotificationRoom(room);
       };
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
-  function notifyIncoming(pin, groupId, messages) {
-    const room = { pin, groupId };
+  async function notifyIncoming(pin, groupId, messages) {
     const last = messages.reduce((latest, message) => message.ts >= latest.ts ? message : latest);
+    const room = { pin, groupId, message: { id: last.id, ts: last.ts } };
     const name = groupId ? state.groups.find(g => g.id === groupId)?.name : state.contacts.find(c => c.pin === pin)?.name;
     const title = name || last.senderName || 'CCM Pulse';
     const fallback = messages.length === 1 ? 'Pesan baru' : messages.length + ' pesan baru';
     const body = state.notifSettings.showPreview ? (formatPreviewText(last) || fallback) : fallback;
-    if (document.hidden) {
-      if (state.notifSettings.browserNotif) showSystemNotification(title, body, room);
-      return;
+
+    if (state.notifSettings.browserNotif && canAlertForRoom(room)) {
+      if (await showSystemNotification(title, body, room, { ping: last.ping })) return;
     }
+    if (document.hidden || isDeletedFromChat(room.message, getChatDeletion(pin, groupId))) return;
     if (last.ping) triggerPingEffect();
     playMessageTone(state.notifSettings.msgTone, last.ping);
-    if (pin !== activePin || groupId !== activeGroupId) showIncomingNotice(title, body, room);
+    if (canAlertForRoom(room)) showIncomingNotice(title, body, room);
   }
 
   function openNotificationLink() {
@@ -3082,14 +3291,20 @@
     openNotificationRoom({ pin, groupId });
   }
 
-  function refreshNotifPermBadge() {
+  function setNotificationStatus(text) {
     const badge = document.getElementById('notifPermBadge');
-    if (!badge) return;
-    if (!('Notification' in window)) { badge.innerText = 'Izin Browser: Tidak Didukung'; return; }
-    const p = Notification.permission;
-    if (p === 'granted') badge.innerText = 'Izin Browser: Diizinkan (Aktif)';
-    else if (p === 'denied') badge.innerText = 'Izin Browser: Diblokir di Browser';
-    else badge.innerText = 'Izin Browser: Belum Diminta';
+    if (badge) badge.innerText = text;
+  }
+
+  function refreshNotifPermBadge() {
+    const messages = {
+      granted: 'Izin notifikasi HP aktif',
+      denied: 'Izin diblokir. Ubah di pengaturan notifikasi browser.',
+      default: 'Ketuk Tes Banner HP untuk meminta izin.',
+      insecure: 'Buka alamat GitHub Pages dengan HTTPS.',
+      unsupported: 'Banner sistem belum tersedia di browser ini.'
+    };
+    setNotificationStatus(messages[systemNotificationPermission()]);
   }
 
   function openNotifModal() {
@@ -3106,9 +3321,7 @@
 
   async function saveNotifSettings() {
     const wantBrowserNotif = document.getElementById('optBrowserNotif').checked;
-    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'default') {
-      try { await Notification.requestPermission(); } catch (e) {}
-    }
+    if (wantBrowserNotif) await requestSystemNotificationPermission();
     state.notifSettings = {
       browserNotif: wantBrowserNotif,
       sound: document.getElementById('optNotifSound').checked,
@@ -3118,7 +3331,7 @@
       ringTone: document.getElementById('optRingTone').value
     };
     saveState();
-    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'granted') getNotificationWorker();
+    if (wantBrowserNotif && systemNotificationPermission() === 'granted') getNotificationWorker();
     refreshNotifPermBadge();
     closeModals();
     showToast('Pengaturan notifikasi disimpan');
@@ -3147,15 +3360,27 @@
   }
 
   async function testNotification() {
-    const useSystem = document.getElementById('optBrowserNotif').checked;
-    if (useSystem && ('Notification' in window) && Notification.permission === 'default') {
-      try { await Notification.requestPermission(); } catch (e) {}
-      refreshNotifPermBadge();
+    if (!document.getElementById('optBrowserNotif').checked) {
+      setNotificationStatus('Aktifkan Banner di Atas Layar HP untuk mengetes.');
+      return;
     }
-    playMessageTone('ping_alert', true);
-    if (state.notifSettings.pingVibrate) triggerPingEffect();
-    showIncomingNotice('CCM Pulse', 'Contoh notifikasi pesan masuk.', null);
-    if (useSystem) await showSystemNotification('CCM Pulse', 'Contoh notifikasi pesan masuk.', null);
+    const button = document.getElementById('testSystemBanner');
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      const permission = await requestSystemNotificationPermission();
+      if (permission !== 'granted') {
+        refreshNotifPermBadge();
+        return;
+      }
+      const sound = document.getElementById('optNotifSound').checked;
+      const sent = await showSystemNotification('CCM Pulse', 'Tes banner pesan masuk dari CCM Pulse.', null, { sound });
+      setNotificationStatus(sent
+        ? 'Tes dikirim. Cek banner di atas layar atau panel notifikasi HP.'
+        : 'Tes banner gagal. Periksa izin notifikasi dan coba lagi.');
+    } finally {
+      button.disabled = false;
+    }
   }
 
   function openCreateGroupModal() {
@@ -3248,9 +3473,9 @@
     document.getElementById('chatOptTitle').innerText = 'Opsi Obrolan';
     document.getElementById('chatOptSubtitle').innerText = 'Kelola wallpaper atau riwayat chat.';
     document.getElementById('chatOptButtons').innerHTML =
+      '<button type="button" class="msg-menu-btn danger" onclick="openDeleteChatDialog()"><span>🗑️ Hapus Chat</span><span>→</span></button>' +
       '<button type="button" class="msg-menu-btn" onclick="document.getElementById(\'wallpaperPicker\').click()"><span>🎨 Custom Wallpaper Chat</span><span>→</span></button>' +
-      '<button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()"><span>🔄 Reset Wallpaper</span><span>→</span></button>' +
-      '<button type="button" class="msg-menu-btn danger" onclick="clearCurrentChatHistory()"><span>🧹 Bersihkan Riwayat Chat</span><span>→</span></button>';
+      '<button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()"><span>🔄 Reset Wallpaper</span><span>→</span></button>';
     document.getElementById('chatOptionsModal').classList.add('open');
   }
 
@@ -3278,11 +3503,69 @@
     closeChatOptionsModal();
   }
 
-  function clearCurrentChatHistory() {
-    if (!activePin && !activeGroupId) return;
-    hideRoomMessages(activePin, activeGroupId, getCurrentMessageList().map(m => m.id));
+  function openDeleteChatDialog(pin = activePin, groupId = activeGroupId) {
+    if (deletingChat || (!pin && !groupId)) return;
+    const contact = groupId ? state.groups.find(g => g.id === groupId) : state.contacts.find(c => c.pin === pin);
+    if (!contact) return;
+    document.getElementById('msgInput')?.blur();
+    deleteChatTarget = { pin, groupId };
+    document.getElementById('deleteChatTitle').textContent = groupId ? 'Hapus Chat Grup?' : 'Hapus Chat?';
+    document.getElementById('deleteChatDetail').textContent =
+      'Seluruh riwayat dengan ' + contact.name + ' akan dihapus dari perangkat ini. Pesan baru tetap bisa masuk.';
     closeChatOptionsModal();
-    showToast('Riwayat dibersihkan');
+    document.getElementById('deleteChatModal').classList.add('open');
+  }
+
+  function closeDeleteChatDialog() {
+    if (deletingChat) return;
+    deleteChatTarget = null;
+    document.getElementById('deleteChatModal').classList.remove('open');
+  }
+
+  async function snapshotChatMessageIds(pin, groupId) {
+    const url = getDbUrl(chatDbPath(pin, groupId));
+    if (!url || !navigator.onLine) return null;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    try {
+      const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+      if (!res.ok || getDbUrl(chatDbPath(pin, groupId)) !== url) return null;
+      const messages = await res.json();
+      return Object.keys(messages || {});
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function confirmDeleteChat() {
+    if (!deleteChatTarget || deletingChat) return;
+    const { pin, groupId } = deleteChatTarget;
+    const started = Date.now();
+    const chats = groupId ? state.groupChats : state.chats;
+    const id = groupId || pin;
+    const cachedIds = (chats[id] || []).map(m => m.id);
+    const button = document.getElementById('deleteChatConfirm');
+    deletingChat = true;
+    button.disabled = true;
+    button.textContent = 'Menghapus…';
+
+    let saved;
+    try {
+      const serverIds = await snapshotChatMessageIds(pin, groupId);
+      if (liveShareSession?.pin === pin && liveShareSession?.groupId === groupId) stopSharelive(true);
+      saved = persistChatDeletion(pin, groupId, [...cachedIds, ...(serverIds || [])], serverIds ? 0 : started, true);
+      refreshDeletedChat(pin, groupId);
+    } finally {
+      deletingChat = false;
+      button.disabled = false;
+      button.textContent = 'Hapus Chat';
+      closeDeleteChatDialog();
+    }
+
+    if (pin === activePin && groupId === activeGroupId) closeChat();
+    showToast(saved ? 'Chat dihapus dari perangkat ini' : 'Penghapusan hanya berlaku untuk sesi ini. Penyimpanan browser tidak tersedia.');
   }
 
   function startVoiceCall(isVideo = false) {
@@ -3451,6 +3734,15 @@
     if (state.firebaseUrl) pollServer();
   });
 
+  window.addEventListener('storage', event => {
+    if (!event.key?.startsWith(deletionStoragePrefix)) return;
+    const change = readChatDeletion(event.newValue);
+    if (!change) return;
+    applyChatDeletion(change);
+    purgeDeletedMessages(change.pin, change.groupId);
+    refreshDeletedChat(change.pin, change.groupId);
+  });
+
   window.addEventListener('popstate', () => {
     if (skipNextPopState) return;
 
@@ -3510,7 +3802,7 @@
     openEditMsgModal, openMsgInfoModal, deleteSelectedMessage,
     closeEditMsgModal, saveEditedMessage, closeMsgInfoModal,
     openGroupInfoModal, handleWallpaperSelect, resetCurrentChatWallpaper,
-    clearCurrentChatHistory, closeChatOptionsModal,
+    closeChatOptionsModal, openDeleteChatDialog, closeDeleteChatDialog, confirmDeleteChat,
     sendSharelok, openShareliveModal, closeShareliveModal, confirmStartSharelive, stopSharelive
   });
 
@@ -3542,10 +3834,12 @@
     syncViewportLayout();
   })();
 
+  restoreChatDeletions();
   try { renderHeader(); } catch (e) {}
   try { renderTab(); } catch (e) {}
   try { startOnlineEngine(); } catch (e) {}
   try { refreshNotifPermBadge(); } catch (e) {}
+  if (state.notifSettings.browserNotif && systemNotificationPermission() === 'granted') getNotificationWorker();
   try { openNotificationLink(); } catch (e) {}
 })();
 </script>
