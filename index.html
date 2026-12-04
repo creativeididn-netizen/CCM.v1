@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.6">
+<meta name="app-version" content="3.6.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1006,7 +1006,7 @@
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.6 • Mode Lokal</span>
+    <span id="connText">v3.6.1 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1441,7 +1441,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.6';
+  const APP_VERSION = '3.6.1';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1853,13 +1853,13 @@
   }
 
   function openChat(pin) {
+    const c = state.contacts.find(x => x.pin === pin);
+    if (!c) return;
     closeAttachDrawer();
     activeGroupId = null;
     activePin = pin;
     lastRenderedChatSignature = '';
     cancelReplyQuote();
-    const c = state.contacts.find(x => x.pin === pin);
-    if (!c) return;
     const chatAv = document.getElementById('chatAvatar');
     chatAv.style.background = c.color;
     chatAv.innerHTML = renderAvatarInner(c.dp, c.name);
@@ -3148,7 +3148,7 @@
   Object.assign(window, {
     applyAppUpdateNow, openServerModal, openProfileModal, copyPin,
     triggerInstallApp, openBroadcastModal, openNotifModal, openAddModal,
-    handleSearchFilter, clearSearchFilter, switchTab, closeChat,
+    handleSearchFilter, clearSearchFilter, switchTab, openChat, closeChat,
     previewActiveProfilePhoto, startVoiceCall, openChatRoomOptions,
     closeAttachDrawer, cancelReplyQuote, cancelVoiceNote, finishAndSendVoiceNote,
     openCameraCapture, toggleAttachDrawer, sendMsg, handleInputFocus,
