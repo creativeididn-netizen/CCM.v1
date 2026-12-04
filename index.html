@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,13 +43,19 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
+  html, body {
     background: var(--bg-outer);
     color: var(--txt-primary);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+  }
+
+  body {
     display: flex;
     justify-content: center;
-    height: 100dvh;
-    overflow: hidden;
   }
 
   .app {
@@ -59,7 +65,9 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    max-height: 100%;
     position: relative;
+    overflow: hidden;
     border-left: 1px solid var(--border-subtle);
     border-right: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-lg);
@@ -75,6 +83,7 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
   }
 
   .conn-banner.online {
@@ -106,7 +115,9 @@
     gap: 10px;
     border-bottom: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-sm);
-    z-index: 3;
+    z-index: 5;
+    flex-shrink: 0;
+    position: relative;
   }
 
   .profile-btn {
@@ -140,6 +151,10 @@
     position: relative;
     overflow: visible;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  }
+
+  .avatar.clickable-dp {
+    cursor: zoom-in;
   }
 
   #myAvatarContent {
@@ -272,6 +287,7 @@
   .search-wrap {
     padding: 10px 12px 6px;
     background: var(--bg-app);
+    flex-shrink: 0;
   }
 
   .search-box {
@@ -318,6 +334,7 @@
 
   .content {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 6px 10px 14px;
     scroll-behavior: smooth;
@@ -413,6 +430,11 @@
     flex-shrink: 0;
   }
 
+  .st-s {
+    background: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+  }
+
   .st-d {
     background: rgba(245, 158, 11, 0.16);
     color: #fbbf24;
@@ -494,6 +516,7 @@
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     gap: 4px;
     z-index: 3;
+    flex-shrink: 0;
   }
 
   .nav-btn {
@@ -550,15 +573,26 @@
   .chat-view {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
     background: #0b111d;
     display: none;
     flex-direction: column;
+    overflow: hidden;
     z-index: 10;
   }
 
   .chat-view.open {
     display: flex;
     animation: slideInRight 0.18s ease-out;
+  }
+
+  .chat-view > .header {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 12;
   }
 
   @keyframes slideInRight {
@@ -568,8 +602,10 @@
 
   .chat-messages {
     flex: 1;
+    min-height: 0;
     padding: 14px 12px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -663,8 +699,8 @@
     background: #000;
   }
 
-  .audio-bubble { width: 100%; min-width: 210px; margin-bottom: 3px; }
-  .audio-bubble audio { width: 100%; height: 36px; display: block; border-radius: 8px; }
+  .audio-bubble { width: 100%; min-width: 215px; margin-bottom: 3px; }
+  .audio-bubble audio { width: 100%; height: 38px; display: block; border-radius: 8px; }
 
   .file-card {
     display: flex;
@@ -723,6 +759,7 @@
     border-top: 1px solid var(--border-subtle);
     border-left: 4px solid var(--accent-blue);
     font-size: 12.5px;
+    flex-shrink: 0;
   }
   .reply-banner.active { display: flex; }
   .reply-banner-body { flex: 1; min-width: 0; }
@@ -737,6 +774,7 @@
     background: #9f1239;
     font-size: 12.5px;
     color: #ffe4e6;
+    flex-shrink: 0;
   }
   .vn-bar.active { display: flex; }
 
@@ -747,6 +785,7 @@
     padding: 12px 14px;
     background: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
+    flex-shrink: 0;
   }
   .attach-drawer.open {
     display: grid;
@@ -791,6 +830,7 @@
     background: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);
     align-items: center;
+    flex-shrink: 0;
   }
 
   .btn-plus {
@@ -864,6 +904,7 @@
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
+    touch-action: manipulation;
   }
 
   .btn-vn.recording {
@@ -936,7 +977,7 @@
     padding: 20px;
     width: 100%;
     max-width: 365px;
-    max-height: 88dvh;
+    max-height: 88%;
     overflow-y: auto;
     box-shadow: var(--shadow-lg);
   }
@@ -1001,6 +1042,7 @@
     font-weight: 800;
     overflow: hidden;
     flex-shrink: 0;
+    cursor: zoom-in;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
 
@@ -1285,10 +1327,23 @@
   .lightbox {
     position: absolute; inset: 0; background: rgba(0, 0, 0, 0.94);
     display: none; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 30; padding: 16px;
+    z-index: 60; padding: 16px;
   }
   .lightbox.open { display: flex; }
-  .lightbox img, .lightbox video { max-width: 100%; max-height: 82dvh; border-radius: 14px; }
+  .lightbox img, .lightbox video { max-width: 100%; max-height: 76dvh; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.75); }
+  .lightbox-caption {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--txt-primary);
+    text-align: center;
+  }
+  .lightbox-sub {
+    font-size: 12px;
+    color: var(--txt-sub);
+    margin-top: 3px;
+    text-align: center;
+  }
 
   .bubble.highlight-flash { box-shadow: 0 0 0 2.5px var(--accent-sky) !important; }
 
@@ -1379,11 +1434,11 @@
   </div>
 
   <div class="chat-view" id="chatView">
-    <div class="header">
+    <div class="header" id="chatHeaderBar">
       <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
         <button type="button" class="icon-btn" style="padding:0 9px;" onclick="closeChat()">←</button>
-        <div class="avatar" id="chatAvatar" style="width:40px;height:40px;font-size:15px;border-radius:12px;">U</div>
-        <div class="user-meta">
+        <div class="avatar clickable-dp" id="chatAvatar" title="Klik untuk melihat foto profil" onclick="previewActiveProfilePhoto()" style="width:40px;height:40px;font-size:15px;border-radius:12px;">U</div>
+        <div class="user-meta" onclick="previewActiveProfilePhoto()" style="cursor:pointer;">
           <div class="user-name" id="chatTitle">Nama Kontak</div>
           <div class="user-pm chat-sub-marquee" id="chatSub">PIN: --------</div>
         </div>
@@ -1439,7 +1494,7 @@
       <input type="file" id="mediaPicker" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)">
       <input type="file" id="anyFilePicker" style="display:none" onchange="handleAnyFileUpload(event)">
       <div class="composer-pill">
-        <input type="text" id="msgInput" placeholder="Tulis pesan..." onfocus="closeAttachDrawer()" oninput="handleTypingInput()" onkeypress="if(event.key==='Enter') sendMsg(false)">
+        <input type="text" id="msgInput" placeholder="Tulis pesan..." onfocus="handleInputFocus()" oninput="handleTypingInput()" onkeypress="if(event.key==='Enter') sendMsg(false)">
         <button type="button" class="btn-vn" id="vnBtn" title="Rekam Voice Note" onclick="toggleVoiceNote()">🎤</button>
       </div>
       <button type="button" class="btn-send" onclick="sendMsg(false)">Kirim</button>
@@ -1466,7 +1521,7 @@
     <div class="modal-card">
       <h3>Profil & Display Picture (DP)</h3>
       <div class="dp-editor">
-        <div class="dp-preview" id="dpPreviewBox">B</div>
+        <div class="dp-preview" id="dpPreviewBox" title="Klik untuk memperbesar DP" onclick="previewMyDpLightbox()">B</div>
         <div style="flex:1;">
           <div style="font-size:12.5px; color:var(--accent-sky); margin-bottom:7px;">PIN: <strong id="modalPinText"></strong></div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1730,13 +1785,38 @@
   </div>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <div id="lightboxContent" onclick="event.stopPropagation()"></div>
+    <div id="lightboxContent" onclick="event.stopPropagation()" style="display:flex; flex-direction:column; align-items:center;"></div>
     <button type="button" class="icon-btn" style="margin-top:14px;" onclick="document.getElementById('lightbox').classList.remove('open')">Tutup Preview</button>
   </div>
 </div>
 
 <script>
   const DEFAULT_FIREBASE_URL = "";
+
+  // Jaga tinggi viewport tetap terkunci saat keyboard mobile muncul agar header atas tidak naik
+  (function lockMobileViewportHeight() {
+    const root = document.getElementById('appRoot');
+    function syncViewport() {
+      if (!root) return;
+      const vv = window.visualViewport;
+      if (vv) {
+        root.style.height = vv.height + 'px';
+        window.scrollTo(0, 0);
+      } else {
+        root.style.height = window.innerHeight + 'px';
+      }
+      if (activePin || activeGroupId) {
+        const box = document.getElementById('chatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewport);
+      window.visualViewport.addEventListener('scroll', () => window.scrollTo(0, 0));
+    }
+    window.addEventListener('resize', syncViewport);
+    syncViewport();
+  })();
 
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
   const state = JSON.parse(localStorage.getItem('ccm_multi_v2')) || {
@@ -1766,6 +1846,16 @@
   let myTypingState = { targetPin: '', ts: 0 };
   let lastTypingPushTs = 0;
   let typingClearTimer = null;
+  let lastRenderedChatSignature = '';
+
+  function handleInputFocus() {
+    closeAttachDrawer();
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      const box = document.getElementById('chatMessages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }, 120);
+  }
 
   function handleTypingInput() {
     if (!activePin || !state.firebaseUrl) return;
@@ -2069,7 +2159,9 @@
           const msgList = Object.values(mData).sort((a, b) => a.ts - b.ts);
           for (const m of msgList) {
             if (m.sender !== state.myPin) {
-              const targetStatus = (activePin === c.pin) ? 'R' : 'D';
+              // Hanya kirim ACK 'R' jika chat aktif & layar aplikasi sedang dibuka, selain itu 'D' saat perangkat penerima online
+              const isActivelyViewing = (activePin === c.pin && !document.hidden);
+              const targetStatus = isActivelyViewing ? 'R' : 'D';
               if (m.status !== 'R' && m.status !== targetStatus) {
                 m.status = targetStatus;
                 await fetch(`${base}/rooms/${rKey}/${m.id}/status.json`, {
@@ -2077,7 +2169,7 @@
                   body: JSON.stringify(targetStatus)
                 });
               }
-              if (!notifiedMsgIds[m.id] && (Date.now() - m.ts < 30000)) {
+              if (!notifiedMsgIds[m.id] && (Date.now() - m.ts < 60000)) {
                 notifiedMsgIds[m.id] = true;
                 localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
                 if (m.ping && (!lastPingSeen[m.id])) {
@@ -2113,7 +2205,7 @@
               if (gmData && typeof gmData === 'object') {
                 const gMsgs = Object.values(gmData).sort((a, b) => a.ts - b.ts);
                 for (const gm of gMsgs) {
-                  if (gm.sender !== state.myPin && !notifiedMsgIds[gm.id] && (Date.now() - gm.ts < 30000)) {
+                  if (gm.sender !== state.myPin && !notifiedMsgIds[gm.id] && (Date.now() - gm.ts < 60000)) {
                     notifiedMsgIds[gm.id] = true;
                     localStorage.setItem('ccm_notified_ids_v1', JSON.stringify(notifiedMsgIds));
                     if (gm.ping && !lastPingSeen[gm.id]) {
@@ -2139,8 +2231,12 @@
       }
 
       saveState();
-      if (activePin || activeGroupId) { renderMessages(); if (activePin) refreshActiveChatPresence(); }
-      else renderTab();
+      if (activePin || activeGroupId) {
+        renderMessages(false);
+        if (activePin) refreshActiveChatPresence();
+      } else {
+        renderTab();
+      }
       updateConnBanner(true);
     } catch (e) {
       updateConnBanner(false);
@@ -2154,11 +2250,11 @@
     if (!contact) return false;
     if (!navigator.onLine) return false;
     if (contact.pin === state.myPin) return true;
-    if (!state.firebaseUrl) return !!contact.online;
+    if (!state.firebaseUrl) return false;
     if (contact.lastSeen) {
       return (Date.now() - contact.lastSeen) < 30000;
     }
-    return !!contact.online;
+    return false;
   }
 
   function getPresenceLabel(contact) {
@@ -2182,6 +2278,11 @@
     if (!activePin && !activeGroupId) return;
     const c = state.contacts.find(x => x.pin === activePin);
     if (!c) return;
+    const chatAv = document.getElementById('chatAvatar');
+    if (chatAv) {
+      chatAv.style.background = c.color;
+      chatAv.innerHTML = renderAvatarInner(c.dp, c.name);
+    }
     const subEl = document.getElementById('chatSub');
     if (!subEl) return;
     if (isPeerTypingNow(c)) {
@@ -2857,6 +2958,11 @@
             incomingVideo
           );
           startRingtoneLoop(state.notifSettings.ringTone);
+          triggerSystemNotification(
+            incoming.callerName || ('PIN ' + incoming.callerPin),
+            incomingVideo ? '📹 Video call masuk...' : '📞 Panggilan suara masuk...',
+            true
+          );
         }
       }
     } catch (e) {}
@@ -2894,38 +3000,67 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
+  let swRegistrationCache = null;
+
+  async function ensureServiceWorkerReady() {
+    if (!('serviceWorker' in navigator)) return null;
+    if (swRegistrationCache) return swRegistrationCache;
+    try {
+      const existing = await navigator.serviceWorker.getRegistration();
+      if (existing) {
+        swRegistrationCache = existing;
+        return existing;
+      }
+      const ready = await navigator.serviceWorker.ready;
+      swRegistrationCache = ready;
+      return ready;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function triggerSystemNotification(title, body, isPing = false) {
     playMessageTone(state.notifSettings && state.notifSettings.msgTone, isPing);
     if (!state.notifSettings || !state.notifSettings.browserNotif) return;
     if (!('Notification' in window)) return;
-    if (Notification.permission === 'granted') {
-      const notifTitle = '1 pemberitahuan yg wajib kamu lihat';
-      const notifBody = state.notifSettings.showPreview
-        ? `${title}: ${body}`
-        : '1 pemberitahuan yg wajib kamu lihat';
-      const iconUri = window.CCM_APP_ICON_URL || getPureBadgeIconDataUrl();
-      const badgeUri = getPureBadgeIconDataUrl();
-      const opts = {
-        body: notifBody,
-        icon: iconUri,
-        badge: badgeUri,
-        tag: 'ccm-pulse-alert',
-        renotify: true,
-        vibrate: (isPing && state.notifSettings.pingVibrate) ? [250, 100, 250] : [140]
-      };
-      try {
-        if ('serviceWorker' in navigator) {
-          const reg = await navigator.serviceWorker.getRegistration();
-          if (reg && reg.showNotification) {
-            await reg.showNotification(notifTitle, opts);
-            return;
-          }
-        }
-        new Notification(notifTitle, opts);
-      } catch (e) {
-        try { new Notification(notifTitle, opts); } catch (e2) {}
-      }
+
+    if (Notification.permission === 'default') {
+      try { await Notification.requestPermission(); } catch (e) {}
     }
+    if (Notification.permission !== 'granted') return;
+
+    const notifTitle = `CCM Pulse • ${title}`;
+    const notifBody = state.notifSettings.showPreview
+      ? body
+      : '1 pemberitahuan baru masuk';
+    const iconUri = window.CCM_APP_ICON_URL || getPureBadgeIconDataUrl();
+    const badgeUri = getPureBadgeIconDataUrl();
+    const opts = {
+      body: notifBody,
+      icon: iconUri,
+      badge: badgeUri,
+      tag: 'ccm-pulse-' + Date.now(),
+      renotify: true,
+      requireInteraction: !!isPing,
+      silent: false,
+      vibrate: (isPing && state.notifSettings.pingVibrate) ? [300, 120, 300] : [160, 80, 160]
+    };
+
+    try {
+      const reg = await ensureServiceWorkerReady();
+      if (reg && typeof reg.showNotification === 'function') {
+        await reg.showNotification(notifTitle, opts);
+        return;
+      }
+    } catch (e) {}
+
+    try {
+      const n = new Notification(notifTitle, opts);
+      n.onclick = () => {
+        window.focus();
+        n.close();
+      };
+    } catch (e2) {}
   }
 
   function refreshNotifPermBadge() {
@@ -2976,7 +3111,7 @@
   }
 
   async function testNotification() {
-    if (('Notification' in window) && Notification.permission === 'default') {
+    if (('Notification' in window) && Notification.permission !== 'granted') {
       await Notification.requestPermission();
       refreshNotifPermBadge();
     }
@@ -2984,8 +3119,8 @@
     if (state.notifSettings.pingVibrate) {
       triggerPingEffect();
     }
-    await triggerSystemNotification('CCM', '1 pemberitahuan yg wajib kamu lihat', true);
-    showToast('Tes notifikasi headbar dijalankan');
+    await triggerSystemNotification('Tes Notifikasi', 'Popup notifikasi sistem HP berfungsi normal!', true);
+    showToast('Tes popup notifikasi dikirim');
   }
 
   function triggerPingEffect() {
@@ -3022,6 +3157,12 @@
     return msg.text;
   }
 
+  function getStatusBadgeHtml(status) {
+    if (status === 'R') return `<span class="status-badge st-r">R ✓✓</span>`;
+    if (status === 'D') return `<span class="status-badge st-d">D ✓</span>`;
+    return `<span class="status-badge st-s">✓</span>`;
+  }
+
   function renderTab() {
     updateNavBadges();
     const container = document.getElementById('tabContent');
@@ -3050,11 +3191,10 @@
         const last = msgs[msgs.length - 1];
         const unreadCount = msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
         const unreadHtml = unreadCount > 0 ? `<span class="unread-pill">${unreadCount}</span>` : '';
-        const stBadge = last.sender === state.myPin
-          ? `<span class="status-badge ${last.status === 'R' ? 'st-r' : 'st-d'}">${last.status === 'R' ? 'R ✓✓' : (last.status === 'D' ? 'D ✓' : '✓')}</span>` : unreadHtml;
+        const stBadge = last.sender === state.myPin ? getStatusBadgeHtml(last.status) : unreadHtml;
         return `
           <div class="list-item" onclick="openChat('${c.pin}')">
-            <div class="avatar" style="background:${c.color}">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
+            <div class="avatar clickable-dp" style="background:${c.color}" onclick="event.stopPropagation(); openProfilePhotoLightbox('${c.pin}')">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
             <div class="item-body">
               <div class="item-top"><span class="item-title">${escapeHtmlAttr(c.name)}</span><span class="item-time">${last.time}</span></div>
               <div class="item-sub">${isPeerTypingNow(c) ? '<span class="typing-indicator">sedang mengetik...</span>' : `<span class="preview-snippet ${last.ping ? 'is-ping' : ''}">${escapeHtmlAttr(formatPreviewText(last))}</span>`}${stBadge}</div>
@@ -3080,7 +3220,7 @@
       }
       container.innerHTML = list.map(c => `
         <div class="list-item" onclick="openChat('${c.pin}')">
-          <div class="avatar" style="background:${c.color}">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
+          <div class="avatar clickable-dp" style="background:${c.color}" onclick="event.stopPropagation(); openProfilePhotoLightbox('${c.pin}')">${renderAvatarInner(c.dp, c.name)}<div class="status-dot ${isContactActuallyOnline(c) ? 'online' : 'offline'}"></div></div>
           <div class="item-body">
             <div class="item-top">
               <span class="item-title">${escapeHtmlAttr(c.name)} <span class="pin-mini">${c.pin}</span></span>
@@ -3133,9 +3273,9 @@
         </div>`;
         return;
       }
-      container.innerHTML = ups.map(u => `
+      container.innerHTML = ups.map((u, idx) => `
         <div class="list-item update-card">
-          <div class="avatar" style="background:${u.color || '#0284c7'}; width:42px; height:42px; font-size:15px;">${renderAvatarInner(u.dp, u.name)}</div>
+          <div class="avatar clickable-dp" style="background:${u.color || '#0284c7'}; width:42px; height:42px; font-size:15px;" onclick="openCustomPhotoLightbox('${escapeHtmlAttr(u.dp || '')}', '${escapeHtmlAttr(u.name)}', '${escapeHtmlAttr(u.text)}')">${renderAvatarInner(u.dp, u.name)}</div>
           <div class="item-body">
             <div style="font-size:13.5px; line-height:1.4;"><strong>${escapeHtmlAttr(u.name)}</strong> <span style="color:var(--txt-sub);">${escapeHtmlAttr(u.text)}</span></div>
             <div style="font-size:11px; color:var(--accent-sky); margin-top:4px; font-weight:600;">${u.time}</div>
@@ -3160,6 +3300,7 @@
     closeAttachDrawer();
     activeGroupId = null;
     activePin = pin;
+    lastRenderedChatSignature = '';
     cancelReplyQuote();
     const c = state.contacts.find(x => x.pin === pin);
     const chatAv = document.getElementById('chatAvatar');
@@ -3170,7 +3311,7 @@
     applyChatWallpaper('dm_' + pin);
     refreshActiveChatPresence();
     document.getElementById('chatView').classList.add('open');
-    renderMessages();
+    renderMessages(true);
     if (state.firebaseUrl) pollServer();
   }
 
@@ -3178,6 +3319,7 @@
     closeAttachDrawer();
     activePin = null;
     activeGroupId = groupId;
+    lastRenderedChatSignature = '';
     cancelReplyQuote();
     const g = state.groups.find(x => x.id === groupId);
     if (!g) return;
@@ -3189,7 +3331,7 @@
     document.querySelectorAll('#chatView .btn-call').forEach(b => b.style.display = 'none');
     applyChatWallpaper('grp_' + groupId);
     document.getElementById('chatView').classList.add('open');
-    renderMessages();
+    renderMessages(true);
     if (state.firebaseUrl) pollServer();
   }
 
@@ -3198,9 +3340,49 @@
     cancelReplyQuote();
     activePin = null;
     activeGroupId = null;
+    lastRenderedChatSignature = '';
     document.getElementById('chatView').classList.remove('open');
     if (state.firebaseUrl) pollServer();
     renderTab();
+  }
+
+  function openCustomPhotoLightbox(dpUrl, title, subtitle = '') {
+    if (!dpUrl) {
+      showToast('Pengguna ini belum memasang foto profil');
+      return;
+    }
+    const box = document.getElementById('lightboxContent');
+    box.innerHTML = `
+      <img src="${dpUrl}" alt="Foto Profil">
+      <div class="lightbox-caption">${escapeHtmlAttr(title)}</div>
+      ${subtitle ? `<div class="lightbox-sub">${escapeHtmlAttr(subtitle)}</div>` : ''}
+    `;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function openProfilePhotoLightbox(pin) {
+    if (pin === state.myPin) {
+      openCustomPhotoLightbox(state.myDp, state.myName, `PIN: ${state.myPin} • ${state.myPm}`);
+      return;
+    }
+    const c = state.contacts.find(x => x.pin === pin);
+    if (!c) return;
+    openCustomPhotoLightbox(c.dp, c.name, `PIN: ${c.pin} • ${c.pm || ''}`);
+  }
+
+  function previewActiveProfilePhoto() {
+    if (activeGroupId) {
+      openGroupInfoModal();
+      return;
+    }
+    if (activePin) {
+      openProfilePhotoLightbox(activePin);
+    }
+  }
+
+  function previewMyDpLightbox() {
+    const dpToShow = tempDpDataUrl || state.myDp;
+    openCustomPhotoLightbox(dpToShow, state.myName, `PIN: ${state.myPin}`);
   }
 
   function openLightbox(type, src) {
@@ -3233,12 +3415,29 @@
     setTimeout(() => el.classList.remove('highlight-flash'), 1200);
   }
 
-  function renderMessages() {
+  function computeChatSignature(msgs) {
+    const room = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
+    return room + '|' + msgs.map(m => `${m.id}:${m.status}:${m.edited ? 1 : 0}:${m.translatedText || ''}`).join(',');
+  }
+
+  function renderMessages(force = true) {
     const box = document.getElementById('chatMessages');
+    if (!box) return;
     const msgs = getCurrentMessageList();
+    const sig = computeChatSignature(msgs);
+
+    // Hindari re-render DOM jika tidak ada perubahan pesan/status (menjaga pemutaran Voice Note agar tidak terputus)
+    if (!force && sig === lastRenderedChatSignature) {
+      return;
+    }
+
+    const wasNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 90;
+    lastRenderedChatSignature = sig;
+
     box.innerHTML = msgs.map(m => {
       const isMe = m.sender === state.myPin;
-      const stHtml = (isMe && !activeGroupId) ? `<span class="${m.status === 'R' ? 'st-r' : 'st-d'}">${m.status}</span>` : '';
+      const stClass = m.status === 'R' ? 'st-r' : (m.status === 'D' ? 'st-d' : 'st-s');
+      const stHtml = (isMe && !activeGroupId) ? `<span class="${stClass}">${m.status || '✓'}</span>` : '';
       const editedHtml = m.edited ? `<span class="edited-tag">diedit</span>` : '';
       const senderTagHtml = (!isMe && activeGroupId)
         ? `<div class="group-sender-tag" style="color:${m.senderColor || '#38bdf8'}">${escapeHtmlAttr(m.senderName || ('PIN ' + m.sender))}</div>`
@@ -3257,7 +3456,7 @@
       } else if (m.mediaType === 'video') {
         bodyHtml = `<video src="${m.mediaData}" class="media-preview" controls playsinline onclick="event.stopPropagation()"></video>`;
       } else if (m.mediaType === 'audio') {
-        bodyHtml = `<div class="audio-bubble" onclick="event.stopPropagation()"><audio src="${m.mediaData}" controls preload="metadata"></audio></div>`;
+        bodyHtml = `<div class="audio-bubble" onclick="event.stopPropagation()"><audio src="${m.mediaData}" controls preload="auto"></audio></div>`;
       } else if (m.mediaType === 'file') {
         bodyHtml = `<div class="file-card" onclick="event.stopPropagation()">
           <div class="file-icon-box">📄</div>
@@ -3283,7 +3482,10 @@
           <div class="msg-meta">${editedHtml}<span>${m.time}</span>${stHtml}</div>
         </div>`;
     }).join('');
-    box.scrollTop = box.scrollHeight;
+
+    if (force || wasNearBottom) {
+      box.scrollTop = box.scrollHeight;
+    }
   }
 
   let popupTargetMsgId = null;
@@ -3359,8 +3561,11 @@
         ? `Obrolan dengan ${c.name} (PIN: ${c.pin})`
         : `Obrolan PIN: ${activePin}`;
       document.getElementById('chatOptButtons').innerHTML = `
+        <button type="button" class="msg-menu-btn" onclick="closeChatOptionsModal(); previewActiveProfilePhoto();">
+          <span>🖼️ Lihat Foto Profil (DP)</span><span>→</span>
+        </button>
         <button type="button" class="msg-menu-btn" onclick="document.getElementById('wallpaperPicker').click()">
-          <span>🖼️ Custom Wallpaper Chat</span><span>→</span>
+          <span>🎨 Custom Wallpaper Chat</span><span>→</span>
         </button>
         <button type="button" class="msg-menu-btn" onclick="resetCurrentChatWallpaper()">
           <span>🔄 Reset Wallpaper Default</span><span>→</span>
@@ -3411,7 +3616,7 @@
       closeChatOptionsModal();
       state.groupChats[gid] = [];
       saveState();
-      renderMessages();
+      renderMessages(true);
       showToast('Riwayat chat grup dibersihkan');
       if (base) await fetch(`${base}/groupRooms/${gid}.json`, { method: 'DELETE' });
       return;
@@ -3422,7 +3627,7 @@
 
     state.chats[targetPin] = [];
     saveState();
-    renderMessages();
+    renderMessages(true);
     showToast('Riwayat chat dibersihkan');
 
     if (base) {
@@ -3653,7 +3858,7 @@
       }
     }
     saveState();
-    if (activePin) renderMessages();
+    if (activePin) renderMessages(true);
     else renderTab();
     showToast(`Broadcast terkirim ke ${targets.length} kontak!`);
   }
@@ -3814,7 +4019,7 @@
             pm: 'CCM User',
             color: colors[Math.floor(Math.random() * colors.length)],
             dp: '',
-            online: true
+            online: false
           });
           changed = true;
         }
@@ -3879,7 +4084,9 @@
           });
         `;
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).then(reg => {
+          swRegistrationCache = reg;
+        }).catch(() => {});
       }
     } catch (e) {}
   })();
@@ -3931,7 +4138,7 @@
     m.edited = true;
     m.translatedText = null;
     saveState();
-    renderMessages();
+    renderMessages(true);
     closeEditMsgModal();
     showToast('Pesan diperbarui');
 
@@ -3964,7 +4171,7 @@
       state.chats[activePin] = (state.chats[activePin] || []).filter(x => x.id !== msgId);
     }
     saveState();
-    renderMessages();
+    renderMessages(true);
     showToast('Pesan dihapus');
 
     const base = (state.firebaseUrl || '').replace(/\/+$/, '');
@@ -3983,7 +4190,7 @@
     const isMe = m.sender === state.myPin;
     const senderLabel = isMe ? `${state.myName} (PIN ${state.myPin})` : `PIN ${m.sender}`;
     const dt = m.ts ? new Date(m.ts).toLocaleString('id-ID') : (m.time || '-');
-    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat (D)' : 'Terkirim (✓)');
+    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat Aktif (D)' : 'Terkirim ke Server (✓ • Penerima Offline)');
     const typeLabel = m.ping ? 'PING!!! Alert' : (m.mediaType ? `Media (${m.mediaType})` : 'Teks');
 
     document.getElementById('msgInfoBody').innerHTML = `
@@ -4013,7 +4220,7 @@
     if (m.translatedText) {
       m.translatedText = null;
       saveState();
-      renderMessages();
+      renderMessages(true);
       showToast('Terjemahan disembunyikan');
       return;
     }
@@ -4027,7 +4234,7 @@
       if (translated && translated.toLowerCase() !== original.toLowerCase()) {
         m.translatedText = translated;
         saveState();
-        renderMessages();
+        renderMessages(true);
         showToast(targetLang === 'en' ? 'Diterjemahkan ke Inggris' : 'Diterjemahkan ke Indonesia');
         return;
       }
@@ -4037,7 +4244,7 @@
       ? `[EN] ${original}`
       : `[ID] ${original}`;
     saveState();
-    renderMessages();
+    renderMessages(true);
     showToast('Terjemahan lokal ditampilkan');
   }
 
@@ -4133,7 +4340,7 @@
       const prev = document.getElementById('dpPreviewBox');
       prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
       showToast('Foto kamera dipasang ke pratinjau DP');
-    } else if (activePin) {
+    } else if (activePin || activeGroupId) {
       await pushMessageObj({
         text: '📸 Foto Kamera',
         mediaType: 'image',
@@ -4223,6 +4430,7 @@
     const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
     const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random()*1000);
 
+    // Status awal selalu Ceklis 1 ('✓'). Hanya berubah menjadi 'D' saat aplikasi penerima online & mengunduh pesan ini.
     const msgObj = {
       id: msgId,
       sender: state.myPin,
@@ -4250,7 +4458,7 @@
       if (!state.groupChats[activeGroupId]) state.groupChats[activeGroupId] = [];
       state.groupChats[activeGroupId].push(msgObj);
       saveState();
-      renderMessages();
+      renderMessages(true);
       if (ping) triggerPingEffect();
 
       if (base) {
@@ -4266,14 +4474,14 @@
     if (!state.chats[activePin]) state.chats[activePin] = [];
     state.chats[activePin].push(msgObj);
     saveState();
-    renderMessages();
+    renderMessages(true);
 
     if (ping) triggerPingEffect();
 
     if (activePin === state.myPin) {
       msgObj.status = 'R';
       saveState();
-      renderMessages();
+      renderMessages(true);
     }
 
     if (base) {
@@ -4283,15 +4491,6 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(msgObj)
       });
-    } else {
-      setTimeout(() => {
-        const m = (state.chats[activePin] || []).find(x => x.id === msgId);
-        if (m) { m.status = 'D'; saveState(); if (activePin) renderMessages(); }
-      }, 600);
-      setTimeout(() => {
-        const m = (state.chats[activePin] || []).find(x => x.id === msgId);
-        if (m) { m.status = 'R'; saveState(); if (activePin) renderMessages(); }
-      }, 1600);
     }
   }
 
@@ -4321,7 +4520,7 @@
     const file = event.target.files[0];
     if (!file) return;
     event.target.value = '';
-    tempDpDataUrl = await compressImage(file, 200, 0.78);
+    tempDpDataUrl = await compressImage(file, 260, 0.82);
     const prev = document.getElementById('dpPreviewBox');
     prev.innerHTML = `<img src="${tempDpDataUrl}" alt="DP">`;
   }
@@ -4368,6 +4567,8 @@
     let pm = 'CCM User';
     let color = colors[Math.floor(Math.random() * colors.length)];
     let dp = '';
+    let isOnlineNow = false;
+    let lastSeenTs = 0;
 
     const uUrl = getDbUrl(`users/${pin}`);
     if (uUrl) {
@@ -4379,6 +4580,8 @@
           pm = data.pm || pm;
           color = data.color || color;
           dp = data.dp || '';
+          lastSeenTs = data.lastSeen || 0;
+          isOnlineNow = (Date.now() - lastSeenTs) < 30000;
         }
       } catch (e) {}
     }
@@ -4387,7 +4590,7 @@
 
     const existing = state.contacts.find(c => c.pin === pin);
     if (!existing) {
-      state.contacts.unshift({ pin, name, pm, color, dp, online: true });
+      state.contacts.unshift({ pin, name, pm, color, dp, online: isOnlineNow, lastSeen: lastSeenTs });
     }
     saveState();
     document.getElementById('newPinInput').value = '';
@@ -4479,11 +4682,26 @@
   let vnInterval = null;
   let vnSeconds = 0;
   let vnDiscardOnStop = false;
+  let isStartingVn = false;
 
   function formatDuration(sec) {
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function getSupportedAudioMimeType() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    const candidates = [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/ogg;codecs=opus',
+      'audio/mp4'
+    ];
+    for (const type of candidates) {
+      if (MediaRecorder.isTypeSupported(type)) return type;
+    }
+    return '';
   }
 
   function openVnHelpModal(reasonText) {
@@ -4532,10 +4750,13 @@
 
   async function toggleVoiceNote() {
     if (!activePin && !activeGroupId) return;
+    if (isStartingVn) return;
+
     if (mediaRecorder && mediaRecorder.state === 'recording') {
       finishAndSendVoiceNote();
       return;
     }
+
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       openVnHelpModal(
         !window.isSecureContext
@@ -4544,8 +4765,17 @@
       );
       return;
     }
+
+    isStartingVn = true;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+
       audioChunks = [];
       vnSeconds = 0;
       vnDiscardOnStop = false;
@@ -4553,22 +4783,40 @@
       document.getElementById('vnBar').classList.add('active');
       document.getElementById('vnBtn').classList.add('recording');
 
-      mediaRecorder = new MediaRecorder(stream);
+      const preferredMime = getSupportedAudioMimeType();
+      mediaRecorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime })
+        : new MediaRecorder(stream);
+
       mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        if (e.data && e.data.size > 0) {
+          audioChunks.push(e.data);
+        }
       };
+
       mediaRecorder.onstop = () => {
-        stream.getTracks().forEach(t => t.stop());
         clearInterval(vnInterval);
+        vnInterval = null;
         document.getElementById('vnBar').classList.remove('active');
         document.getElementById('vnBtn').classList.remove('recording');
 
-        if (vnDiscardOnStop || audioChunks.length === 0) return;
+        const recordedChunks = audioChunks.slice();
+        const finalMime = (mediaRecorder && mediaRecorder.mimeType) || preferredMime || 'audio/webm';
+        const durationSec = Math.max(1, vnSeconds);
 
-        const mimeType = mediaRecorder.mimeType || 'audio/webm';
-        const blob = new Blob(audioChunks, { type: mimeType });
-        const durationStr = formatDuration(Math.max(1, vnSeconds));
+        stream.getTracks().forEach(t => t.stop());
+        mediaRecorder = null;
+        audioChunks = [];
 
+        if (vnDiscardOnStop || recordedChunks.length === 0) return;
+
+        const blob = new Blob(recordedChunks, { type: finalMime });
+        if (blob.size < 100) {
+          showToast('Rekaman terlalu singkat, coba lagi');
+          return;
+        }
+
+        const durationStr = formatDuration(durationSec);
         const reader = new FileReader();
         reader.onload = async (ev) => {
           await pushMessageObj({
@@ -4582,13 +4830,14 @@
         reader.readAsDataURL(blob);
       };
 
-      mediaRecorder.start();
+      // Gunakan timeslice 250ms agar semua potongan audio tertampung utuh tanpa terpotong saat stop
+      mediaRecorder.start(250);
       vnInterval = setInterval(() => {
         vnSeconds++;
         const m = String(Math.floor(vnSeconds / 60)).padStart(2, '0');
         const s = String(vnSeconds % 60).padStart(2, '0');
         document.getElementById('vnTimer').innerText = `${m}:${s}`;
-        if (vnSeconds >= 60) finishAndSendVoiceNote();
+        if (vnSeconds >= 120) finishAndSendVoiceNote();
       }, 1000);
     } catch (err) {
       let detail = 'Izin mikrofon ditolak atau tidak tersedia di perangkat/browser ini.';
@@ -4600,13 +4849,20 @@
         detail = 'Mikrofon sedang dipakai aplikasi lain atau terkunci sistem. Tutup aplikasi lain yang memakai mic lalu coba lagi.';
       }
       openVnHelpModal(detail);
+    } finally {
+      isStartingVn = false;
     }
   }
 
   function finishAndSendVoiceNote() {
     if (mediaRecorder && mediaRecorder.state === 'recording') {
       vnDiscardOnStop = false;
-      mediaRecorder.stop();
+      try { mediaRecorder.requestData(); } catch (e) {}
+      setTimeout(() => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+      }, 120);
     }
   }
 
