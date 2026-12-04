@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.6.1">
+<meta name="app-version" content="3.6.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -977,6 +977,55 @@
 
   .bubble.highlight-flash { box-shadow: 0 0 0 2.5px var(--accent-sky) !important; }
 
+  .status-badge.st-failed { color: #fda4af; }
+
+  .incoming-notice {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #17263b;
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent-sky);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.16s ease-out;
+  }
+  .incoming-notice[hidden] { display: none; }
+  .incoming-notice button { border: 0; color: var(--txt-primary); background: transparent; cursor: pointer; }
+  .incoming-notice-open {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px;
+    text-align: left;
+  }
+  .incoming-notice-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    color: var(--accent-sky);
+    background: var(--bg-input);
+  }
+  .incoming-notice-copy { display: grid; gap: 3px; min-width: 0; }
+  .incoming-notice-title, .incoming-notice-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .incoming-notice-text { font-size: 12px; color: var(--txt-sub); }
+  .incoming-notice-dismiss { align-self: stretch; flex: 0 0 40px; font-size: 17px; }
+
   .toast-pill {
     position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(10px);
     background: #1e293b; color: #fff; border: 1px solid var(--border-strong); padding: 8px 16px;
@@ -1000,13 +1049,23 @@
 </head>
 <body>
 <div class="app" id="appRoot">
+  <div class="incoming-notice" id="incomingNotice" hidden>
+    <button type="button" class="incoming-notice-open" onclick="openIncomingNotice()">
+      <span class="incoming-notice-icon" aria-hidden="true">✉</span>
+      <span class="incoming-notice-copy" role="status">
+        <strong class="incoming-notice-title" id="incomingNoticeTitle"></strong>
+        <span class="incoming-notice-text" id="incomingNoticeText"></span>
+      </span>
+    </button>
+    <button type="button" class="incoming-notice-dismiss" aria-label="Tutup notifikasi" onclick="dismissIncomingNotice()">×</button>
+  </div>
   <div class="update-banner" id="updateBanner">
     <span id="updateBannerText">Versi baru CCM Pulse tersedia!</span>
     <button type="button" class="update-now-btn" onclick="applyAppUpdateNow()">Update Sekarang</button>
   </div>
 
   <div class="conn-banner" id="connBanner">
-    <span id="connText">v3.6.1 • Mode Lokal</span>
+    <span id="connText">v3.6.2 • Mode Lokal</span>
     <button type="button" class="server-chip" onclick="openServerModal()">Server</button>
   </div>
 
@@ -1441,7 +1500,7 @@
 (function() {
   'use strict';
 
-  const APP_VERSION = '3.6.1';
+  const APP_VERSION = '3.6.2';
   const DEFAULT_FIREBASE_URL = "";
   const colors = ['#0284c7', '#e11d48', '#059669', '#7c3aed', '#d97706', '#0891b2'];
 
@@ -1484,6 +1543,14 @@
   if (!Array.isArray(state.groups)) state.groups = [];
   if (!state.groupChats || typeof state.groupChats !== 'object') state.groupChats = {};
   if (!state.wallpapers || typeof state.wallpapers !== 'object') state.wallpapers = {};
+  if (!state.hiddenMessages || typeof state.hiddenMessages !== 'object' || Array.isArray(state.hiddenMessages)) state.hiddenMessages = {};
+  if (!state.readMessages || typeof state.readMessages !== 'object' || Array.isArray(state.readMessages)) state.readMessages = {};
+  for (const messages of [...Object.values(state.chats), ...Object.values(state.groupChats)]) {
+    if (!Array.isArray(messages)) continue;
+    for (const message of messages) {
+      if (message?.status === 'pending') message.status = 'failed';
+    }
+  }
 
   let myTypingState = { targetPin: '', ts: 0 };
   let lastTypingPushTs = 0;
@@ -1507,6 +1574,13 @@
   let liveShareWatchId = null;
   let liveShareStopTimer = null;
   let liveShareSession = null;
+  let pollingServer = false;
+  let pollRequested = false;
+  const pendingMessageWrites = new Map();
+  const deletingMessages = new Set();
+  let incomingNoticeRoom = null;
+  let incomingNoticeTimer = null;
+  let notificationWorker = null;
 
   function showToast(msg) {
     try {
@@ -1551,6 +1625,31 @@
 
   function roomKey(pinA, pinB) {
     return [pinA, pinB].sort().join('_');
+  }
+
+  function chatRoomId(pin, groupId) {
+    return groupId ? 'grp_' + groupId : 'dm_' + pin;
+  }
+
+  function getMessageDbUrl(pin, groupId, msgId) {
+    const room = groupId ? 'groupRooms/' + groupId : 'rooms/' + roomKey(state.myPin, pin);
+    return getDbUrl(room + '/' + msgId);
+  }
+
+  async function writeMessageToServer(url, method, data) {
+    const body = JSON.stringify(data);
+    const previous = pendingMessageWrites.get(url);
+    // An earlier send or location update must finish before replacing the message.
+    const request = (previous ? previous.catch(() => {}) : Promise.resolve()).then(async () => {
+      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body });
+      if (!res.ok) throw new Error('Firebase HTTP ' + res.status);
+    });
+    pendingMessageWrites.set(url, request);
+    try {
+      await request;
+    } finally {
+      if (pendingMessageWrites.get(url) === request) pendingMessageWrites.delete(url);
+    }
   }
 
   function renderAvatarInner(dp, name) {
@@ -1608,7 +1707,7 @@
     let totalUnread = 0;
     for (const c of state.contacts) {
       const msgs = state.chats[c.pin] || [];
-      totalUnread += msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
+      totalUnread += countUnread(c.pin, msgs);
     }
     const nav0Badge = document.getElementById('nav0Badge');
     if (nav0Badge) {
@@ -1632,10 +1731,42 @@
     return msg.text || '';
   }
 
-  function getStatusBadgeHtml(status) {
-    if (status === 'R') return '<span class="status-badge st-r">R ✓✓</span>';
-    if (status === 'D') return '<span class="status-badge st-d">D ✓</span>';
-    return '<span class="status-badge st-s">✓</span>';
+  const messageStatuses = {
+    R: { label: 'R', title: 'Sudah dibaca', style: 'st-r' },
+    D: { label: 'D', title: 'Sampai ke penerima', style: 'st-d' },
+    '✓': { label: '✓', title: 'Terkirim ke server', style: 'st-s' },
+    pending: { label: '…', title: 'Sedang mengirim', style: 'st-s' },
+    failed: { label: 'Gagal', title: 'Gagal dikirim', style: 'st-failed' },
+    local: { label: 'Lokal', title: 'Tersimpan di perangkat ini', style: 'st-s' }
+  };
+
+  function getMessageStatus(msg) {
+    if (msg.read === true || msg.status === 'R') return 'R';
+    if (msg.delivered === true || msg.status === 'D') return 'D';
+    return Object.prototype.hasOwnProperty.call(messageStatuses, msg.status) ? msg.status : '✓';
+  }
+
+  function getStatusBadgeHtml(msg) {
+    const status = messageStatuses[getMessageStatus(msg)];
+    return '<span class="status-badge ' + status.style + '" title="' + status.title + '" aria-label="' + status.title + '">' + status.label + '</span>';
+  }
+
+  function countUnread(pin, messages) {
+    const read = new Set(state.readMessages[pin] || []);
+    return messages.filter(m => m.sender !== state.myPin && getMessageStatus(m) !== 'R' && !read.has(m.id)).length;
+  }
+
+  function markActiveChatRead() {
+    if (!activePin || activeGroupId || document.hidden) return;
+    const read = new Set(state.readMessages[activePin] || []);
+    const before = read.size;
+    for (const m of state.chats[activePin] || []) {
+      if (m.sender !== state.myPin && getMessageStatus(m) !== 'R') read.add(m.id);
+    }
+    if (read.size === before) return;
+    state.readMessages[activePin] = [...read];
+    saveState();
+    updateNavBadges();
   }
 
   function isContactActuallyOnline(contact) {
@@ -1706,9 +1837,9 @@
       container.innerHTML = active.map(c => {
         const msgs = state.chats[c.pin];
         const last = msgs[msgs.length - 1];
-        const unreadCount = msgs.filter(x => x.sender !== state.myPin && x.status !== 'R').length;
+        const unreadCount = countUnread(c.pin, msgs);
         const unreadHtml = unreadCount > 0 ? '<span class="unread-pill">' + unreadCount + '</span>' : '';
-        const stBadge = last.sender === state.myPin ? getStatusBadgeHtml(last.status) : unreadHtml;
+        const stBadge = last.sender === state.myPin ? getStatusBadgeHtml(last) : unreadHtml;
         return '<div class="list-item" onclick="openChat(\'' + c.pin + '\')">' +
           '<div class="avatar clickable-dp" style="background:' + c.color + '" onclick="event.stopPropagation(); openProfilePhotoLightbox(\'' + c.pin + '\')">' + renderAvatarInner(c.dp, c.name) + '<div class="status-dot ' + (isContactActuallyOnline(c) ? 'online' : 'offline') + '"></div></div>' +
           '<div class="item-body">' +
@@ -1871,17 +2002,18 @@
     document.getElementById('chatView').classList.add('open');
     pushRoomHistory();
     renderMessages(true);
+    markActiveChatRead();
     if (state.firebaseUrl) pollServer();
   }
 
   function openGroupChat(groupId) {
+    const g = state.groups.find(x => x.id === groupId);
+    if (!g) return;
     closeAttachDrawer();
     activePin = null;
     activeGroupId = groupId;
     lastRenderedChatSignature = '';
     cancelReplyQuote();
-    const g = state.groups.find(x => x.id === groupId);
-    if (!g) return;
     const chatAv = document.getElementById('chatAvatar');
     chatAv.style.background = g.color || '#6366f1';
     chatAv.innerHTML = '👥';
@@ -1924,8 +2056,8 @@
   }
 
   function computeChatSignature(msgs) {
-    const room = activeGroupId ? ('grp_' + activeGroupId) : ('dm_' + activePin);
-    return room + '|' + msgs.map(m => m.id + ':' + m.status + ':' + (m.edited ? 1 : 0) + ':' + (m.translatedText || '') + ':' + (m.liveActive ? 1 : 0) + ':' + (m.lat || '') + ':' + (m.lng || '')).join(',');
+    const room = chatRoomId(activePin, activeGroupId);
+    return room + '|' + msgs.map(m => m.id + ':' + getMessageStatus(m) + ':' + (m.edited ? 1 : 0) + ':' + (m.translatedText || '') + ':' + (m.liveActive ? 1 : 0) + ':' + (m.lat || '') + ':' + (m.lng || '')).join(',');
   }
 
   function renderMessages(force = true) {
@@ -1940,8 +2072,7 @@
 
     box.innerHTML = msgs.map(m => {
       const isMe = m.sender === state.myPin;
-      const stClass = m.status === 'R' ? 'st-r' : (m.status === 'D' ? 'st-d' : 'st-s');
-      const stHtml = (isMe && !activeGroupId) ? '<span class="' + stClass + '">' + (m.status || '✓') + '</span>' : '';
+      const stHtml = isMe && !activeGroupId ? getStatusBadgeHtml(m) : '';
       const editedHtml = m.edited ? '<span class="edited-tag">diedit</span>' : '';
       const senderTagHtml = (!isMe && activeGroupId)
         ? '<div class="group-sender-tag" style="color:' + (m.senderColor || '#38bdf8') + '">' + escapeHtmlAttr(m.senderName || ('PIN ' + m.sender)) + '</div>'
@@ -2069,9 +2200,13 @@
   }
 
   async function pushMessageObj(extraFields) {
-    if (!activePin && !activeGroupId) return null;
+    const pin = activePin;
+    const groupId = activeGroupId;
+    if (!pin && !groupId) return null;
     const time = formatClockNow();
     const msgId = 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const url = getMessageDbUrl(pin, groupId, msgId);
+    const selfChat = !groupId && pin === state.myPin;
 
     const msgObj = {
       id: msgId,
@@ -2086,54 +2221,37 @@
       fileSize: null,
       replyTo: activeReplyQuote ? { ...activeReplyQuote } : null,
       time,
-      status: '✓',
+      status: selfChat ? 'R' : (url ? 'pending' : 'local'),
       ping: false,
       ts: Date.now(),
       ...extraFields
     };
 
     cancelReplyQuote();
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-
-    if (activeGroupId) {
-      if (!state.groupChats[activeGroupId]) state.groupChats[activeGroupId] = [];
-      state.groupChats[activeGroupId].push(msgObj);
-      saveState();
-      renderMessages(true);
-      if (msgObj.ping) triggerPingEffect();
-      if (base) {
-        try {
-          await fetch(base + '/groupRooms/' + activeGroupId + '/' + msgId + '.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(msgObj)
-          });
-        } catch (e) {}
-      }
-      return msgObj;
-    }
-
-    if (!state.chats[activePin]) state.chats[activePin] = [];
-    state.chats[activePin].push(msgObj);
+    const chats = groupId ? state.groupChats : state.chats;
+    const id = groupId || pin;
+    if (!chats[id]) chats[id] = [];
+    chats[id].push(msgObj);
     saveState();
     renderMessages(true);
     if (msgObj.ping) triggerPingEffect();
 
-    if (activePin === state.myPin) {
-      msgObj.status = 'R';
-      saveState();
-      renderMessages(true);
-    }
-
-    if (base) {
+    if (url) {
+      const sentStatus = selfChat ? 'R' : '✓';
+      let result = sentStatus;
       try {
-        const rKey = roomKey(state.myPin, activePin);
-        await fetch(base + '/rooms/' + rKey + '/' + msgId + '.json', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(msgObj)
-        });
-      } catch (e) {}
+        await writeMessageToServer(url, 'PUT', { ...msgObj, status: sentStatus });
+      } catch (e) {
+        result = 'failed';
+        if (!selfChat) showToast('Pesan gagal dikirim');
+      }
+      const saved = (chats[id] || []).find(m => m.id === msgId);
+      if (saved && saved.status === 'pending') {
+        saved.status = result;
+        saveState();
+        if (activePin === pin && activeGroupId === groupId) renderMessages(false);
+        else if (!activePin && !activeGroupId) renderTab();
+      }
     }
     return msgObj;
   }
@@ -2204,27 +2322,16 @@
   }
 
   async function patchLiveLocationMessage(pin, groupId, msgId, patchObj) {
+    const url = getMessageDbUrl(pin, groupId, msgId);
+    if (deletingMessages.has(url)) return;
     const list = groupId ? (state.groupChats[groupId] || []) : (state.chats[pin] || []);
     const item = list.find(m => m.id === msgId);
-    if (item) {
-      Object.assign(item, patchObj);
-      saveState();
-      if ((groupId && activeGroupId === groupId) || (pin && activePin === pin)) {
-        renderMessages(true);
-      }
-    }
-    const base = (state.firebaseUrl || '').replace(/\/+$/, '');
-    if (base && item) {
-      try {
-        const endpoint = groupId
-          ? (base + '/groupRooms/' + groupId + '/' + msgId + '.json')
-          : (base + '/rooms/' + roomKey(state.myPin, pin) + '/' + msgId + '.json');
-        await fetch(endpoint, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(patchObj)
-        });
-      } catch (e) {}
+    if (!item) return;
+    Object.assign(item, patchObj);
+    saveState();
+    if (activePin === pin && activeGroupId === groupId) renderMessages(true);
+    if (url) {
+      try { await writeMessageToServer(url, 'PATCH', patchObj); } catch (e) {}
     }
   }
 
@@ -2241,6 +2348,8 @@
 
     try {
       const firstPos = await getGpsPosition();
+      const targetPin = activePin;
+      const targetGroup = activeGroupId;
       const tNow = formatClockNow();
       const created = await pushMessageObj({
         text: '📡 Sharelive lokasi aktif',
@@ -2250,10 +2359,8 @@
         liveActive: true,
         updatedAt: tNow
       });
-      if (!created) return;
+      if (!created || (state.hiddenMessages[chatRoomId(targetPin, targetGroup)] || []).includes(created.id)) return;
 
-      const targetPin = activePin;
-      const targetGroup = activeGroupId;
       liveShareSession = { pin: targetPin, groupId: targetGroup, msgId: created.id, lastTime: tNow };
       refreshLiveShareBanner();
 
@@ -2317,7 +2424,10 @@
       btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openEditMsgModal()"><span>✏️ Edit Pesan</span><span>→</span></button>';
     }
     btnsHtml += '<button type="button" class="msg-menu-btn" onclick="openMsgInfoModal()"><span>ℹ️ Info Pesan</span><span>→</span></button>';
-    btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus Pesan</span><span>→</span></button>';
+    btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage()"><span>🗑️ Hapus untuk saya</span><span>→</span></button>';
+    if (isMe && state.firebaseUrl) {
+      btnsHtml += '<button type="button" class="msg-menu-btn danger" onclick="deleteSelectedMessage(true)"><span>🗑️ Hapus untuk semua</span><span>→</span></button>';
+    }
 
     document.getElementById('msgPopupButtons').innerHTML = btnsHtml;
     document.getElementById('msgActionPopup').classList.add('open');
@@ -2362,19 +2472,57 @@
     showToast('Pesan diperbarui');
   }
 
-  async function deleteSelectedMessage() {
+  function hideRoomMessages(pin, groupId, ids) {
+    if (!ids.length) return;
+    const room = chatRoomId(pin, groupId);
+    const hidden = new Set(state.hiddenMessages[room] || []);
+    for (const id of ids) hidden.add(id);
+    state.hiddenMessages[room] = [...hidden];
+
+    const chats = groupId ? state.groupChats : state.chats;
+    const id = groupId || pin;
+    chats[id] = (chats[id] || []).filter(m => !hidden.has(m.id));
+    saveState();
+    if (activePin === pin && activeGroupId === groupId) {
+      if (activeReplyQuote && hidden.has(activeReplyQuote.id)) cancelReplyQuote();
+      renderMessages(true);
+    }
+    if (activePin || activeGroupId) updateNavBadges();
+    else renderTab();
+  }
+
+  async function deleteSelectedMessage(forEveryone = false) {
     const m = findActiveMessage(popupTargetMsgId);
     if (!m) return;
-    const msgId = m.id;
+    const pin = activePin;
+    const groupId = activeGroupId;
+    const url = getMessageDbUrl(pin, groupId, m.id);
+    if (forEveryone && (!url || m.sender !== state.myPin || deletingMessages.has(url))) return;
     closeMsgPopup();
-    if (activeGroupId) {
-      state.groupChats[activeGroupId] = (state.groupChats[activeGroupId] || []).filter(x => x.id !== msgId);
-    } else if (activePin) {
-      state.chats[activePin] = (state.chats[activePin] || []).filter(x => x.id !== msgId);
+
+    if (forEveryone) {
+      deletingMessages.add(url);
+      try {
+        // Replace the content with a deletion marker so cached copies are removed on sync.
+        await writeMessageToServer(url, 'PUT', {
+          id: m.id, sender: m.sender, ts: m.ts, time: m.time, deleted: true, text: 'Pesan dihapus'
+        });
+      } catch (e) {
+        showToast('Gagal menghapus untuk semua. Coba lagi.');
+        return;
+      } finally {
+        deletingMessages.delete(url);
+      }
     }
-    saveState();
-    renderMessages(true);
-    showToast('Pesan dihapus');
+
+    if (liveShareSession?.msgId === m.id && liveShareSession.pin === pin && liveShareSession.groupId === groupId && !forEveryone) {
+      stopSharelive(true);
+    }
+    hideRoomMessages(pin, groupId, [m.id]);
+    if (liveShareSession?.msgId === m.id && liveShareSession.pin === pin && liveShareSession.groupId === groupId) {
+      stopSharelive(true);
+    }
+    showToast(forEveryone ? 'Pesan dihapus untuk semua' : 'Pesan dihapus untuk saya');
   }
 
   function openMsgInfoModal() {
@@ -2384,7 +2532,8 @@
     const isMe = m.sender === state.myPin;
     const senderLabel = isMe ? (state.myName + ' (PIN ' + state.myPin + ')') : ('PIN ' + m.sender);
     const dt = m.ts ? new Date(m.ts).toLocaleString('id-ID') : (m.time || '-');
-    const statusLabel = m.status === 'R' ? 'Dibaca (R)' : (m.status === 'D' ? 'Terkirim ke Perangkat Aktif (D)' : 'Terkirim ke Server (✓)');
+    const status = messageStatuses[getMessageStatus(m)];
+    const statusLabel = status.title + ' (' + status.label + ')';
     const typeLabel = m.ping ? 'PING!!! Alert' : (m.mediaType ? ('Media (' + m.mediaType + ')') : 'Teks');
 
     document.getElementById('msgInfoBody').innerHTML =
@@ -2699,14 +2848,83 @@
     }
   }
 
+  async function syncRoomMessages(pin, groupId) {
+    const roomPath = groupId ? 'groupRooms/' + groupId : 'rooms/' + roomKey(state.myPin, pin);
+    const url = getDbUrl(roomPath);
+    if (!url) return;
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || getDbUrl(roomPath) !== url) return;
+
+    const room = chatRoomId(pin, groupId);
+    const chats = groupId ? state.groupChats : state.chats;
+    const id = groupId || pin;
+    const hidden = new Set(state.hiddenMessages[room] || []);
+    const cached = new Map((chats[id] || []).map(m => [m.id, m]));
+    const incoming = [];
+    const read = new Set(state.readMessages[pin] || []);
+    const messages = Object.entries(data).filter(([key, m]) => m && key === m.id);
+
+    for (const [, m] of messages) {
+      if (m.deleted === true) {
+        hidden.add(m.id);
+        continue;
+      }
+      const peer = groupId ? m.sender !== state.myPin : m.sender === pin && pin !== state.myPin;
+      if (!hidden.has(m.id) && !cached.has(m.id) && peer && getMessageStatus(m) !== 'R' && !read.has(m.id)) {
+        incoming.push(m);
+      }
+      cached.set(m.id, m);
+    }
+    if (hidden.size) state.hiddenMessages[room] = [...hidden];
+    chats[id] = [...cached.values()].filter(m => !hidden.has(m.id)).sort((a, b) => a.ts - b.ts);
+    if (activePin === pin && activeGroupId === groupId) {
+      if (activeReplyQuote && hidden.has(activeReplyQuote.id)) cancelReplyQuote();
+      renderMessages(false);
+      markActiveChatRead();
+    }
+    saveState();
+    if (incoming.length) notifyIncoming(pin, groupId, incoming);
+    if (!groupId && pin !== state.myPin) await syncDirectReceipts(url, pin, messages);
+  }
+
+  async function syncDirectReceipts(url, pin, messages) {
+    const read = new Set(state.readMessages[pin] || []);
+    const updates = Object.create(null);
+    for (const [key, m] of messages) {
+      if (m.sender !== pin) continue;
+      const status = getMessageStatus(m);
+      if (m.deleted === true || status === 'R') {
+        read.delete(m.id);
+      } else if (read.has(m.id)) {
+        updates[key + '/read'] = true;
+      } else if (status !== 'D') {
+        updates[key + '/delivered'] = true;
+      }
+    }
+    if (read.size !== (state.readMessages[pin] || []).length) {
+      state.readMessages[pin] = [...read];
+      saveState();
+    }
+    if (!Object.keys(updates).length) return;
+    try {
+      await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updates) });
+    } catch (e) {}
+  }
+
   async function pollServer() {
     const base = (state.firebaseUrl || '').replace(/\/+$/, '');
     if (!base) return;
+    if (pollingServer) {
+      pollRequested = true;
+      return;
+    }
+    pollingServer = true;
     try {
-      for (let i = 0; i < state.contacts.length; i++) {
-        const c = state.contacts[i];
+      for (const c of state.contacts) {
         const uRes = await fetch(base + '/users/' + c.pin + '.json');
-        const uData = await uRes.json();
+        const uData = uRes.ok ? await uRes.json() : null;
         if (uData) {
           c.name = uData.name || c.name;
           c.pm = uData.pm || c.pm;
@@ -2719,16 +2937,14 @@
         } else {
           c.online = false;
         }
-        const rKey = roomKey(state.myPin, c.pin);
-        const mRes = await fetch(base + '/rooms/' + rKey + '.json');
-        const mData = await mRes.json();
-        if (mData) {
-          state.chats[c.pin] = Object.values(mData).sort((a, b) => a.ts - b.ts);
-        }
+        await syncRoomMessages(c.pin, null);
       }
+      for (const group of state.groups) await syncRoomMessages(null, group.id);
       saveState();
       if (activePin || activeGroupId) {
         renderMessages(false);
+        markActiveChatRead();
+        updateNavBadges();
         if (activePin) refreshActiveChatPresence();
       } else {
         renderTab();
@@ -2736,6 +2952,12 @@
       updateConnBanner(true);
     } catch (e) {
       updateConnBanner(false);
+    } finally {
+      pollingServer = false;
+      if (pollRequested) {
+        pollRequested = false;
+        pollServer();
+      }
     }
   }
 
@@ -2750,6 +2972,114 @@
         pollServer();
       }, 3000);
     }
+  }
+
+  function showIncomingNotice(title, body, room) {
+    incomingNoticeRoom = room;
+    document.getElementById('incomingNoticeTitle').textContent = title;
+    document.getElementById('incomingNoticeText').textContent = body;
+    document.getElementById('incomingNotice').hidden = false;
+    clearTimeout(incomingNoticeTimer);
+    incomingNoticeTimer = setTimeout(dismissIncomingNotice, 5200);
+  }
+
+  function dismissIncomingNotice() {
+    clearTimeout(incomingNoticeTimer);
+    document.getElementById('incomingNotice').hidden = true;
+    incomingNoticeRoom = null;
+  }
+
+  function openNotificationRoom(room) {
+    if (!room) return;
+    closeModals();
+    closeMsgPopup();
+    if (room.groupId) {
+      if (activeGroupId !== room.groupId) openGroupChat(room.groupId);
+    } else if (room.pin && activePin !== room.pin) {
+      openChat(room.pin);
+    }
+  }
+
+  function openIncomingNotice() {
+    const room = incomingNoticeRoom;
+    dismissIncomingNotice();
+    openNotificationRoom(room);
+  }
+
+  function getNotificationWorker() {
+    if (!window.isSecureContext || !('serviceWorker' in navigator)) return Promise.resolve(null);
+    if (!notificationWorker) {
+      notificationWorker = navigator.serviceWorker.register('./ccm-notifications-sw.js', { scope: './ccm-notifications/' })
+        .then(async registration => {
+          const worker = registration.installing || registration.waiting;
+          if (!registration.active && worker) {
+            await new Promise(resolve => {
+              function settled() {
+                if (worker.state !== 'activated' && worker.state !== 'redundant') return;
+                worker.removeEventListener('statechange', settled);
+                resolve();
+              }
+              worker.addEventListener('statechange', settled);
+              settled();
+            });
+          }
+          return registration;
+        })
+        .catch(() => null);
+    }
+    return notificationWorker;
+  }
+
+  async function showSystemNotification(title, body, room) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const options = {
+      body,
+      tag: room ? 'ccm-' + chatRoomId(room.pin, room.groupId) : 'ccm-test',
+      silent: !state.notifSettings.sound,
+      data: room
+    };
+    const worker = await getNotificationWorker();
+    if (worker?.active) {
+      try {
+        await worker.showNotification(title, options);
+        return;
+      } catch (e) {}
+    }
+    try {
+      const notice = new Notification(title, options);
+      notice.onclick = () => {
+        notice.close();
+        window.focus();
+        openNotificationRoom(room);
+      };
+    } catch (e) {}
+  }
+
+  function notifyIncoming(pin, groupId, messages) {
+    const room = { pin, groupId };
+    const last = messages.reduce((latest, message) => message.ts >= latest.ts ? message : latest);
+    const name = groupId ? state.groups.find(g => g.id === groupId)?.name : state.contacts.find(c => c.pin === pin)?.name;
+    const title = name || last.senderName || 'CCM Pulse';
+    const fallback = messages.length === 1 ? 'Pesan baru' : messages.length + ' pesan baru';
+    const body = state.notifSettings.showPreview ? (formatPreviewText(last) || fallback) : fallback;
+    if (document.hidden) {
+      if (state.notifSettings.browserNotif) showSystemNotification(title, body, room);
+      return;
+    }
+    if (last.ping) triggerPingEffect();
+    playMessageTone(state.notifSettings.msgTone, last.ping);
+    if (pin !== activePin || groupId !== activeGroupId) showIncomingNotice(title, body, room);
+  }
+
+  function openNotificationLink() {
+    const url = new URL(window.location.href);
+    const pin = url.searchParams.get('ccmChat');
+    const groupId = url.searchParams.get('ccmGroup');
+    if (!pin && !groupId) return;
+    url.searchParams.delete('ccmChat');
+    url.searchParams.delete('ccmGroup');
+    window.history.replaceState(window.history.state, '', url);
+    openNotificationRoom({ pin, groupId });
   }
 
   function refreshNotifPermBadge() {
@@ -2788,6 +3118,7 @@
       ringTone: document.getElementById('optRingTone').value
     };
     saveState();
+    if (wantBrowserNotif && ('Notification' in window) && Notification.permission === 'granted') getNotificationWorker();
     refreshNotifPermBadge();
     closeModals();
     showToast('Pengaturan notifikasi disimpan');
@@ -2816,13 +3147,15 @@
   }
 
   async function testNotification() {
-    if (('Notification' in window) && Notification.permission !== 'granted') {
+    const useSystem = document.getElementById('optBrowserNotif').checked;
+    if (useSystem && ('Notification' in window) && Notification.permission === 'default') {
       try { await Notification.requestPermission(); } catch (e) {}
       refreshNotifPermBadge();
     }
     playMessageTone('ping_alert', true);
     if (state.notifSettings.pingVibrate) triggerPingEffect();
-    showToast('Tes notifikasi berhasil');
+    showIncomingNotice('CCM Pulse', 'Contoh notifikasi pesan masuk.', null);
+    if (useSystem) await showSystemNotification('CCM Pulse', 'Contoh notifikasi pesan masuk.', null);
   }
 
   function openCreateGroupModal() {
@@ -2946,10 +3279,8 @@
   }
 
   function clearCurrentChatHistory() {
-    if (activeGroupId) state.groupChats[activeGroupId] = [];
-    else if (activePin) state.chats[activePin] = [];
-    saveState();
-    renderMessages(true);
+    if (!activePin && !activeGroupId) return;
+    hideRoomMessages(activePin, activeGroupId, getCurrentMessageList().map(m => m.id));
     closeChatOptionsModal();
     showToast('Riwayat dibersihkan');
   }
@@ -3108,6 +3439,18 @@
     deferredInstallPrompt = e;
   });
 
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', event => {
+      if (event.data?.type === 'ccm-open-chat') openNotificationRoom(event.data.room);
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    markActiveChatRead();
+    if (state.firebaseUrl) pollServer();
+  });
+
   window.addEventListener('popstate', () => {
     if (skipNextPopState) return;
 
@@ -3146,7 +3489,7 @@
   });
 
   Object.assign(window, {
-    applyAppUpdateNow, openServerModal, openProfileModal, copyPin,
+    applyAppUpdateNow, openServerModal, openProfileModal, copyPin, openIncomingNotice, dismissIncomingNotice,
     triggerInstallApp, openBroadcastModal, openNotifModal, openAddModal,
     handleSearchFilter, clearSearchFilter, switchTab, openChat, closeChat,
     previewActiveProfilePhoto, startVoiceCall, openChatRoomOptions,
@@ -3203,6 +3546,7 @@
   try { renderTab(); } catch (e) {}
   try { startOnlineEngine(); } catch (e) {}
   try { refreshNotifPermBadge(); } catch (e) {}
+  try { openNotificationLink(); } catch (e) {}
 })();
 </script>
 </body>
